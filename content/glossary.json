@@ -1,0 +1,797 @@
+[
+ {
+  "aka": [
+   "brain tumour",
+   "brain mass"
+  ],
+  "ask": [
+   "What type of tumor is it, and how certain are we?",
+   "Where exactly is it, and what does that part of the brain do?"
+  ],
+  "cat": "The basics",
+  "matters": "Almost every decision \u2014 surgery, radiation, medicines \u2014 depends on the tumor's type, grade, and location together, never on one fact alone.",
+  "plain": "A brain tumor is a cluster of cells that grew when they should not have. Some grow slowly and stay in one place; others grow fast and spread into nearby brain tissue. Where it sits matters as much as what it is, because the brain controls everything \u2014 speech, movement, memory, personality.",
+  "short": "A growth of abnormal cells in the brain.",
+  "term": "Brain tumor"
+ },
+ {
+  "aka": [
+   "primary tumour"
+  ],
+  "ask": [
+   "Is this primary, or did it spread from somewhere else?"
+  ],
+  "cat": "The basics",
+  "matters": "Primary brain tumors are treated by neuro-oncology teams, and their grading and treatment paths are their own system \u2014 not borrowed from other cancers.",
+  "plain": "Primary means the cancer began in the brain. It is not a cancer that traveled from somewhere else. Brain cancers are named and treated by the kind of brain cell they grew from, which is different from how most other cancers are described.",
+  "short": "A tumor that started in the brain itself.",
+  "term": "Primary brain tumor"
+ },
+ {
+  "aka": [
+   "brain mets",
+   "brain metastases",
+   "secondary brain tumor"
+  ],
+  "ask": [
+   "Where did this cancer start, and who is coordinating both sides of the treatment?"
+  ],
+  "cat": "The basics",
+  "matters": "Treatment follows the original cancer's playbook plus brain-specific steps like focused radiation, so the original cancer's team stays involved.",
+  "plain": "Sometimes cancer from the lung, breast, skin (melanoma), or another organ travels to the brain. These are called brain metastases, or 'brain mets.' They are named after the original cancer \u2014 lung cancer in the brain is still treated largely as lung cancer.",
+  "short": "Cancer that spread to the brain from another part of the body.",
+  "term": "Metastatic brain tumor"
+ },
+ {
+  "aka": [
+   "benign",
+   "malignant"
+  ],
+  "ask": [
+   "How fast is this type likely to grow?",
+   "What problems can its location cause?"
+  ],
+  "cat": "The basics",
+  "matters": "Do not let the word 'benign' make you relax completely, or 'malignant' make you panic. Ask what the specific tumor does, where it is, and how fast it is growing.",
+  "plain": "Benign tumors usually grow slowly and do not invade nearby tissue. Malignant ones grow faster and push into surrounding brain. In the brain, even a 'benign' tumor can be serious because the skull is a closed box \u2014 a slow growth in the wrong spot still presses on things that matter.",
+  "short": "Benign = not cancerous and slower; malignant = cancerous and faster. In the brain, the line is blurrier.",
+  "term": "Benign and malignant"
+ },
+ {
+  "aka": [
+   "gliomas"
+  ],
+  "ask": [
+   "Which kind of glioma is it?",
+   "What grade is it?"
+  ],
+  "cat": "Tumor types",
+  "matters": "When the team says 'glioma,' the next questions are which kind and which grade \u2014 those two facts drive the whole plan.",
+  "plain": "Most brain cells are not neurons \u2014 they are glial cells that support and protect neurons. Gliomas are tumors that grow from those support cells. Astrocytomas, oligodendrogliomas, and glioblastomas are all gliomas, graded 1 to 4 by how aggressive they look.",
+  "short": "The most common family of primary brain tumors, growing from glial (support) cells.",
+  "term": "Glioma"
+ },
+ {
+  "aka": [
+   "glioblastoma",
+   "gbm",
+   "grade 4 astrocytoma"
+  ],
+  "ask": [
+   "What is the standard treatment path for GBM, step by step?",
+   "Which clinical trials should we know about now, not later?",
+   "What are the tumor's IDH and MGMT results? (See those terms.)"
+  ],
+  "cat": "Tumor types",
+  "matters": "The standard path is well established \u2014 surgery, then radiation with temozolomide, then more temozolomide \u2014 and trials are a real part of the conversation from day one.",
+  "plain": "Glioblastoma is the fastest-growing glioma in adults. It sends microscopic fingers into nearby brain tissue, which is why surgery alone cannot remove all of it and why radiation and chemotherapy usually follow. It is the diagnosis families hear most often in this situation, and the one with the most active research and clinical trials.",
+  "short": "The most aggressive type of glioma \u2014 a grade 4 tumor that grows and spreads within the brain.",
+  "term": "Glioblastoma (GBM)"
+ },
+ {
+  "aka": [
+   "astrocytomas"
+  ],
+  "ask": [
+   "What grade is it, and what markers were found?"
+  ],
+  "cat": "Tumor types",
+  "matters": "Two tumors with the same name can behave very differently. The grade and markers matter more than the name alone.",
+  "plain": "Astrocytomas range from slow-growing grade 1 tumors (often in children) to grade 4, which in adults is classified as glioblastoma. The grade and the tumor's genetic markers decide how it is treated.",
+  "short": "A glioma growing from star-shaped support cells called astrocytes; graded 1 to 4.",
+  "term": "Astrocytoma"
+ },
+ {
+  "aka": [
+   "oligodendrogliomas"
+  ],
+  "ask": [
+   "Were the IDH and 1p/19q tests done, and what did they show?"
+  ],
+  "cat": "Tumor types",
+  "matters": "This type often has a longer road than other gliomas, and its chemo sensitivity shapes the plan.",
+  "plain": "Oligodendrogliomas tend to grow more slowly than other gliomas and often respond well to chemotherapy and radiation. Doctors can only call a tumor this after genetic testing confirms both defining changes \u2014 the name is a lab result, not a guess from a scan.",
+  "short": "A glioma defined by two genetic changes: an IDH mutation and a 1p/19q codeletion.",
+  "term": "Oligodendroglioma"
+ },
+ {
+  "aka": [
+   "meningiomas"
+  ],
+  "ask": [
+   "Does this need treatment now, or do we watch it?",
+   "If we watch it, how often do we scan?"
+  ],
+  "cat": "Tumor types",
+  "matters": "Many meningiomas are a monitoring story, not an emergency. Ask whether treatment is needed now or watching is the plan.",
+  "plain": "Meningiomas grow from the meninges, the protective layers around the brain. Most are grade 1 and slow; some are watched for years without treatment. When they cause symptoms, surgery is often the main step. They are the most common primary brain tumor in adults.",
+  "short": "A usually slow-growing tumor on the membranes covering the brain, not in the brain itself.",
+  "term": "Meningioma"
+ },
+ {
+  "aka": [
+   "grading",
+   "grade 1",
+   "grade 2",
+   "grade 3",
+   "grade 4",
+   "low grade",
+   "high grade"
+  ],
+  "ask": [
+   "What grade is it?",
+   "What did the genetic (molecular) testing show?"
+  ],
+  "cat": "Grading and biology",
+  "matters": "When another family talks about 'stage 4,' brain tumors do not map to that system. Grade + tumor type + genetic markers is the language here.",
+  "plain": "After a biopsy or surgery, a pathologist grades the tumor: grade 1 grows slowest, grade 4 fastest. Grades 1\u20132 are called low-grade, 3\u20134 high-grade. Unlike most cancers, brain tumors do not use stages \u2014 they rarely spread outside the brain, so doctors grade them by how the cells look and what their genes say instead.",
+  "short": "A 1-to-4 scale of how aggressive tumor cells look and behave. Brain tumors are graded, not staged.",
+  "term": "Grade (tumor grade)"
+ },
+ {
+  "aka": [
+   "who grade",
+   "world health organization classification"
+  ],
+  "ask": [
+   "Is the diagnosis final, or are we waiting on molecular results?"
+  ],
+  "cat": "Grading and biology",
+  "matters": "If the diagnosis name changes after lab results come back, this is why. The final name waits on the molecular tests.",
+  "plain": "The WHO classification is the shared dictionary every hospital uses, so a diagnosis in one city means the same thing in another. Its recent editions weigh genetic markers heavily \u2014 two tumors that look alike under a microscope can get different names because their genes differ.",
+  "short": "The World Health Organization's rulebook for naming and grading brain tumors.",
+  "term": "WHO classification"
+ },
+ {
+  "aka": [
+   "idh",
+   "idh1",
+   "idh2",
+   "idh-mutant",
+   "idh wildtype"
+  ],
+  "ask": [
+   "Is the tumor IDH-mutant or IDH-wildtype?"
+  ],
+  "cat": "Grading and biology",
+  "matters": "This single result quietly shapes the diagnosis name, the expected pace, and sometimes which drugs and trials apply.",
+  "plain": "IDH is a gene involved in how cells make energy. When it is mutated in a glioma, the tumor usually grows more slowly and responds better to treatment than an otherwise similar tumor without the mutation ('IDH wildtype'). Glioblastoma, by current definition, is IDH-wildtype.",
+  "short": "A gene change found in many gliomas. Tumors with it ('IDH-mutant') generally behave less aggressively.",
+  "term": "IDH mutation"
+ },
+ {
+  "aka": [
+   "mgmt",
+   "mgmt methylated",
+   "mgmt unmethylated",
+   "mgmt promoter methylation"
+  ],
+  "ask": [
+   "Is the tumor MGMT-methylated or unmethylated?",
+   "Does that change the treatment plan?"
+  ],
+  "cat": "Grading and biology",
+  "matters": "This is one of the first results families wait for after diagnosis, because it colors how well the standard chemo is likely to work.",
+  "plain": "MGMT is a gene that repairs DNA damage \u2014 including damage done by the main brain-tumor chemo drug. When the gene is switched off ('methylated'), the tumor cannot repair that damage as well, so the drug tends to work better. Methylated is the result families hope for; unmethylated does not mean chemo is skipped, just that expectations are calibrated.",
+  "short": "A lab result that helps predict whether the chemo drug temozolomide will work well.",
+  "term": "MGMT methylation"
+ },
+ {
+  "aka": [
+   "1p19q",
+   "codeletion"
+  ],
+  "ask": [
+   "Was 1p/19q tested?"
+  ],
+  "cat": "Grading and biology",
+  "matters": "It is a defining test: without it, the tumor gets a different name and possibly a different plan.",
+  "plain": "Chromosomes are the instruction books of the cell. When pieces called 1p and 19q are both missing in a glioma, and the tumor also has an IDH mutation, it is classified as an oligodendroglioma \u2014 a type that tends to respond well to chemo and radiation.",
+  "short": "Two missing chromosome pieces that, together with an IDH mutation, define oligodendroglioma.",
+  "term": "1p/19q codeletion"
+ },
+ {
+  "aka": [
+   "biomarkers",
+   "genetic testing",
+   "molecular testing",
+   "ngs"
+  ],
+  "ask": [
+   "Which molecular tests were sent?",
+   "When will the full panel be back?"
+  ],
+  "cat": "Grading and biology",
+  "matters": "These results take days to weeks. A plan that 'changes' when they arrive is not a mistake \u2014 it is the diagnosis completing itself.",
+  "plain": "Modern brain-tumor diagnosis is half microscope, half genetics. A panel of tests on the removed tissue \u2014 IDH, MGMT, 1p/19q and others \u2014 finalizes the tumor's name, hints at its pace, and can open doors to targeted drugs or specific clinical trials.",
+  "short": "Lab tests on the tumor's genes that refine the diagnosis and point to treatments and trials.",
+  "term": "Molecular markers"
+ },
+ {
+  "aka": [
+   "ki67",
+   "proliferation index"
+  ],
+  "ask": [
+   "What was the Ki-67, and how does it fit the overall picture?"
+  ],
+  "cat": "Grading and biology",
+  "matters": "Families often see this number before anyone explains it. It is one clue among many, not a verdict by itself.",
+  "plain": "Ki-67 is reported as a percentage: the share of tumor cells caught in the act of dividing. Low numbers fit slower growth; high numbers fit faster growth. It supports the grade rather than replacing it.",
+  "short": "A percentage on the pathology report showing how many tumor cells are actively dividing.",
+  "term": "Ki-67"
+ },
+ {
+  "aka": [
+   "mri scan",
+   "magnetic resonance imaging"
+  ],
+  "ask": [
+   "How does this scan compare with the last one?",
+   "What changes matter, and what is stable?"
+  ],
+  "cat": "Scans and tests",
+  "matters": "Bring or send prior scans when changing hospitals \u2014 comparison across time is where much of the information lives.",
+  "plain": "MRI uses magnets, not X-rays, to make detailed pictures of the brain. It is the main way brain tumors are found, measured, and followed over time. Scans are compared against earlier ones; a single picture means less than the trend.",
+  "short": "The main imaging test for brain tumors \u2014 detailed pictures made with magnets.",
+  "term": "MRI"
+ },
+ {
+  "aka": [
+   "contrast",
+   "gadolinium",
+   "contrast enhancement",
+   "enhancing"
+  ],
+  "ask": [
+   "Which parts enhanced, and what does that suggest?"
+  ],
+  "cat": "Scans and tests",
+  "matters": "'Enhancement' on a report does not automatically mean tumor growth \u2014 healing tissue enhances too. Ask what the team thinks it represents.",
+  "plain": "During many MRIs, a dye containing gadolinium is injected into a vein. Where the blood-brain barrier is broken \u2014 often by tumor, but also by healing after surgery or radiation \u2014 the dye leaks and lights up bright white. Radiologists call those areas 'enhancing.'",
+  "short": "A dye used in MRI that makes active or leaky areas light up on the scan.",
+  "term": "Contrast (gadolinium)"
+ },
+ {
+  "aka": [
+   "tissue diagnosis",
+   "needle biopsy",
+   "stereotactic biopsy"
+  ],
+  "ask": [
+   "Will we get a tissue diagnosis before treatment starts?",
+   "What are the risks of biopsy in this location?"
+  ],
+  "cat": "Scans and tests",
+  "matters": "A scan can suggest, but only tissue can confirm. If the team proposes treating without tissue, ask why \u2014 sometimes location makes biopsy too risky, and that reasoning should be said out loud.",
+  "plain": "A biopsy removes a small sample of the tumor so a pathologist can name it exactly. When a tumor cannot be fully removed, a needle guided by computer imaging (stereotactic biopsy) can still get the sample through a small opening.",
+  "short": "Removing a small piece of tumor to identify it exactly under a microscope.",
+  "term": "Biopsy"
+ },
+ {
+  "aka": [
+   "path report",
+   "histology"
+  ],
+  "ask": [
+   "Can we have a copy of the pathology report?",
+   "Are any results still pending?"
+  ],
+  "cat": "Scans and tests",
+  "matters": "Keep your own copy. Second opinions and trial applications will ask for this document first.",
+  "plain": "The pathology report is the written verdict on the tissue: tumor type, grade, and the genetic marker results. Early versions may say 'preliminary' while molecular tests are still running; the final version can take one to three weeks.",
+  "short": "The lab's written diagnosis of the tumor tissue \u2014 type, grade, and genetic markers.",
+  "term": "Pathology report"
+ },
+ {
+  "aka": [
+   "swelling",
+   "peritumoral edema",
+   "vasogenic edema"
+  ],
+  "ask": [
+   "How much swelling is there?",
+   "Are steroids being used for it, and what is the taper plan?"
+  ],
+  "cat": "Scans and tests",
+  "matters": "Much of how a patient feels day to day is swelling, not tumor \u2014 which is why steroids can make someone feel dramatically better within days.",
+  "plain": "Brain tumors leak fluid into the tissue around them, and the tissue swells. Because the skull cannot expand, swelling causes headaches, weakness, and confusion \u2014 often more than the tumor itself does. Steroids (see dexamethasone) are the main tool to reduce it.",
+  "short": "Swelling in the brain tissue around a tumor, a major cause of symptoms.",
+  "term": "Edema (swelling)"
+ },
+ {
+  "aka": [
+   "mass effect"
+  ],
+  "ask": [
+   "Is there midline shift or mass effect?",
+   "Is it causing pressure symptoms?"
+  ],
+  "cat": "Scans and tests",
+  "matters": "These words on a report mean pressure, and pressure is what makes a situation urgent. Ask the team how they are watching or relieving it.",
+  "plain": "A tumor plus its swelling takes up room. 'Mass effect' means it is pushing nearby structures aside; 'midline shift' means the brain's center line is being pushed off-center, measured in millimeters. Both are signs of pressure inside the skull.",
+  "short": "Pressure from a tumor and its swelling pushing on nearby brain structures.",
+  "term": "Mass effect and midline shift"
+ },
+ {
+  "aka": [
+   "water on the brain",
+   "ventricles blocked"
+  ],
+  "ask": [
+   "Is hydrocephalus present, and does it need a drain or shunt?"
+  ],
+  "cat": "Scans and tests",
+  "matters": "Hydrocephalus can cause a fast decline that is fixable \u2014 new sleepiness or confusion should always be reported the same day.",
+  "plain": "The brain constantly makes a clear fluid (CSF) that flows through spaces called ventricles. A tumor can block the flow, fluid builds up, and pressure rises \u2014 causing headache, vomiting, sleepiness, and confusion. It is treated by draining the fluid, sometimes urgently.",
+  "short": "Fluid buildup inside the brain when a tumor blocks its normal flow, raising pressure.",
+  "term": "Hydrocephalus"
+ },
+ {
+  "aka": [
+   "tumor growth",
+   "disease progression",
+   "pd"
+  ],
+  "ask": [
+   "Are we sure this is progression and not treatment effect?",
+   "What changes now?"
+  ],
+  "cat": "Scans and tests",
+  "matters": "Progression is the word that changes plans \u2014 new treatment, a trial, or a shift in goals. Ask the team to show you the scans side by side.",
+  "plain": "Progression means the tumor is growing or spreading despite treatment, judged by comparing scans and symptoms over time. It is the word doctors use when the current plan is no longer holding the tumor back.",
+  "short": "The tumor growing or spreading despite treatment.",
+  "term": "Progression"
+ },
+ {
+  "aka": [
+   "treatment effect",
+   "pseudo progression",
+   "radiation effect"
+  ],
+  "ask": [
+   "Could this be pseudoprogression?",
+   "When do we re-scan to tell the difference?"
+  ],
+  "cat": "Scans and tests",
+  "matters": "A worse-looking scan right after chemoradiation is not always bad news. Ask before assuming the treatment failed.",
+  "plain": "In the first months after radiation and chemo, treated tissue can swell and light up on MRI exactly like growing tumor \u2014 but it is actually treatment injury settling down. It is called pseudoprogression because it mimics the real thing. Time and repeat scans tell them apart.",
+  "short": "Scan changes after treatment that look like tumor growth but are actually treatment effects.",
+  "term": "Pseudoprogression"
+ },
+ {
+  "aka": [
+   "tumor recurrence",
+   "relapse",
+   "came back"
+  ],
+  "ask": [
+   "What options exist now \u2014 surgery again, different chemo, trials?"
+  ],
+  "cat": "Scans and tests",
+  "matters": "A recurrence conversation should always include clinical trials and a fresh look at goals. It is also a legitimate moment to ask for a second opinion.",
+  "plain": "Recurrence means the tumor has come back or resumed growing after a period of control. For aggressive gliomas this is expected at some point, because microscopic cells remain even after good surgery. It is a change of chapter, not the end of options.",
+  "short": "The tumor returning or growing again after treatment had controlled it.",
+  "term": "Recurrence"
+ },
+ {
+  "aka": [
+   "brain surgery",
+   "skull opening"
+  ],
+  "ask": [
+   "What is the goal of this surgery \u2014 diagnosis, removing tumor, relieving pressure?",
+   "What are the main risks in this location?"
+  ],
+  "cat": "Surgery and procedures",
+  "matters": "Ask what success looks like for this specific operation, and what recovery in the first two weeks usually involves.",
+  "plain": "A craniotomy is the main brain operation: the surgeon temporarily removes a piece of skull, works on the tumor, and replaces the bone at the end. It is used to remove tumor, get tissue for diagnosis, or relieve pressure. The removed piece of skull goes back \u2014 it is not left open.",
+  "short": "Surgery where a piece of skull is temporarily removed to reach the brain, then replaced.",
+  "term": "Craniotomy"
+ },
+ {
+  "aka": [
+   "gtr",
+   "str",
+   "extent of resection",
+   "debulking"
+  ],
+  "ask": [
+   "How much were you able to remove?",
+   "Where was tumor left, and why?"
+  ],
+  "cat": "Surgery and procedures",
+  "matters": "'We got it all' means all that could be seen. For gliomas, invisible cells beyond the visible edge are why follow-up treatment still happens.",
+  "plain": "'Gross total resection' means the surgeon removed everything visible on scan. 'Subtotal' means some visible tumor was left, usually because it touches brain that controls speech, movement, or vision. For many gliomas, removing more visible tumor is linked with better outcomes \u2014 balanced against protecting function.",
+  "short": "How much tumor surgery removed: gross total = all visible tumor; subtotal = some left behind.",
+  "term": "Resection (gross total / subtotal)"
+ },
+ {
+  "aka": [
+   "awake craniotomy",
+   "brain mapping"
+  ],
+  "ask": [
+   "Will mapping or awake surgery be used to protect function?"
+  ],
+  "cat": "Surgery and procedures",
+  "matters": "If the tumor is near speech or movement areas, ask about mapping early \u2014 it shapes which hospital and surgeon are the right fit.",
+  "plain": "When a tumor sits near areas controlling speech or movement, surgeons sometimes operate with the patient awake for part of the procedure, gently stimulating the brain and asking questions to map what must not be touched. It sounds frightening; patients are kept comfortable, and it lets the surgeon remove more tumor safely.",
+  "short": "Operating while testing speech or movement live, to remove the most tumor without harming function.",
+  "term": "Awake brain surgery and mapping"
+ },
+ {
+  "aka": [
+   "litt",
+   "laser ablation",
+   "laser interstitial thermal therapy"
+  ],
+  "ask": [
+   "Is this tumor a candidate for LITT?",
+   "How does recovery compare with open surgery?"
+  ],
+  "cat": "Surgery and procedures",
+  "matters": "LITT is a real option for the right tumor in the right spot \u2014 worth asking about for deep or hard-to-reach tumors, and for some recurrences.",
+  "plain": "LITT is a minimally invasive procedure: through a small hole in the skull, a thin laser probe is guided by live MRI into the tumor, and heat from the laser destroys the tumor tissue. There is no large incision, and hospital stays are often shorter than with open surgery. It suits smaller or deep tumors that are hard to reach safely.",
+  "short": "Destroying tumor tissue with laser heat through a small opening, guided by live MRI.",
+  "term": "LITT (laser therapy)"
+ },
+ {
+  "aka": [
+   "vp shunt",
+   "shunt surgery"
+  ],
+  "ask": [
+   "Is the shunt permanent?",
+   "What are the signs of a shunt problem we should watch for?"
+  ],
+  "cat": "Surgery and procedures",
+  "matters": "Families go home with shunts often. Learn the warning signs \u2014 fever, headache, sleepiness \u2014 and who to call, before discharge.",
+  "plain": "A shunt is a thin tube that drains excess brain fluid to another part of the body, usually the abdomen (a VP shunt), where the fluid is absorbed. It treats hydrocephalus when the blockage cannot be removed. Shunts are usually permanent and occasionally need adjustment or repair.",
+  "short": "A small implanted tube that reroutes brain fluid to relieve pressure.",
+  "term": "Shunt"
+ },
+ {
+  "aka": [
+   "evd",
+   "external drain",
+   "ventriculostomy"
+  ],
+  "ask": [
+   "How long will the drain stay in?",
+   "What is it draining, and what are today's numbers?"
+  ],
+  "cat": "Surgery and procedures",
+  "matters": "An EVD usually means the ICU and a serious pressure problem being actively managed. It is temporary \u2014 ask what the exit plan is.",
+  "plain": "An EVD is a temporary tube placed into the brain's fluid spaces that drains fluid to a bag outside the body, relieving dangerous pressure quickly. It is common after surgery or when hydrocephalus strikes suddenly, and it is removed once pressure is stable or a permanent solution is in place.",
+  "short": "A temporary external tube draining brain fluid to control pressure, usually in intensive care.",
+  "term": "EVD (external ventricular drain)"
+ },
+ {
+  "aka": [
+   "radiotherapy",
+   "xrt",
+   "radiation treatment"
+  ],
+  "ask": [
+   "How many sessions, and over how many weeks?",
+   "What side effects should we expect during and after?"
+  ],
+  "cat": "Treatments",
+  "matters": "Ask about the plan's goal \u2014 cure is rarely the word used for gliomas; control and time are. Clarity here prevents painful misunderstandings later.",
+  "plain": "Radiation uses focused high-energy beams to damage tumor cells' DNA so they cannot keep dividing. It is painless to receive \u2014 like getting an X-ray, a few minutes at a time \u2014 but its effects build over weeks. For gliomas it is usually given in many small doses over about six weeks.",
+  "short": "Focused high-energy beams that damage tumor cells so they stop growing.",
+  "term": "Radiation therapy"
+ },
+ {
+  "aka": [
+   "fractions",
+   "dose fractionation"
+  ],
+  "ask": [
+   "How many fractions are planned in total?"
+  ],
+  "cat": "Treatments",
+  "matters": "The number of trips is a real-life factor for families \u2014 if travel is a burden, ask whether a shorter schedule fits the situation.",
+  "plain": "Radiation is split into daily doses called fractions, usually Monday to Friday. Splitting the dose lets healthy tissue recover between sessions while damage to the tumor adds up. Some patients, especially older ones, get a shorter course with fewer, slightly larger fractions.",
+  "short": "Splitting the total radiation dose into daily sessions over several weeks.",
+  "term": "Fractions"
+ },
+ {
+  "aka": [
+   "srs",
+   "gamma knife",
+   "stereotactic radiosurgery",
+   "focused radiation"
+  ],
+  "ask": [
+   "Is this tumor the right size and shape for SRS?"
+  ],
+  "cat": "Treatments",
+  "matters": "SRS is often the tool for brain metastases and small recurrences \u2014 one precise strike instead of weeks of sessions.",
+  "plain": "Despite the name, there is no knife and no incision. SRS aims many precisely targeted beams at a small tumor so the tumor gets a high dose in one (or a few) sessions while surrounding brain gets very little. Gamma Knife is one brand of this technology.",
+  "short": "One or a few sessions of highly focused radiation for small, well-defined tumors.",
+  "term": "SRS / Gamma Knife"
+ },
+ {
+  "aka": [
+   "chemo radiation",
+   "concurrent chemoradiation",
+   "stupp protocol"
+  ],
+  "ask": [
+   "What is the full sequence after this \u2014 what comes next and when?"
+  ],
+  "cat": "Treatments",
+  "matters": "This combination is the established standard for glioblastoma (often called the Stupp protocol). Knowing the full arc \u2014 surgery, then this, then maintenance chemo \u2014 helps families plan their lives around it.",
+  "plain": "For glioblastoma, the standard after surgery is radiation given together with a daily low dose of the chemo drug temozolomide. The drug makes tumor cells more sensitive to the radiation. This combined phase lasts about six weeks.",
+  "short": "Radiation and daily temozolomide given together \u2014 the standard first treatment after GBM surgery.",
+  "term": "Concurrent chemoradiation"
+ },
+ {
+  "aka": [
+   "tmz",
+   "temodar",
+   "temodal"
+  ],
+  "ask": [
+   "How many cycles are planned?",
+   "What blood tests happen during it, and what side effects matter most?"
+  ],
+  "cat": "Treatments",
+  "matters": "Nausea is usually manageable with anti-nausea medicine taken before the dose. The team will watch blood counts, because TMZ can lower them.",
+  "plain": "Temozolomide is the main chemotherapy drug for gliomas, taken as a capsule at home \u2014 no infusion chair. After the radiation phase, it is usually taken five days a month in cycles. It works by damaging tumor cell DNA; the MGMT test helps predict how well it will work.",
+  "short": "The main chemo pill for gliomas, taken at home in cycles.",
+  "term": "Temozolomide (TMZ / Temodar)"
+ },
+ {
+  "aka": [
+   "maintenance therapy",
+   "post radiation treatment"
+  ],
+  "ask": [
+   "What happens after the main treatment phase ends?",
+   "How often do we scan during this phase?"
+  ],
+  "cat": "Treatments",
+  "matters": "Ask what 'adjuvant' treatment is aiming at, and what would make the team stop or switch it.",
+  "plain": "Adjuvant means treatment given after the main treatment, to attack microscopic disease that cannot be seen and delay the tumor's return. In glioblastoma, adjuvant temozolomide (five days a month) after chemoradiation is the classic example.",
+  "short": "Treatment given after the main phase to slow the tumor's return.",
+  "term": "Adjuvant therapy"
+ },
+ {
+  "aka": [
+   "avastin"
+  ],
+  "ask": [
+   "What is Avastin meant to do in our case \u2014 symptoms, swelling, or tumor control?",
+   "What are the blood pressure and bleeding considerations?"
+  ],
+  "cat": "Treatments",
+  "matters": "Avastin often makes scans look better and patients feel better by drying up leakage \u2014 ask the team to explain what improvement would mean in your case.",
+  "plain": "Bevacizumab is an antibody given by infusion that blocks the signal tumors use to grow new blood vessels. It is often used when gliomas come back, and it is very good at reducing swelling and leakiness, so symptoms and scans can improve even though it does not remove the tumor.",
+  "short": "An infused drug that starves tumors' blood supply and reduces swelling and leakage.",
+  "term": "Bevacizumab (Avastin)"
+ },
+ {
+  "aka": [
+   "optune",
+   "tumor treating fields",
+   "ttf"
+  ],
+  "ask": [
+   "Is TTFields an option here?",
+   "What does daily life with the device actually look like?"
+  ],
+  "cat": "Treatments",
+  "matters": "The commitment is real \u2014 the device works only while worn. Honest conversation about lifestyle fit is part of the decision.",
+  "plain": "TTFields are low-intensity electric fields delivered through adhesive arrays worn on a shaved scalp, connected to a portable device. The fields interfere with tumor cells as they divide. It is used for glioblastoma after chemoradiation, worn most of the day, and combined with temozolomide.",
+  "short": "Wearable electric fields on the scalp that disrupt tumor cell division (brand name Optune).",
+  "term": "TTFields (Optune)"
+ },
+ {
+  "aka": [
+   "chemo",
+   "systemic therapy"
+  ],
+  "ask": [
+   "Is this chemo given as a pill or an infusion?",
+   "What is it expected to achieve?"
+  ],
+  "cat": "Treatments",
+  "matters": "For brain tumors, chemo is usually one part of a plan, not the whole plan. Ask what role it plays alongside surgery and radiation.",
+  "plain": "Chemotherapy means drugs that kill fast-dividing cells or stop them dividing. Many chemo drugs cannot reach the brain well because of the blood-brain barrier, which is why brain-tumor chemo is a short, specific list \u2014 temozolomide first among them.",
+  "short": "Drugs that kill dividing cells; in brain tumors, a short list led by temozolomide.",
+  "term": "Chemotherapy"
+ },
+ {
+  "aka": [
+   "dex",
+   "decadron",
+   "steroid"
+  ],
+  "ask": [
+   "What is the current dose, and what is the plan to lower it?",
+   "What should we watch for \u2014 sleep, mood, blood sugar, appetite?"
+  ],
+  "cat": "Medicines you will meet",
+  "matters": "Never stop dexamethasone suddenly after long use \u2014 it is tapered. If mood, sleep, or blood sugar problems appear, tell the team; dose adjustments are normal.",
+  "plain": "Dexamethasone is a strong steroid that reduces brain swelling around a tumor. It can relieve headaches and weakness quickly and dramatically. Used for long, it causes real side effects \u2014 insomnia, mood changes, increased appetite and weight, higher blood sugar, weaker muscles \u2014 so teams aim for the lowest dose that controls symptoms.",
+  "short": "A steroid that reduces brain swelling; powerful, helpful, and tapered carefully.",
+  "term": "Dexamethasone (steroids)"
+ },
+ {
+  "aka": [
+   "keppra",
+   "anti seizure medication",
+   "antiepileptic"
+  ],
+  "ask": [
+   "How long will seizure medicine continue?",
+   "What should we do during a seizure, step by step?"
+  ],
+  "cat": "Medicines you will meet",
+  "matters": "Every family should leave the hospital knowing seizure first aid and the driving rules in your state. Ask directly \u2014 it is often not volunteered.",
+  "plain": "Brain tumors irritate the brain's electrical system, and seizures are common. Levetiracetam is the most-used preventive medicine because it is effective and interacts with little else. Families should know: protect the person from falling, turn them on their side, time the seizure, and call for help if it passes five minutes.",
+  "short": "Medicine that prevents seizures, common in brain-tumor care (most often levetiracetam / Keppra).",
+  "term": "Anti-seizure medication"
+ },
+ {
+  "aka": [
+   "research study",
+   "trial"
+  ],
+  "ask": [
+   "Are there trials for this tumor type and situation?",
+   "When is the right time to ask \u2014 now, or after standard treatment?"
+  ],
+  "cat": "Trials and research",
+  "matters": "Ask about trials early, not as a last resort \u2014 some trials only accept patients before certain treatments. ClinicalTrials.gov is the public registry; this app searches it live.",
+  "plain": "A clinical trial is a research study testing whether a new treatment, combination, or approach is safe and works. Trials are how today's standard treatments were proven. Joining one means extra monitoring and paperwork, and usually the standard treatment plus (or compared against) something new \u2014 not no treatment.",
+  "short": "A research study testing new treatments, with close monitoring and strict rules.",
+  "term": "Clinical trial"
+ },
+ {
+  "aka": [
+   "phase 1",
+   "phase 2",
+   "phase 3",
+   "phase i",
+   "phase ii",
+   "phase iii"
+  ],
+  "ask": [
+   "What phase is this trial, and what is it mainly trying to learn?"
+  ],
+  "cat": "Trials and research",
+  "matters": "The phase tells you what the study is really for. Phase is not a quality grade \u2014 a phase 1 trial is not 'worse,' it is earlier.",
+  "plain": "Phase 1 trials test safety and dose in a small group. Phase 2 trials ask whether the treatment shows real effect against the cancer. Phase 3 trials compare the new approach against the current standard in a large group, and are the step before a treatment can become standard.",
+  "short": "Phase 1 = safety, Phase 2 = does it work, Phase 3 = is it better than the standard.",
+  "term": "Trial phases"
+ },
+ {
+  "aka": [
+   "inclusion criteria",
+   "exclusion criteria",
+   "who can join"
+  ],
+  "ask": [
+   "Can you check this trial's eligibility against our case?",
+   "If we are not eligible now, could that change?"
+  ],
+  "cat": "Trials and research",
+  "matters": "Eligibility is exact \u2014 age ranges, prior treatments, blood values, even the tumor's markers. The trial team makes the final call; a 'no' is about the study's rules, not about your worthiness.",
+  "plain": "Every trial lists who may join: the diagnosis, prior treatments allowed, age, general health, lab values, and often specific genetic markers. These rules protect participants and keep the study's results meaningful. Meeting them is called being eligible.",
+  "short": "The checklist a patient must match to join a specific trial.",
+  "term": "Eligibility criteria"
+ },
+ {
+  "aka": [
+   "informed consent form"
+  ],
+  "ask": [
+   "Can we take the consent form home before deciding?",
+   "What are the alternatives if we say no?"
+  ],
+  "cat": "Trials and research",
+  "matters": "You can always withdraw from a trial. Signing consent is the start of a choice, not the end of one.",
+  "plain": "Before joining a trial, you receive a detailed document describing the treatment, the schedule, the risks, and the alternatives, and you sign to show you understood. You may take it home, discuss it, and ask questions. Joining is voluntary, and leaving a trial is always allowed.",
+  "short": "The document \u2014 and conversation \u2014 explaining a trial fully before you agree to join.",
+  "term": "Informed consent"
+ },
+ {
+  "aka": [
+   "best standard treatment",
+   "current standard"
+  ],
+  "ask": [
+   "What is the standard of care for this exact diagnosis?",
+   "Where does our plan match it, and where does it differ?"
+  ],
+  "cat": "Trials and research",
+  "matters": "Knowing the standard lets you judge every other suggestion \u2014 including trial offers and second opinions \u2014 against a baseline.",
+  "plain": "Standard of care means the treatment approach that experts agree, based on evidence, is appropriate for a specific diagnosis. For glioblastoma it is surgery, then chemoradiation, then adjuvant temozolomide. Trials often build on the standard rather than replacing it.",
+  "short": "The evidence-based treatment experts agree is appropriate for a diagnosis.",
+  "term": "Standard of care"
+ },
+ {
+  "aka": [
+   "brain oncologist",
+   "neuro oncologist"
+  ],
+  "ask": [
+   "Who is the lead doctor coordinating our care?",
+   "How do we reach the team between visits?"
+  ],
+  "cat": "Care and the team",
+  "matters": "One named coordinator matters. In a crisis, knowing exactly who to call saves hours.",
+  "plain": "A neuro-oncologist specializes in cancers of the brain and nervous system and usually coordinates the medical side of care \u2014 chemo, trials, follow-up scans. The core team also includes the neurosurgeon, the radiation oncologist, nurses, and often social work and palliative care.",
+  "short": "A doctor specializing in brain and nervous-system cancers; often the care coordinator.",
+  "term": "Neuro-oncologist"
+ },
+ {
+  "aka": [
+   "performance status",
+   "kps",
+   "ecog"
+  ],
+  "ask": [
+   "What is the current performance status?",
+   "What can we do to keep it as strong as possible?"
+  ],
+  "cat": "Care and the team",
+  "matters": "Strength and function are treatment resources. Rest matters, but so do movement, nutrition, and treating fixable problems like swelling or low blood counts.",
+  "plain": "Doctors score how well a person is functioning \u2014 from fully active to needing significant help \u2014 using scales like KPS or ECOG. The score quietly influences which treatments and trials are offered, because stronger patients tolerate more.",
+  "short": "A simple score of how well a person can carry on daily activities.",
+  "term": "Performance status (KPS)"
+ },
+ {
+  "aka": [
+   "supportive care",
+   "comfort care"
+  ],
+  "ask": [
+   "Can we meet the palliative care team now, while treatment continues?"
+  ],
+  "cat": "Care and the team",
+  "matters": "Asking for palliative care early is not giving up \u2014 it is adding a team whose whole job is quality of life, for patient and family.",
+  "plain": "Palliative care focuses on comfort and quality of life \u2014 pain, nausea, sleep, mood, and support for the family \u2014 alongside regular treatment, not instead of it. It can start at any point in a serious illness. It is not the same as hospice.",
+  "short": "Care focused on comfort, symptoms, and family support, given alongside treatment.",
+  "term": "Palliative care"
+ },
+ {
+  "aka": [
+   "end of life care",
+   "comfort measures"
+  ],
+  "ask": [
+   "What would hospice care look like at home?",
+   "When is the right time to talk about it?"
+  ],
+  "cat": "Care and the team",
+  "matters": "Hospice is a service, often at home, not a place you are sent. Families who meet the team early consistently say they wish they had done it sooner.",
+  "plain": "Hospice is care for the final phase of life, when treatment aimed at the tumor stops and all effort goes to comfort, dignity, and time at home with family. It brings nurses, equipment, medicines, and support to the home. Choosing hospice is choosing a different kind of care, not no care.",
+  "short": "Comfort-focused care for the final phase of life, usually provided at home.",
+  "term": "Hospice"
+ }
+]
