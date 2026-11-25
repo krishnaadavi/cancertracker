@@ -1,10 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { DISCLAIMER, type GlossaryTerm } from "@/lib/data";
 import { termSlug } from "@/lib/data";
 import { StarButton } from "@/components/StarButton";
+import { ShareButton } from "@/components/ShareButton";
 
 function TermCard({ term }: { term: GlossaryTerm }) {
   return (
@@ -40,7 +42,7 @@ function TermCard({ term }: { term: GlossaryTerm }) {
   );
 }
 
-export default function PlainWords() {
+function PlainWordsInner() {
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<any>(null);
@@ -49,15 +51,31 @@ export default function PlainWords() {
   const [decoding, setDecoding] = useState(false);
   const [decoded, setDecoded] = useState<any>(null);
 
-  async function explain(e: React.FormEvent) {
-    e.preventDefault();
+  // The homepage hero ("Type what the doctor said") lands here with ?q= —
+  // prefill the box and run the explanation once, exactly as if typed here.
+  const searchParams = useSearchParams();
+  const ranQuery = useRef(false);
+  useEffect(() => {
+    const q = searchParams.get("q");
+    if (q && !ranQuery.current) {
+      ranQuery.current = true;
+      setText(q);
+      void explain(undefined, q);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchParams]);
+
+  async function explain(e?: React.FormEvent, preset?: string) {
+    e?.preventDefault();
+    const input = (preset ?? text).trim();
+    if (!input) return;
     setBusy(true);
     setResult(null);
     try {
       const res = await fetch("/api/explain", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text }),
+        body: JSON.stringify({ text: input }),
       });
       setResult(await res.json());
     } catch {
@@ -90,6 +108,9 @@ export default function PlainWords() {
         Paste a word — or a line from a report — and get it back in plain
         language. The curated library answers first; Muse Ember covers what
         the library does not reach, and says so.
+      </p>
+      <p>
+        <ShareButton title="Plain Words — CancerTracker" />
       </p>
 
       <form onSubmit={explain} className="card">
@@ -213,5 +234,13 @@ export default function PlainWords() {
         </p>
       )}
     </div>
+  );
+}
+
+export default function PlainWords() {
+  return (
+    <Suspense>
+      <PlainWordsInner />
+    </Suspense>
   );
 }

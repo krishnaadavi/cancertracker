@@ -2,7 +2,7 @@ import Link from "next/link";
 import { centers } from "@/lib/centers";
 
 export const metadata = {
-  title: "Centers & Specialists — CancerTracker",
+  title: "Centers & Specialists — US Brain Tumor Programs",
   description:
     "Major US brain tumor programs and verified specialists, with official program and profile links. Not a ranking.",
 };

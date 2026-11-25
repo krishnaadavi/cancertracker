@@ -1,0 +1,201 @@
+// Single source of truth for the site's structure: the four doors that
+// organize every surface, used by the header nav, the homepage, and the
+// footer sitemap. Every existing URL is listed exactly once as a door
+// link (plus a small "Your pages" utility group).
+
+export const SITE_URL = "https://cancertracker.vercel.app";
+export const SITE_NAME = "CancerTracker";
+export const SITE_TAGLINE = "Brain cancer, explained plainly, on one page.";
+export const SITE_DESCRIPTION =
+  "A brain tumor diagnosis brings medical language, hard decisions, and a changed life at home. CancerTracker explains all of it plainly, in one place — the words, the brain, the pathways, the centers, the trials, and daily life — with no account and nothing to sell.";
+
+export interface DoorLink {
+  href: string;
+  label: string;
+  blurb: string;
+}
+
+export interface Door {
+  id: string;
+  title: string;
+  promise: string;
+  links: DoorLink[];
+}
+
+export const DOORS: Door[] = [
+  {
+    id: "understand",
+    title: "Understand",
+    promise: "The words and the brain, in plain language.",
+    links: [
+      {
+        href: "/plain-words",
+        label: "Plain Words",
+        blurb: "Type what the doctor said — get it back in plain language.",
+      },
+      {
+        href: "/anatomy",
+        label: "Brain Anatomy",
+        blurb: "Lobes, ventricles, and fluid — what each part does, and what changes when a tumor is there.",
+      },
+      {
+        href: "/glossary",
+        label: "Glossary",
+        blurb: "Every medical word you will hear, explained plainly.",
+      },
+      {
+        href: "/stats",
+        label: "The Numbers (Stats)",
+        blurb: "How common brain tumors are, malignant vs. benign — sourced and in context.",
+      },
+    ],
+  },
+  {
+    id: "navigate",
+    title: "Navigate",
+    promise: "The path, the places, and the decisions.",
+    links: [
+      {
+        href: "/#atlas",
+        label: "Pathway Atlas (Explore)",
+        blurb: "Every brain tumor has a path — walk it one branch at a time.",
+      },
+      {
+        href: "/my-page",
+        label: "My Page",
+        blurb: "Your tumor type and grade on one page, with questions for the next appointment.",
+      },
+      {
+        href: "/centers",
+        label: "Centers & Specialists",
+        blurb: "26 US brain tumor programs by region, with verified specialists. Not a ranking.",
+      },
+      {
+        href: "/trials",
+        label: "Clinical Trials",
+        blurb: "Live search of recruiting brain tumor trials.",
+      },
+      {
+        href: "/second-opinion",
+        label: "Second Opinion",
+        blurb: "How it actually works — records, DICOM scans, pathology, and a script for your team.",
+      },
+    ],
+  },
+  {
+    id: "live",
+    title: "Live With It",
+    promise: "Daily life at home, tracked and explained.",
+    links: [
+      {
+        href: "/life-at-home",
+        label: "Life at Home",
+        blurb: "Home-care checklists, plus behavior and memory changes — by cause, in plain words.",
+      },
+      {
+        href: "/tracker",
+        label: "Tracker",
+        blurb: "Seizure log, medicines and steroid taper, symptom diary — stored only on your device.",
+      },
+      {
+        href: "/evidence",
+        label: "Evidence & Research",
+        blurb: "Keto, fasting, TTFields, supplements — graded Established, Emerging, or Unproven, with sources.",
+      },
+      {
+        href: "/red-flags",
+        label: "Red Flags",
+        blurb: "When to call the care team now, and what can wait for the next visit.",
+      },
+      {
+        href: "/logistics",
+        label: "Logistics & Support",
+        blurb: "Insurance appeals, FMLA, disability, travel and lodging, telling the kids and an employer.",
+      },
+    ],
+  },
+  {
+    id: "connect",
+    title: "Connect",
+    promise: "People on the same road, and words for everyone else.",
+    links: [
+      {
+        href: "/community",
+        label: "Community",
+        blurb: "Questions families actually ask — post-op care, LITT, caregiving — with curated answers.",
+      },
+      {
+        href: "/connect",
+        label: "Connect",
+        blurb: "Find people who have been through the same tumor, grade, and road.",
+      },
+      {
+        href: "/family-update",
+        label: "Family Update",
+        blurb: "Compose one update that keeps everyone informed — copy it anywhere.",
+      },
+    ],
+  },
+];
+
+export const YOUR_PAGES: DoorLink[] = [
+  {
+    href: "/my-page",
+    label: "My Page",
+    blurb: "Your one-page brief and appointment question builder.",
+  },
+  {
+    href: "/saved",
+    label: "Saved",
+    blurb: "Pages, terms, and preferences saved on this device.",
+  },
+];
+
+export interface Situation {
+  title: string;
+  line: string;
+  links: DoorLink[];
+}
+
+export const SITUATIONS: Situation[] = [
+  {
+    title: "Just diagnosed",
+    line: "The first days are language and shock. Start with what it is and what the words mean.",
+    links: [
+      { href: "/my-page", label: "Your one-page brief", blurb: "" },
+      { href: "/plain-words", label: "Decode the words", blurb: "" },
+      { href: "/anatomy", label: "See the brain, plainly", blurb: "" },
+      { href: "/stats", label: "The numbers, in context", blurb: "" },
+    ],
+  },
+  {
+    title: "Surgery is done — heading home",
+    line: "The hospital hands you a person and a folder. Here is the home half of care.",
+    links: [
+      { href: "/life-at-home", label: "Home-care checklists", blurb: "" },
+      { href: "/red-flags", label: "Red flags — when to call", blurb: "" },
+      { href: "/tracker", label: "Start the daily tracker", blurb: "" },
+      { href: "/family-update", label: "Update the family once", blurb: "" },
+    ],
+  },
+  {
+    title: "In treatment now",
+    line: "Radiation, medicines, scans, waiting. Track it, question it, check what else exists.",
+    links: [
+      { href: "/tracker", label: "Meds, tapers & symptoms", blurb: "" },
+      { href: "/trials", label: "Search live trials", blurb: "" },
+      { href: "/evidence", label: "What the research says", blurb: "" },
+      { href: "/second-opinion", label: "Get a second opinion", blurb: "" },
+    ],
+  },
+  {
+    title: "I'm a caregiver or family",
+    line: "You are holding the logistics, the updates, and the worry. This half is for you.",
+    links: [
+      { href: "/life-at-home", label: "Behavior & memory changes", blurb: "" },
+      { href: "/community", label: "Questions families ask", blurb: "" },
+      { href: "/logistics", label: "Work, insurance & travel", blurb: "" },
+      { href: "/connect", label: "Find people on this road", blurb: "" },
+    ],
+  },
+];

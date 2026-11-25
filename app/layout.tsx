@@ -1,32 +1,29 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { DISCLAIMER } from "@/lib/data";
+import { DOORS, SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL, YOUR_PAGES } from "@/lib/site";
 import "./globals.css";
 
-export const metadata = {
-  title: "CancerTracker — brain cancer, explained plainly",
-  description:
-    "Brain cancer, explained plainly, on one page: the words, the pathways, the questions, the trials — and people on the same road.",
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "CancerTracker — brain cancer, explained plainly",
+    template: "%s — CancerTracker",
+  },
+  description: SITE_DESCRIPTION,
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    url: SITE_URL,
+    title: "CancerTracker — brain cancer, explained plainly",
+    description: SITE_DESCRIPTION,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "CancerTracker — brain cancer, explained plainly",
+    description: SITE_DESCRIPTION,
+  },
 };
-
-const NAV = [
-  { href: "/", label: "Explore" },
-  { href: "/my-page", label: "My Page" },
-  { href: "/plain-words", label: "Plain Words" },
-  { href: "/glossary", label: "Glossary" },
-  { href: "/anatomy", label: "Anatomy" },
-  { href: "/trials", label: "Trials" },
-  { href: "/saved", label: "Saved" },
-  { href: "/connect", label: "Connect" },
-  { href: "/community", label: "Community" },
-  { href: "/centers", label: "Centers" },
-  { href: "/stats", label: "Stats" },
-  { href: "/life-at-home", label: "Life at Home" },
-  { href: "/evidence", label: "Evidence" },
-  { href: "/tracker", label: "Tracker" },
-  { href: "/second-opinion", label: "Second Opinion" },
-  { href: "/logistics", label: "Logistics" },
-  { href: "/family-update", label: "Family Update" },
-];
 
 export default function RootLayout({
   children,
@@ -37,24 +34,73 @@ export default function RootLayout({
     <html lang="en">
       <body>
         <header className="site-header">
-          <Link href="/" className="brand">
-            CancerTracker
-          </Link>
-          <p className="brand-sub">Brain cancer, explained plainly, on one page.</p>
-          <nav className="main-nav" aria-label="Main">
-            {NAV.map((n) => (
-              <Link key={n.href} href={n.href}>
-                {n.label}
+          <div className="header-inner">
+            <Link href="/" className="brand">
+              CancerTracker
+            </Link>
+            <p className="brand-sub">{SITE_TAGLINE}</p>
+            <nav className="main-nav" aria-label="Main">
+              <Link href="/plain-words" className="nav-cta">
+                Plain Words
               </Link>
-            ))}
-          </nav>
+              {DOORS.map((door) => (
+                <details key={door.id} className="nav-group">
+                  <summary>{door.title}</summary>
+                  <div className="nav-panel">
+                    <p className="nav-promise">{door.promise}</p>
+                    {door.links.map((l) => (
+                      <Link key={l.href + l.label} href={l.href} className="nav-panel-link">
+                        <strong>{l.label}</strong>
+                        <span>{l.blurb}</span>
+                      </Link>
+                    ))}
+                  </div>
+                </details>
+              ))}
+              <Link href="/tracker" className="nav-cta">
+                Tracker
+              </Link>
+            </nav>
+          </div>
         </header>
         <main className="page">{children}</main>
         <footer className="site-footer">
+          <nav className="footer-sitemap" aria-label="All pages">
+            {DOORS.map((door) => (
+              <div key={door.id} className="footer-col">
+                <h3>{door.title}</h3>
+                <ul>
+                  {door.links.map((l) => (
+                    <li key={l.href + l.label}>
+                      <Link href={l.href}>{l.label}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+            <div className="footer-col">
+              <h3>Your pages</h3>
+              <ul>
+                {YOUR_PAGES.map((l) => (
+                  <li key={l.href}>
+                    <Link href={l.href}>{l.label}</Link>
+                  </li>
+                ))}
+                <li>
+                  <Link href="/red-flags">Red flags — when to call now</Link>
+                </li>
+              </ul>
+            </div>
+          </nav>
           <p className="disclaimer">{DISCLAIMER}</p>
           <p>
-            <Link href="/red-flags">Red flags — when to call now</Link>
-            {" · "}
+            Statistics are cited to their sources on each page (American
+            Cancer Society, CBTRUS, NCI). Explanations are curated, and
+            Muse Ember answers are labeled where they appear. No account is
+            needed anywhere on this site, and Tracker data never leaves your
+            device.
+          </p>
+          <p>
             Built for the Muse Ember Hackathon, Nov 23 – Dec 2, 2026.
           </p>
         </footer>

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { brainParts } from "@/lib/anatomy";
+import { ShareButton } from "@/components/ShareButton";
 
 // Original schematic side-view diagram, drawn in code for this site.
 // It is a teaching sketch — proportions are simplified on purpose and
@@ -32,6 +33,9 @@ export default function AnatomyPage() {
         what it does, and what you may notice at home when a tumor or its
         treatment affects it. Where a tumor sits explains a great deal of
         what a family sees.
+      </p>
+      <p>
+        <ShareButton title="The Brain, in Plain Words — CancerTracker" />
       </p>
       <p className="notice">
         The diagram is an original schematic drawn for this site —

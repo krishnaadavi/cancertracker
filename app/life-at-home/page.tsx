@@ -2,7 +2,7 @@ import Link from "next/link";
 import { homeChecklists, behaviorCauses } from "@/lib/home-life";
 
 export const metadata = {
-  title: "Life at Home — CancerTracker",
+  title: "Life at Home — Home Care, Behavior & Memory Changes",
   description:
     "Brain tumor home care checklists and a by-cause guide to behavior and memory changes: steroids, fatigue, location, and what actually helps.",
 };

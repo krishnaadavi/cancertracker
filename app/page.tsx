@@ -1,12 +1,55 @@
 "use client";
 
+import { useState } from "react";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { atlasNodes, atlasSections } from "@/lib/atlas";
 import { guides } from "@/lib/data";
 import { usePrefs } from "@/lib/local";
 import { StarButton } from "@/components/StarButton";
+import { DOORS, SITUATIONS } from "@/lib/site";
+import { headlineStats } from "@/lib/stats";
 
-export default function ExploreHome() {
+const DAILY = [
+  {
+    href: "/tracker",
+    title: "Tracker — the daily record",
+    line: "Seizures, medicines and steroid tapers, symptoms — logged in 30 seconds a day, kept only on your device, ready to show the care team.",
+  },
+  {
+    href: "/family-update",
+    title: "Family Update — say it once",
+    line: "Compose one clear update — what happened, what it means, what is next — and copy it to every group chat instead of repeating the hardest news.",
+  },
+  {
+    href: "/anatomy",
+    title: "Anatomy — the brain, visual",
+    line: "Tap a part of the brain and see what it does — and why a tumor there changes memory, speech, mood, or movement the way it does.",
+  },
+];
+
+const TRUST = [
+  {
+    title: "Sources cited",
+    line: "Statistics come from the American Cancer Society, CBTRUS, and NCI; centers link to official program pages; research is graded with its studies named.",
+  },
+  {
+    title: "No account, ever",
+    line: "Nothing here needs a sign-up. What you save and track stays in this browser, on this device — it is never sent anywhere.",
+  },
+  {
+    title: "AI is labeled",
+    line: "Curated explanations come first. Where Muse Ember writes an answer, the page says so, plainly.",
+  },
+  {
+    title: "Not medical advice",
+    line: "This site explains information. Your care team's guidance always wins — and the red flags page says when to stop reading and call.",
+  },
+];
+
+export default function Home() {
+  const router = useRouter();
+  const [said, setSaid] = useState("");
   const { prefs } = usePrefs();
   const myGuide = guides.find((g) => g.id === prefs.tumorType);
   const myTypeNode = atlasNodes.find((n) => n.guideId === prefs.tumorType);
@@ -14,19 +57,63 @@ export default function ExploreHome() {
     ? atlasNodes.find((n) => n.id === `grade-${prefs.grade}`)
     : undefined;
 
+  function explainSaid(e: React.FormEvent) {
+    e.preventDefault();
+    const q = said.trim();
+    if (q) router.push(`/plain-words?q=${encodeURIComponent(q)}`);
+  }
+
   return (
     <div>
-      <h1>Every brain tumor has a path. Walk it one branch at a time.</h1>
-      <p className="lede">
-        Start from a question, a tumor type, or a grade — then follow the
-        branches: decisions, treatments, their phases, and the turns that can
-        come off each one. Every page is plain language and ends with questions
-        worth asking the care team.
-      </p>
+      {/* ---------- Hero: the problem and the value, on its face ---------- */}
+      <section className="hero">
+        <span className="kind-tag">For patients, caregivers &amp; family</span>
+        <h1>
+          A brain tumor diagnosis, explained plainly — all of it, in one
+          place.
+        </h1>
+        <p className="lede">
+          The diagnosis arrives in medical language, with decisions you have
+          never faced and a life at home that changes overnight. This is the
+          one place that explains <strong>all of it</strong> — the words, the
+          brain, the path of treatment, the centers and trials, the research,
+          and daily life — in plain language, free, with no account.
+        </p>
 
+        <form onSubmit={explainSaid} className="hero-search">
+          <label htmlFor="hero-said">Type what the doctor said</label>
+          <div className="hero-search-row">
+            <input
+              id="hero-said"
+              type="text"
+              value={said}
+              onChange={(e) => setSaid(e.target.value)}
+              placeholder="e.g. “ring-enhancing lesion with peritumoral edema”"
+            />
+            <button className="btn" type="submit" disabled={!said.trim()}>
+              Explain it plainly
+            </button>
+          </div>
+          <p className="small">
+            A word, a phrase, a line from a report — answered from a curated
+            library first, Muse Ember second, always labeled.
+          </p>
+        </form>
+
+        <p className="hero-ctas">
+          <Link className="btn secondary" href="#atlas">
+            Walk the pathway atlas →
+          </Link>{" "}
+          <Link className="btn secondary" href="#doors">
+            See everything on this site →
+          </Link>
+        </p>
+      </section>
+
+      {/* ---------- Personalized return visit ---------- */}
       {(myGuide || myGradeNode) && (
         <div className="card" style={{ borderColor: "var(--green-700)" }}>
-          <span className="kind-tag">Start where you are</span>
+          <span className="kind-tag">Welcome back — your situation</span>
           <h3>
             {myGuide ? myGuide.name : "Your situation"}
             {prefs.grade && prefs.grade !== "Not sure"
@@ -57,6 +144,92 @@ export default function ExploreHome() {
         </div>
       )}
 
+      {/* ---------- Start where you are ---------- */}
+      <section>
+        <h2>Start where you are</h2>
+        <p className="lede">
+          Not by feature — by situation. Pick the one that sounds like today.
+        </p>
+        <div className="grid two">
+          {SITUATIONS.map((s) => (
+            <div key={s.title} className="card situation-card">
+              <h3>{s.title}</h3>
+              <p>{s.line}</p>
+              <ul className="door-links">
+                {s.links.map((l) => (
+                  <li key={l.href + l.label}>
+                    <Link href={l.href}>{l.label} →</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ---------- The four doors ---------- */}
+      <section id="doors">
+        <h2>Everything here, through four doors</h2>
+        <div className="grid two">
+          {DOORS.map((door) => (
+            <div key={door.id} className="card door-card">
+              <span className="kind-tag">{door.title}</span>
+              <p className="door-promise">{door.promise}</p>
+              <ul className="door-links">
+                {door.links.map((l) => (
+                  <li key={l.href + l.label}>
+                    <Link href={l.href}>
+                      <strong>{l.label}</strong>
+                    </Link>
+                    <span className="small"> — {l.blurb}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ---------- Daily use ---------- */}
+      <section>
+        <h2>Built to be opened every day</h2>
+        <div className="grid three">
+          {DAILY.map((d) => (
+            <div key={d.href} className="card daily-card">
+              <h3>
+                <Link href={d.href}>{d.title}</Link>
+              </h3>
+              <p>{d.line}</p>
+              <Link href={d.href} className="go">
+                Open →
+              </Link>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ---------- Stats strip ---------- */}
+      <section className="stats-strip" aria-label="Brain tumor numbers">
+        <div className="stats-strip-grid">
+          {headlineStats.slice(0, 3).map((s) => (
+            <div key={s.label} className="stat-cell">
+              <p className="stat-value">{s.value}</p>
+              <p className="small">{s.label}</p>
+            </div>
+          ))}
+        </div>
+        <p className="small">
+          The headline number counts only malignant tumors — the whole
+          community is about four times bigger.{" "}
+          <Link href="/stats">
+            <strong>See the numbers, in plain words →</strong>
+          </Link>{" "}
+          Sources: American Cancer Society (2026 estimates) and CBTRUS
+          Statistical Report 2025.
+        </p>
+      </section>
+
+      {/* ---------- Red flags ---------- */}
       <div className="card redflags-call">
         <h2 style={{ fontSize: "1.15rem" }}>Red flags — when to call now</h2>
         <p>
@@ -68,6 +241,30 @@ export default function ExploreHome() {
           </Link>
         </p>
       </div>
+
+      {/* ---------- Trust ---------- */}
+      <section>
+        <h2>Why you can trust this page</h2>
+        <div className="grid two">
+          {TRUST.map((t) => (
+            <div key={t.title} className="card trust-card">
+              <h3>{t.title}</h3>
+              <p>{t.line}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ---------- The Atlas (Explore), below the fold ---------- */}
+      <section id="atlas">
+        <h2>The pathway atlas</h2>
+        <p className="lede">
+          Every brain tumor has a path. Start from a question, a tumor type,
+          or a grade — then follow the branches: decisions, treatments, their
+          phases, and the turns that can come off each one. Every page is
+          plain language and ends with questions worth asking the care team.
+        </p>
+      </section>
 
       {atlasSections.map((section) => {
         const nodes = atlasNodes.filter((n) => n.section === section);
@@ -92,7 +289,7 @@ export default function ExploreHome() {
                   </h3>
                   <p>{n.intro}</p>
                   <Link href={`/node/${n.id}`} className="go">
-                    Open →
+                    Open the {n.title} pathway →
                   </Link>
                 </div>
               ))}

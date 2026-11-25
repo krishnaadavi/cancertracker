@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { headlineStats, typeStats, contextStats, statSources } from "@/lib/stats";
+import { ShareButton } from "@/components/ShareButton";
 
 export const metadata = {
-  title: "Brain Tumor Statistics — CancerTracker",
+  title: "Brain Tumor Statistics",
   description:
     "US brain tumor numbers in plain language: malignant vs benign, common types, and survival context — from ACS, CBTRUS, and NCI.",
 };
@@ -35,6 +36,9 @@ export default function StatsPage() {
         tumors a year” — quietly counts only the malignant ones, and makes
         this community look four times smaller than it is. Here are the real
         US figures, what each one actually means, and where it came from.
+      </p>
+      <p>
+        <ShareButton title="Brain Tumor Statistics — CancerTracker" />
       </p>
       <p className="notice">
         Statistics describe populations, not people. No number on this page

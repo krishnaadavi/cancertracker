@@ -2,7 +2,7 @@ import Link from "next/link";
 import { soSteps, recordsNeeded, soChecklist, soSources } from "@/lib/second-opinion";
 
 export const metadata = {
-  title: "Second Opinion — CancerTracker",
+  title: "Second Opinion — How It Actually Works",
   description:
     "How to get a second opinion for a brain tumor, step by step: what centers need (DICOM imaging, pathology slides), how to request records, remote options, and a script for telling your team.",
 };

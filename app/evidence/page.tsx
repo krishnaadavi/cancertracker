@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { evidenceTopics, type Grade } from "@/lib/evidence";
+import { ShareButton } from "@/components/ShareButton";
 
 export const metadata = {
-  title: "Evidence & Research — CancerTracker",
+  title: "Evidence & Research — Keto, Fasting, TTFields, Graded",
   description:
     "Keto, fasting, TTFields, supplements and cannabis for brain tumors — graded honestly: established, emerging, or unproven, with sources.",
 };
@@ -25,6 +26,9 @@ export default function EvidencePage() {
         <strong>Emerging</strong> (real research, human proof not there
         yet), or <strong>Unproven / risky</strong> — with the studies named,
         so you can see exactly what the grade rests on.
+      </p>
+      <p>
+        <ShareButton title="Evidence & Research, Graded — CancerTracker" />
       </p>
       <p className="notice">
         This page is a research summary, not medical advice, and not a

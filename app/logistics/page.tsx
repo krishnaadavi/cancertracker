@@ -2,7 +2,7 @@ import Link from "next/link";
 import { logisticsSections } from "@/lib/logistics";
 
 export const metadata = {
-  title: "Logistics & Support — CancerTracker",
+  title: "Logistics & Support — Insurance Appeals, FMLA, Disability, Travel",
   description:
     "The non-medical work of a brain tumor, in plain steps: insurance appeals, FMLA, disability, travel and lodging, telling the kids, telling an employer — and who to call first.",
 };

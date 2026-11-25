@@ -1,4 +1,11 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Red Flags — When to Call the Care Team Now",
+  description:
+    "Brain tumor red flags in plain words: a seizure, fever after surgery, a worsening headache, new confusion — what needs a call now, and what can wait for the next visit.",
+};
 
 const CALL_NOW: { text: string; href?: string; linkLabel?: string }[] = [
   { text: "A seizure — especially a first one, or one longer than usual", href: "/node/ward-seizures", linkLabel: "About seizures and EEG" },
