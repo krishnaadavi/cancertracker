@@ -54,6 +54,18 @@ export async function ensureTables(): Promise<boolean> {
       total_tokens INTEGER NOT NULL DEFAULT 0,
       cost_usd NUMERIC(12, 6) NOT NULL DEFAULT 0
     )`;
+  await db`
+    CREATE TABLE IF NOT EXISTS community_submissions (
+      id TEXT PRIMARY KEY,
+      name TEXT NOT NULL,
+      contact TEXT NOT NULL DEFAULT '',
+      category TEXT NOT NULL,
+      title TEXT NOT NULL,
+      story TEXT NOT NULL,
+      consent BOOLEAN NOT NULL DEFAULT false,
+      status TEXT NOT NULL DEFAULT 'pending_review',
+      created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    )`;
   initialized = true;
   return true;
 }

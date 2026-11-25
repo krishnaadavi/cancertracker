@@ -16,6 +16,9 @@ const NAV = [
   { href: "/trials", label: "Trials" },
   { href: "/saved", label: "Saved" },
   { href: "/connect", label: "Connect" },
+  { href: "/community", label: "Community" },
+  { href: "/centers", label: "Centers" },
+  { href: "/stats", label: "Stats" },
   { href: "/family-update", label: "Family Update" },
 ];
 
