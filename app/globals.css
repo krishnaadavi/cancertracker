@@ -216,3 +216,21 @@ table.trace th { background: var(--cream-2); }
 }
 .checklist label { font-weight: normal; display: block; padding: 0.3rem 0; font-size: 1rem; }
 .checklist input { margin-right: 0.5rem; transform: scale(1.2); }
+
+/* Anatomy diagram */
+.anatomy-wrap { display: grid; gap: 1rem; }
+@media (min-width: 760px) { .anatomy-wrap { grid-template-columns: 1fr 1fr; align-items: start; } }
+.brain-svg { width: 100%; height: auto; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
+.brain-label { font-size: 13px; fill: var(--green-950); font-family: Georgia, serif; pointer-events: none; }
+.brain-face { font-size: 12px; fill: var(--ink-soft); font-family: Georgia, serif; }
+
+/* Evidence grades */
+.grade { display: inline-block; border-radius: 6px; padding: 0.15rem 0.6rem; font-size: 0.85rem; font-weight: bold; letter-spacing: 0.04em; text-transform: uppercase; }
+.grade-established { background: var(--green-100); color: var(--green-800); }
+.grade-emerging { background: #fbf0d3; color: #7a5b12; }
+.grade-unproven { background: var(--red-soft); color: var(--red); }
+
+@media print {
+  .site-header, .site-footer, .main-nav { display: none; }
+  .page { max-width: none; }
+}

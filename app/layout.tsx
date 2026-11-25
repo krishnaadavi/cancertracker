@@ -13,12 +13,15 @@ const NAV = [
   { href: "/my-page", label: "My Page" },
   { href: "/plain-words", label: "Plain Words" },
   { href: "/glossary", label: "Glossary" },
+  { href: "/anatomy", label: "Anatomy" },
   { href: "/trials", label: "Trials" },
   { href: "/saved", label: "Saved" },
   { href: "/connect", label: "Connect" },
   { href: "/community", label: "Community" },
   { href: "/centers", label: "Centers" },
   { href: "/stats", label: "Stats" },
+  { href: "/life-at-home", label: "Life at Home" },
+  { href: "/evidence", label: "Evidence" },
   { href: "/family-update", label: "Family Update" },
 ];
 
