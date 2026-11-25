@@ -22,11 +22,56 @@ CancerTracker provides information only. It is not medical advice.
 ## Repository contents
 
 - `SPEC.md` — the product spec
-- `content/glossary.json` — the curated 52-term glossary
-- `content/guides.json` — the curated brain-tumor guides
+- `content/glossary.json` — the curated 52-term glossary (the app adds 5 atlas terms defined in the pathway spec, serving 57)
+- `content/guides.json` — the curated brain-tumor guides and the 35-question appointment bank
 - `docs/` — the demo script and the submission checklist
+- `app/`, `lib/`, `components/` — the CancerTracker website (Next.js, below)
 
-The app itself runs as a hosted web application; the live demonstration is the 3-minute demo video filed with the submission.
+## The website
+
+This repo is now the full, deployable CancerTracker website (Next.js App
+Router + TypeScript): the Pathway Atlas (32 curated nodes), My Page with the
+guides and appointment question builder, Plain Words + Report Decoder,
+Glossary, live ClinicalTrials.gov trials, device-local Saved favorites and
+preferences, Connect peer profiles (Neon Postgres), the Family Update
+composer, the Red Flags page, and a password-gated `/admin` Ember trace.
+
+Curated content always answers first. Muse Ember (via the Meta Model API,
+reached through the project relay at
+`https://cancertracker-relay.vercel.app/api/ember`) covers only what the
+library does not reach: unmatched Plain Words terms, full report decoding,
+and plain-language trial eligibility. Every Ember call is logged to the
+database trace with token counts and estimated cost against the $10 cap;
+prompts are stored in the database only and never appear in the admin view
+or exports.
+
+### Run locally
+
+```bash
+npm install
+cp .env.example .env.local   # fill in the values you have; all are optional
+npm run dev
+```
+
+Without any environment variables the site still runs: curated content,
+atlas, trials, saved, family update, and red flags all work; Connect and
+the trace show "not configured" states, and Ember features fall back to
+the library.
+
+### Environment variables
+
+| Variable | What it is | Where it comes from |
+| --- | --- | --- |
+| `DATABASE_URL` | Neon Postgres connection string (peer profiles, connection requests, Ember trace) | Vercel: Storage → Create Database → Neon, connected to this project |
+| `RELAY_SECRET` | Shared secret the site presents to the Ember relay | Must match `RELAY_SECRET` on the `cancertracker-relay` Vercel project |
+| `ADMIN_PASSWORD` | Password for the `/admin` trace page | Chosen by the site owner |
+
+### Deploy on Vercel
+
+1. Import this repo as a new Vercel project (framework: Next.js, defaults are fine).
+2. In the project: Storage → Create Database → Neon → connect it to the project (sets `DATABASE_URL`).
+3. In Settings → Environment Variables, set `RELAY_SECRET` (same value as the relay project) and `ADMIN_PASSWORD`.
+4. Deploy. Tables are created automatically on first use.
 
 ## Status
 

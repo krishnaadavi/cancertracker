@@ -1,0 +1,209 @@
+"use client";
+
+import { Suspense, useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { usePrefs } from "@/lib/local";
+import { StarButton } from "@/components/StarButton";
+
+interface Trial {
+  nctId: string;
+  title: string;
+  status: string;
+  phases: string;
+  conditions: string;
+  summary: string;
+  eligibility: string;
+  locations: string[];
+  url: string;
+}
+
+const TYPE_QUERIES: Record<string, string> = {
+  glioblastoma: "glioblastoma",
+  glioma: "glioma",
+  meningioma: "meningioma",
+  "brain-mets": "brain metastases",
+};
+
+function TrialsInner() {
+  const searchParams = useSearchParams();
+  const { prefs } = usePrefs();
+  const [condition, setCondition] = useState("brain tumor");
+  const [recruiting, setRecruiting] = useState(true);
+  const [trials, setTrials] = useState<Trial[]>([]);
+  const [total, setTotal] = useState<number | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const [elig, setElig] = useState<Record<string, any>>({});
+  const [eligBusy, setEligBusy] = useState<string>("");
+
+  useEffect(() => {
+    const fromUrl = searchParams.get("type");
+    if (fromUrl && TYPE_QUERIES[fromUrl]) {
+      setCondition(TYPE_QUERIES[fromUrl]);
+      runSearch(TYPE_QUERIES[fromUrl], true);
+    } else if (prefs.tumorType && TYPE_QUERIES[prefs.tumorType]) {
+      setCondition(TYPE_QUERIES[prefs.tumorType]);
+      runSearch(TYPE_QUERIES[prefs.tumorType], true);
+    } else {
+      runSearch("brain tumor", true);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [prefs.tumorType]);
+
+  async function runSearch(cond: string, rec: boolean) {
+    setBusy(true);
+    setError("");
+    try {
+      const res = await fetch(
+        `/api/trials?condition=${encodeURIComponent(cond)}&recruiting=${rec ? "1" : "0"}`
+      );
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error ?? "Search failed");
+      setTrials(data.trials);
+      setTotal(data.total);
+    } catch (e: any) {
+      setError(e.message ?? "Search failed. Try again in a moment.");
+      setTrials([]);
+      setTotal(null);
+    }
+    setBusy(false);
+  }
+
+  async function explainEligibility(t: Trial) {
+    setEligBusy(t.nctId);
+    try {
+      const res = await fetch("/api/eligibility", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ criteria: t.eligibility }),
+      });
+      const data = await res.json();
+      setElig((prev) => ({ ...prev, [t.nctId]: data }));
+    } catch {
+      setElig((prev) => ({ ...prev, [t.nctId]: { source: "error" } }));
+    }
+    setEligBusy("");
+  }
+
+  return (
+    <div>
+      <h1>Clinical trials — live from ClinicalTrials.gov</h1>
+      <p className="lede">
+        Real, current listings for brain tumors. Trials are part of the
+        conversation from the very beginning, not a last resort — and some
+        only accept patients before certain treatments, so it is worth
+        looking early.
+      </p>
+      <form
+        className="card"
+        onSubmit={(e) => {
+          e.preventDefault();
+          runSearch(condition, recruiting);
+        }}
+      >
+        <label htmlFor="cond">Condition or tumor type</label>
+        <input
+          id="cond"
+          type="text"
+          value={condition}
+          onChange={(e) => setCondition(e.target.value)}
+        />
+        <label style={{ fontWeight: "normal" }}>
+          <input
+            type="checkbox"
+            checked={recruiting}
+            onChange={(e) => setRecruiting(e.target.checked)}
+          />{" "}
+          Recruiting only
+        </label>
+        <br />
+        <button className="btn" type="submit" disabled={busy}>
+          {busy ? "Searching…" : "Search trials"}
+        </button>
+      </form>
+
+      {error && <p className="notice error">{error}</p>}
+      {total !== null && (
+        <p className="small">
+          {total} matching studies on ClinicalTrials.gov — showing the first{" "}
+          {trials.length}.
+        </p>
+      )}
+      {trials.map((t) => (
+        <div className="card" key={t.nctId}>
+          <StarButton
+            fav={{
+              kind: "trial",
+              id: t.nctId,
+              label: t.title,
+              href: t.url,
+            }}
+          />
+          <span className="kind-tag">
+            {t.status}
+            {t.phases ? ` · ${t.phases}` : ""}
+          </span>
+          <h3>
+            <a href={t.url} target="_blank" rel="noreferrer">
+              {t.title}
+            </a>
+          </h3>
+          <p className="small">
+            {t.nctId} · {t.conditions}
+          </p>
+          <p>{t.summary}</p>
+          {t.locations.length > 0 && (
+            <p className="small">Sites include: {t.locations.join(" · ")}</p>
+          )}
+          {elig[t.nctId]?.source === "ember" ? (
+            <div>
+              <span className="label-ember">Explained by Muse Ember</span>
+              <div className="output-box" style={{ marginTop: "0.5rem" }}>
+                {elig[t.nctId].explanation}
+              </div>
+              <p className="small">
+                Only the trial team can say whether a specific person
+                qualifies.
+              </p>
+            </div>
+          ) : elig[t.nctId]?.source === "none" ? (
+            <p className="small">
+              Plain-language eligibility is not available right now
+              {elig[t.nctId].emberConfigured
+                ? " — Ember did not answer."
+                : " — Ember is not configured on this site yet."}{" "}
+              The full criteria are on the{" "}
+              <a href={t.url} target="_blank" rel="noreferrer">
+                listing
+              </a>
+              .
+            </p>
+          ) : (
+            <button
+              className="btn secondary"
+              onClick={() => explainEligibility(t)}
+              disabled={eligBusy === t.nctId}
+            >
+              {eligBusy === t.nctId
+                ? "Translating…"
+                : "Who is this for? (plain language)"}
+            </button>
+          )}
+        </div>
+      ))}
+      {!busy && total === 0 && (
+        <p className="notice">
+          No studies matched. Try a broader word — "glioma" or "brain tumor".
+        </p>
+      )}
+    </div>
+  );
+}
+
+export default function TrialsPage() {
+  return (
+    <Suspense fallback={<p>Loading trials…</p>}>
+      <TrialsInner />
+    </Suspense>
+  );
+}

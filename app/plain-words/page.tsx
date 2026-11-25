@@ -1,0 +1,217 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { DISCLAIMER, type GlossaryTerm } from "@/lib/data";
+import { termSlug } from "@/lib/data";
+import { StarButton } from "@/components/StarButton";
+
+function TermCard({ term }: { term: GlossaryTerm }) {
+  return (
+    <div className="card">
+      <StarButton
+        fav={{
+          kind: "term",
+          id: term.term,
+          label: term.term,
+          href: `/glossary#${termSlug(term.term)}`,
+        }}
+      />
+      <span className="label-library">Curated library</span>
+      <h3>{term.term}</h3>
+      <p>
+        <strong>{term.short}</strong>
+      </p>
+      <p>{term.plain}</p>
+      <p>
+        <em>Why it matters:</em> {term.matters}
+      </p>
+      {term.ask.length > 0 && (
+        <div className="questions">
+          <h3>Questions to ask</h3>
+          <ul>
+            {term.ask.map((q, i) => (
+              <li key={i}>{q}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default function PlainWords() {
+  const [text, setText] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [result, setResult] = useState<any>(null);
+
+  const [report, setReport] = useState("");
+  const [decoding, setDecoding] = useState(false);
+  const [decoded, setDecoded] = useState<any>(null);
+
+  async function explain(e: React.FormEvent) {
+    e.preventDefault();
+    setBusy(true);
+    setResult(null);
+    try {
+      const res = await fetch("/api/explain", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text }),
+      });
+      setResult(await res.json());
+    } catch {
+      setResult({ source: "error" });
+    }
+    setBusy(false);
+  }
+
+  async function decode(e: React.FormEvent) {
+    e.preventDefault();
+    setDecoding(true);
+    setDecoded(null);
+    try {
+      const res = await fetch("/api/decode", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ report }),
+      });
+      setDecoded(await res.json());
+    } catch {
+      setDecoded({ source: "error" });
+    }
+    setDecoding(false);
+  }
+
+  return (
+    <div>
+      <h1>Plain Words</h1>
+      <p className="lede">
+        Paste a word — or a line from a report — and get it back in plain
+        language. The curated library answers first; Muse Ember covers what
+        the library does not reach, and says so.
+      </p>
+
+      <form onSubmit={explain} className="card">
+        <label htmlFor="pw-input">A word, or a line from a report</label>
+        <input
+          id="pw-input"
+          type="text"
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          placeholder="e.g. peritumoral edema, or a sentence from the MRI report"
+        />
+        <button className="btn" type="submit" disabled={busy || !text.trim()}>
+          {busy ? "Working…" : "Explain it plainly"}
+        </button>
+      </form>
+
+      {result?.source === "library" && <TermCard term={result.term} />}
+      {result?.source === "library-terms" && (
+        <div>
+          <p>
+            <span className="label-library">Curated library</span> — these words
+            from your line are in the library:
+          </p>
+          {result.terms.map((t: GlossaryTerm) => (
+            <TermCard key={t.term} term={t} />
+          ))}
+        </div>
+      )}
+      {result?.source === "ember" && (
+        <div className="card">
+          <span className="label-ember">Explained by Muse Ember</span>
+          <p style={{ marginTop: "0.6rem" }}>{result.explanation}</p>
+          <p className="small">
+            This explanation was written by Muse Ember, not the curated
+            library. If it matters for a decision, check it with the care
+            team.
+          </p>
+        </div>
+      )}
+      {result?.source === "none" && (
+        <p className="notice">
+          That one is not in the curated library
+          {result.emberConfigured
+            ? ", and Ember did not answer just now — try again in a moment."
+            : ", and Ember is not configured on this site yet."}{" "}
+          Try the <Link href="/glossary">glossary</Link> — or bring the word
+          to the care team.
+        </p>
+      )}
+      {result?.source === "error" && (
+        <p className="notice error">
+          Something went wrong reaching the explainer. Try again in a moment.
+        </p>
+      )}
+
+      <h2>Report Decoder</h2>
+      <p>
+        Paste a whole MRI or pathology report and Ember will walk through it
+        phrase by phrase, in the report's own order. Pasting is your choice —
+        the report text is sent to Muse Ember to be explained.
+      </p>
+      <p className="disclaimer">{DISCLAIMER}</p>
+      <form onSubmit={decode} className="card">
+        <label htmlFor="report-input">The full report text</label>
+        <textarea
+          id="report-input"
+          rows={10}
+          value={report}
+          onChange={(e) => setReport(e.target.value)}
+          placeholder="Paste the MRI or pathology report here…"
+        />
+        <button
+          className="btn"
+          type="submit"
+          disabled={decoding || report.trim().length < 30}
+        >
+          {decoding ? "Reading it through…" : "Decode this report"}
+        </button>
+      </form>
+
+      {decoded?.source === "ember" && (
+        <div className="card">
+          <span className="label-ember">Explained by Muse Ember</span>
+          <h3>The big picture</h3>
+          <p>{decoded.summary}</p>
+          {decoded.phrases?.length > 0 && (
+            <>
+              <h3>Phrase by phrase, in the report's order</h3>
+              {decoded.phrases.map((p: any, i: number) => (
+                <p key={i}>
+                  <strong>{p.phrase}</strong> — {p.plain}
+                </p>
+              ))}
+            </>
+          )}
+          <p className="small">
+            Ember explains wording only — never a diagnosis, a prognosis, or
+            advice. The care team interprets what it means for you.
+          </p>
+        </div>
+      )}
+      {decoded?.source === "library-fallback" && (
+        <div>
+          <p className="notice">
+            {decoded.emberConfigured
+              ? "Ember did not answer just now, so here is what the curated library can explain from your report:"
+              : "Ember is not configured on this site yet. Here is what the curated library can explain from your report:"}
+          </p>
+          {decoded.terms?.length > 0 ? (
+            decoded.terms.map((t: GlossaryTerm) => (
+              <TermCard key={t.term} term={t} />
+            ))
+          ) : (
+            <p>No library terms were found in that text.</p>
+          )}
+        </div>
+      )}
+      {decoded?.source === "error" && (
+        <p className="notice error">
+          Something went wrong reaching the decoder. Try again in a moment.
+        </p>
+      )}
+    </div>
+  );
+}
