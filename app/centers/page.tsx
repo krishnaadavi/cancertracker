@@ -79,6 +79,17 @@ export default function CentersPage() {
         </div>
       ))}
 
+      <p className="notice">
+        Sending records to one of these programs for another read?{" "}
+        <Link href="/second-opinion">
+          Second Opinion — how it actually works
+        </Link>{" "}
+        walks through it step by step: what centers need (the actual DICOM
+        imaging files and often the pathology slides, not just reports), how
+        to request your records, which programs review remotely, and a
+        script for telling your current team.
+      </p>
+
       <h2>Before you choose a center</h2>
       <div className="questions">
         <ul>

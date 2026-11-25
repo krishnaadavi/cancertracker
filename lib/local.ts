@@ -62,6 +62,34 @@ export function useFavorites() {
   return { favorites, toggle, isFav, clear };
 }
 
+// Generic device-local state, persisted to localStorage under `key`.
+// Used by the Tracker tools — health logs that never leave the device.
+export function useStoredState<T>(key: string, fallback: T) {
+  const [value, setValue] = useState<T>(fallback);
+  const [loaded, setLoaded] = useState(false);
+  useEffect(() => {
+    setValue(read<T>(key, fallback));
+    setLoaded(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key]);
+
+  const save = useCallback(
+    (next: T | ((prev: T) => T)) => {
+      setValue((prev) => {
+        const v =
+          typeof next === "function" ? (next as (p: T) => T)(prev) : next;
+        try {
+          window.localStorage.setItem(key, JSON.stringify(v));
+        } catch {}
+        return v;
+      });
+    },
+    [key]
+  );
+
+  return { value, save, loaded };
+}
+
 export function usePrefs() {
   const [prefs, setPrefs] = useState<Prefs>({
     role: "",

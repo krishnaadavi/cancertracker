@@ -22,6 +22,9 @@ const NAV = [
   { href: "/stats", label: "Stats" },
   { href: "/life-at-home", label: "Life at Home" },
   { href: "/evidence", label: "Evidence" },
+  { href: "/tracker", label: "Tracker" },
+  { href: "/second-opinion", label: "Second Opinion" },
+  { href: "/logistics", label: "Logistics" },
   { href: "/family-update", label: "Family Update" },
 ];
 

@@ -150,7 +150,8 @@ button.btn:disabled { opacity: 0.55; cursor: wait; }
 .star-btn.active { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
 
 input[type="text"], input[type="password"], input[type="search"],
-input[type="email"], select, textarea {
+input[type="email"], input[type="date"], input[type="datetime-local"],
+input[type="number"], select, textarea {
   width: 100%;
   padding: 0.6rem 0.7rem;
   border: 1.5px solid var(--line);
@@ -229,6 +230,24 @@ table.trace th { background: var(--cream-2); }
 .grade-established { background: var(--green-100); color: var(--green-800); }
 .grade-emerging { background: #fbf0d3; color: #7a5b12; }
 .grade-unproven { background: var(--red-soft); color: var(--red); }
+
+/* Tracker tools */
+.progress {
+  background: var(--green-100); border-radius: 999px; height: 0.8rem;
+  overflow: hidden; margin: 0.5rem 0;
+}
+.progress > div { background: var(--green-700); height: 100%; }
+.entry-row {
+  display: flex; justify-content: space-between; gap: 0.8rem;
+  border-top: 1px solid var(--line); padding: 0.55rem 0;
+}
+.entry-row:first-of-type { border-top: none; }
+button.btn.small, .btn.small { padding: 0.35rem 0.75rem; font-size: 0.9rem; }
+button.link-btn {
+  background: none; border: none; color: var(--red); cursor: pointer;
+  font-family: inherit; font-size: 0.9rem; padding: 0.2rem 0.3rem;
+  white-space: nowrap;
+}
 
 @media print {
   .site-header, .site-footer, .main-nav { display: none; }
