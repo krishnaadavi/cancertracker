@@ -135,7 +135,8 @@ export default function AnatomyPage() {
       <p className="small">
         Pair this map with the words: <Link href="/glossary">Glossary</Link> ·
         the paths a tumor here can take: <Link href="/">Explore the Atlas</Link> ·
-        changes you are seeing at home: <Link href="/life-at-home">Life at Home</Link>.
+        changes you are seeing at home: <Link href="/life-at-home">Life at Home</Link> ·
+        a picture from your own scan, explained the same way: <Link href="/plain-pictures">Plain Pictures</Link>.
       </p>
     </div>
   );

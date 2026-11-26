@@ -112,6 +112,11 @@ function PlainWordsInner() {
       <p>
         <ShareButton title="Plain Words — CancerTracker" />
       </p>
+      <p className="small">
+        Looking at the scan picture itself, not the words?{" "}
+        <Link href="/plain-pictures">Plain Pictures</Link> orients you on a
+        single slice — what you are looking at, and what it cannot tell.
+      </p>
 
       <form onSubmit={explain} className="card">
         <label htmlFor="pw-input">A word, or a line from a report</label>

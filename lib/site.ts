@@ -39,6 +39,11 @@ export const DOORS: Door[] = [
         blurb: "Lobes, ventricles, and fluid — what each part does, and what changes when a tumor is there.",
       },
       {
+        href: "/plain-pictures",
+        label: "Plain Pictures",
+        blurb: "Upload one scan slice — get a plain orientation: what you're looking at, which structures are visible, and what it cannot tell.",
+      },
+      {
         href: "/glossary",
         label: "Glossary",
         blurb: "Every medical word you will hear, explained plainly.",
