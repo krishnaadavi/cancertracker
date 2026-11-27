@@ -230,6 +230,9 @@ table.trace th { background: var(--cream-2); }
 .grade-established { background: var(--green-100); color: var(--green-800); }
 .grade-emerging { background: #fbf0d3; color: #7a5b12; }
 .grade-unproven { background: var(--red-soft); color: var(--red); }
+/* Research Frontier statuses (lib/research.ts) */
+.grade-phase3 { background: #dce9f7; color: #1d4e79; }
+.grade-phase2 { background: #d9efec; color: #12594f; }
 
 /* Tracker tools */
 .progress {

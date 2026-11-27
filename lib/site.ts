@@ -53,6 +53,11 @@ export const DOORS: Door[] = [
         label: "The Numbers (Stats)",
         blurb: "How common brain tumors are, malignant vs. benign — sourced and in context.",
       },
+      {
+        href: "/research",
+        label: "Research Frontier",
+        blurb: "The state of research for each brain tumor type — what changed, what is being tested, graded honestly.",
+      },
     ],
   },
   {

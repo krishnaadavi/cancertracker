@@ -97,7 +97,10 @@ export default function EvidencePage() {
 
       <p className="small">
         Grades checked November 25, 2026, and revisited as trials report.
-        Looking for studies that are recruiting — including diet and device
+        The research landscape by tumor type — standard care, what changed,
+        what is being tested:{" "}
+        <Link href="/research">The Research Frontier</Link>. Looking for
+        studies that are recruiting — including diet and device
         trials? <Link href="/trials">Trials</Link>. How treatments fit
         together: <Link href="/">Explore the Atlas</Link>. What daily life
         on treatment is like: <Link href="/life-at-home">Life at Home</Link>.

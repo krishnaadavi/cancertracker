@@ -1,6 +1,7 @@
 "use client";
 
 import { Suspense, useEffect, useState } from "react";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { usePrefs } from "@/lib/local";
 import { StarButton } from "@/components/StarButton";
@@ -93,6 +94,11 @@ function TrialsInner() {
         conversation from the very beginning, not a last resort — and some
         only accept patients before certain treatments, so it is worth
         looking early.
+      </p>
+      <p className="small">
+        Want the landscape first — what standard care is, what changed
+        recently, and what is being tested for each tumor type?{" "}
+        <Link href="/research">The Research Frontier</Link>.
       </p>
       <form
         className="card"
