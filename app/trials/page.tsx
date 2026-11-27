@@ -46,7 +46,8 @@ function TrialsInner() {
       setCondition(TYPE_QUERIES[prefs.tumorType]);
       runSearch(TYPE_QUERIES[prefs.tumorType], true);
     } else {
-      runSearch("brain tumor", true);
+      // No search term: the API route serves its tightened default list.
+      runSearch("", true);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [prefs.tumorType]);
@@ -55,9 +56,9 @@ function TrialsInner() {
     setBusy(true);
     setError("");
     try {
-      const res = await fetch(
-        `/api/trials?condition=${encodeURIComponent(cond)}&recruiting=${rec ? "1" : "0"}`
-      );
+      const q = new URLSearchParams({ recruiting: rec ? "1" : "0" });
+      if (cond.trim()) q.set("condition", cond);
+      const res = await fetch(`/api/trials?${q.toString()}`);
       const data = await res.json();
       if (!res.ok) throw new Error(data.error ?? "Search failed");
       setTrials(data.trials);

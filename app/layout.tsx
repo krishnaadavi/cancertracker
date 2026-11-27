@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { DISCLAIMER } from "@/lib/data";
 import { DOORS, SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL, YOUR_PAGES } from "@/lib/site";
+import { NavCloser } from "@/components/NavCloser";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -40,6 +41,7 @@ export default function RootLayout({
             </Link>
             <p className="brand-sub">{SITE_TAGLINE}</p>
             <nav className="main-nav" aria-label="Main">
+              <NavCloser />
               <Link href="/plain-words" className="nav-cta">
                 Plain Words
               </Link>
