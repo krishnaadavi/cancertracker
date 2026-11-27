@@ -12,17 +12,22 @@ export interface TrialCard {
   url: string;
 }
 
-// Default view (no condition sent): a quoted phrase search. Unquoted,
-// ClinicalTrials.gov expands "brain tumor" loosely and mixes in unrelated
-// studies (about 1 in 6 results); the quoted phrase stays on brain and CNS
-// tumors. A condition a visitor types is passed through unchanged.
+// Default view: a quoted phrase search. Unquoted, ClinicalTrials.gov expands
+// "brain tumor" loosely and mixes in unrelated studies (about 1 in 6 results);
+// the quoted phrase stays on brain and CNS tumors. The trials form is
+// prefilled with the text "brain tumor", so a condition that is exactly that
+// term (any case) is the default case too, not a typed search. Any other
+// condition a visitor types is passed through unchanged.
 const DEFAULT_CONDITION = '"brain tumor"';
+const DEFAULT_TERM = "brain tumor";
 
 export async function GET(req: Request) {
   const { searchParams } = new URL(req.url);
-  const rawCondition = searchParams.get("condition");
+  const rawCondition = searchParams.get("condition")?.trim() ?? "";
   const condition =
-    rawCondition && rawCondition.trim() ? rawCondition.trim() : DEFAULT_CONDITION;
+    rawCondition && rawCondition.toLowerCase() !== DEFAULT_TERM
+      ? rawCondition
+      : DEFAULT_CONDITION;
   const recruitingOnly = searchParams.get("recruiting") !== "0";
 
   const params = new URLSearchParams({
