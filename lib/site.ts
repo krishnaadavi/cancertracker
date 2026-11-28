@@ -66,6 +66,11 @@ export const DOORS: Door[] = [
     promise: "The path, the places, and the decisions.",
     links: [
       {
+        href: "/start",
+        label: "Start Here — Just Diagnosed",
+        blurb: "The first two weeks in order: name it, learn the words, gather records, walk in with questions, know the red flags.",
+      },
+      {
         href: "/#atlas",
         label: "Pathway Atlas (Explore)",
         blurb: "Every brain tumor has a path — walk it one branch at a time.",
@@ -172,6 +177,7 @@ export const SITUATIONS: Situation[] = [
     title: "Just diagnosed",
     line: "The first days are language and shock. Start with what it is and what the words mean.",
     links: [
+      { href: "/start", label: "Start here — the guided path", blurb: "" },
       { href: "/my-page", label: "Your one-page brief", blurb: "" },
       { href: "/plain-words", label: "Decode the words", blurb: "" },
       { href: "/anatomy", label: "See the brain, plainly", blurb: "" },
