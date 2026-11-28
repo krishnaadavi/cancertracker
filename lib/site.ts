@@ -29,6 +29,11 @@ export const DOORS: Door[] = [
     promise: "The words and the brain, in plain language.",
     links: [
       {
+        href: "/ask",
+        label: "Ask CancerTracker",
+        blurb: "Ask a question in your own words — Muse Ember answers only from this site's own pages, and names the page. If the site doesn't cover it, Ask says so.",
+      },
+      {
         href: "/plain-words",
         label: "Plain Words",
         blurb: "Type what the doctor said — get it back in plain language.",
