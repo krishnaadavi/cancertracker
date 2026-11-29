@@ -77,6 +77,11 @@ export default function ResearchPage() {
         <ShareButton title="The Research Frontier — CancerTracker" />
       </p>
       <p className="small">
+        Research by <em>gene</em> rather than by tumor type — what deeper
+        profiling (NGS) can unlock, alteration by alteration:{" "}
+        <Link href="/genes">Genes &amp; Targeted Options</Link>.
+      </p>
+      <p className="small">
         <strong>Current as of November 2026.</strong> Statuses:{" "}
         <strong>Established</strong> = approved or guideline standard care;{" "}
         <strong>Phase 3 / Phase 2</strong> = being tested in trials of that

@@ -140,6 +140,11 @@ function TrialsInner() {
           The registry publishes no popularity or "trending" ranking, so
           this is recent activity, not a league table.
         </p>
+        <p className="small">
+          Some trials enroll by gene alteration rather than tumor name —
+          which alterations can unlock what:{" "}
+          <Link href="/genes">Genes &amp; Targeted Options</Link>.
+        </p>
         <div className="chips">
           {PRESETS.map((p) => (
             <button
