@@ -15,6 +15,8 @@ interface Trial {
   summary: string;
   eligibility: string;
   locations: string[];
+  lastUpdate: string;
+  startDate: string;
   url: string;
 }
 
@@ -25,11 +27,31 @@ const TYPE_QUERIES: Record<string, string> = {
   "brain-mets": "brain metastases",
 };
 
+// One-tap views by tumor type. The registry has no grade field and no
+// "trending" ranking, so grade lives in the label where the type itself
+// carries it, and the sort is by when the listing last changed — stated
+// plainly on the page rather than dressed up as popularity.
+const PRESETS: { label: string; cond: string }[] = [
+  { label: "Glioblastoma · grade 4", cond: "glioblastoma" },
+  { label: "Glioma · all grades", cond: "glioma" },
+  { label: "High-grade glioma", cond: '"high-grade glioma"' },
+  { label: "Low-grade glioma", cond: '"low-grade glioma"' },
+  { label: "Astrocytoma", cond: "astrocytoma" },
+  { label: "Oligodendroglioma", cond: "oligodendroglioma" },
+  { label: "Meningioma · grades 1–3", cond: "meningioma" },
+  { label: "Diffuse midline glioma / DIPG", cond: '"diffuse midline glioma"' },
+  { label: "Medulloblastoma", cond: "medulloblastoma" },
+  { label: "Ependymoma", cond: "ependymoma" },
+  { label: "Brain metastases", cond: "brain metastases" },
+];
+
 function TrialsInner() {
   const searchParams = useSearchParams();
   const { prefs } = usePrefs();
   const [condition, setCondition] = useState("brain tumor");
   const [recruiting, setRecruiting] = useState(true);
+  const [sortUpdated, setSortUpdated] = useState(false);
+  const [activePreset, setActivePreset] = useState("");
   const [trials, setTrials] = useState<Trial[]>([]);
   const [total, setTotal] = useState<number | null>(null);
   const [busy, setBusy] = useState(false);
@@ -52,12 +74,13 @@ function TrialsInner() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [prefs.tumorType]);
 
-  async function runSearch(cond: string, rec: boolean) {
+  async function runSearch(cond: string, rec: boolean, updated = false) {
     setBusy(true);
     setError("");
     try {
       const q = new URLSearchParams({ recruiting: rec ? "1" : "0" });
       if (cond.trim()) q.set("condition", cond);
+      if (updated) q.set("sort", "updated");
       const res = await fetch(`/api/trials?${q.toString()}`);
       const data = await res.json();
       if (!res.ok) throw new Error(data.error ?? "Search failed");
@@ -69,6 +92,14 @@ function TrialsInner() {
       setTotal(null);
     }
     setBusy(false);
+  }
+
+  function runPreset(p: { label: string; cond: string }) {
+    setCondition(p.cond.replace(/"/g, ""));
+    setRecruiting(true);
+    setSortUpdated(true);
+    setActivePreset(p.label);
+    runSearch(p.cond, true, true);
   }
 
   async function explainEligibility(t: Trial) {
@@ -101,11 +132,33 @@ function TrialsInner() {
         recently, and what is being tested for each tumor type?{" "}
         <Link href="/research">The Research Frontier</Link>.
       </p>
+      <div className="card">
+        <h2 style={{ marginTop: 0 }}>Trials by tumor type</h2>
+        <p className="small">
+          One tap: recruiting trials for that type, newest activity first —
+          sorted by when each listing last changed on ClinicalTrials.gov.
+          The registry publishes no popularity or "trending" ranking, so
+          this is recent activity, not a league table.
+        </p>
+        <div className="chips">
+          {PRESETS.map((p) => (
+            <button
+              key={p.label}
+              type="button"
+              className={`chip${activePreset === p.label ? " on" : ""}`}
+              onClick={() => runPreset(p)}
+              disabled={busy}
+            >
+              {p.label}
+            </button>
+          ))}
+        </div>
+      </div>
       <form
         className="card"
         onSubmit={(e) => {
           e.preventDefault();
-          runSearch(condition, recruiting);
+          runSearch(condition, recruiting, sortUpdated);
         }}
       >
         <label htmlFor="cond">Condition or tumor type</label>
@@ -113,7 +166,10 @@ function TrialsInner() {
           id="cond"
           type="text"
           value={condition}
-          onChange={(e) => setCondition(e.target.value)}
+          onChange={(e) => {
+            setCondition(e.target.value);
+            setActivePreset("");
+          }}
         />
         <label style={{ fontWeight: "normal" }}>
           <input
@@ -122,6 +178,14 @@ function TrialsInner() {
             onChange={(e) => setRecruiting(e.target.checked)}
           />{" "}
           Recruiting only
+        </label>{" "}
+        <label style={{ fontWeight: "normal" }}>
+          <input
+            type="checkbox"
+            checked={sortUpdated}
+            onChange={(e) => setSortUpdated(e.target.checked)}
+          />{" "}
+          Newest activity first
         </label>
         <br />
         <button className="btn" type="submit" disabled={busy}>
@@ -133,7 +197,8 @@ function TrialsInner() {
       {total !== null && (
         <p className="small">
           {total} matching studies on ClinicalTrials.gov — showing the first{" "}
-          {trials.length}.
+          {trials.length}
+          {sortUpdated ? ", newest activity first" : ""}.
         </p>
       )}
       {trials.map((t) => (
@@ -157,6 +222,8 @@ function TrialsInner() {
           </h3>
           <p className="small">
             {t.nctId} · {t.conditions}
+            {t.lastUpdate ? ` · Listing updated ${t.lastUpdate}` : ""}
+            {t.startDate ? ` · Started ${t.startDate}` : ""}
           </p>
           <p>{t.summary}</p>
           {t.locations.length > 0 && (

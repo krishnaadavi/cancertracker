@@ -9,6 +9,8 @@ export interface TrialCard {
   summary: string;
   eligibility: string;
   locations: string[];
+  lastUpdate: string;
+  startDate: string;
   url: string;
 }
 
@@ -29,6 +31,10 @@ export async function GET(req: Request) {
       ? rawCondition
       : DEFAULT_CONDITION;
   const recruitingOnly = searchParams.get("recruiting") !== "0";
+  // "updated" sorts by the date the listing last changed on the registry —
+  // the closest honest signal to "what's moving". The registry has no
+  // popularity or trending ranking, and this route does not invent one.
+  const sortUpdated = searchParams.get("sort") === "updated";
 
   const params = new URLSearchParams({
     "query.cond": condition,
@@ -37,6 +43,7 @@ export async function GET(req: Request) {
     countTotal: "true",
   });
   if (recruitingOnly) params.set("filter.overallStatus", "RECRUITING");
+  if (sortUpdated) params.set("sort", "LastUpdatePostDate:desc");
 
   try {
     const res = await fetch(
@@ -69,6 +76,8 @@ export async function GET(req: Request) {
         locations: locs
           .slice(0, 3)
           .map((l: any) => [l.facility, l.city, l.state].filter(Boolean).join(", ")),
+        lastUpdate: status.lastUpdatePostDateStruct?.date ?? "",
+        startDate: status.startDateStruct?.date ?? "",
         url: id.nctId
           ? `https://clinicaltrials.gov/study/${id.nctId}`
           : "https://clinicaltrials.gov",
