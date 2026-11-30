@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SIGNS, BOUNCE_POINTS, PUSH_SIGNALS, SCRIPTS, SOURCES } from "@/lib/early-signs";
+import { VisitLog } from "@/components/VisitLog";
 
 export default function EarlySignsPage() {
   return (
@@ -57,6 +58,57 @@ export default function EarlySignsPage() {
           </p>
         </div>
       ))}
+
+      <h2>Your visits, on one page</h2>
+      <p>
+        Memory blurs after the third appointment — who said allergies, which
+        week the spray started. Write each visit down as it happens. When
+        you make the ask, this list <em>is</em> the argument: six weeks,
+        three explanations, nothing worked, still worse. Stored in this
+        browser like everything else here — and if you sign in, it follows
+        you.
+      </p>
+      <VisitLog />
+
+      <h2>What happens when you ask</h2>
+      <div className="card">
+        <h3>The visit itself</h3>
+        <p>
+          A good outcome sounds boring: the doctor agrees the pattern has
+          earned a scan, or refers you to neurology — whose whole job is
+          patterns like this. Either door leads to the same imaging. You may
+          not get the MRI that day; a referral plus a booked scan is a win.
+        </p>
+      </div>
+      <div className="card">
+        <h3>The MRI, plainly</h3>
+        <p>
+          You lie still inside a loud, knocking tube for roughly half an
+          hour to an hour. There is no radiation. Sometimes a contrast dye
+          goes in through an IV so blood vessels and any mass stand out.
+          Results usually come back in days, through the portal or a call.
+        </p>
+      </div>
+      <div className="card">
+        <h3>About cost — honestly</h3>
+        <p>
+          A scan has a real price, and insurance sometimes pushes back
+          first. That is exactly what your visit log is for: documented
+          weeks of symptoms plus treatments that already failed is the
+          evidence approvals ask for. If cost is the wall, say so at the
+          office and ask about the hospital's financial counseling — it
+          exists for this, and asking changes nothing about your care.
+        </p>
+      </div>
+      <div className="card">
+        <h3>If the scan is clear</h3>
+        <p>
+          That is a real answer, not a wasted one. The worst possibility is
+          closed, the worry ends, and the symptom hunt continues with
+          information instead of fear. Most people who push for the scan get
+          this ending — and it is a good one.
+        </p>
+      </div>
 
       <h2>While you are waiting</h2>
       <p>

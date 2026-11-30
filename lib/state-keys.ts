@@ -15,4 +15,5 @@ export const SYNC_KEYS = [
   "ct-tracker-meds",
   "ct-tracker-taper",
   "ct-tracker-symptoms",
+  "ct-visit-log",
 ] as const;
