@@ -255,6 +255,7 @@ button.link-btn {
 @media print {
   .site-header, .site-footer, .main-nav { display: none; }
   .page { max-width: none; }
+  .no-print { display: none; }
 }
 
 /* ---------- Overhaul: header, grouped nav, homepage, footer ---------- */

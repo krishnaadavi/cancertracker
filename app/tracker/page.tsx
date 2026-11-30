@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useStoredState } from "@/lib/local";
+import ProtocolCalendar from "@/components/ProtocolCalendar";
 
 // Tracker tools — device-local only. Entries live in this browser's
 // localStorage (keys below); nothing is sent to a server, ever.
@@ -245,6 +246,9 @@ export default function TrackerPage() {
         team (buttons below) or print this page to keep a paper copy. These
         tools <em>record</em> — they do not give medical advice.
       </p>
+
+      {/* ============ PROTOCOL CALENDAR ============ */}
+      <ProtocolCalendar />
 
       {/* ============ SEIZURE LOG ============ */}
       <h2 id="seizures">Seizure log</h2>

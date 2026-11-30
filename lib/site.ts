@@ -106,6 +106,11 @@ export const DOORS: Door[] = [
         blurb: "Your tumor type and grade on one page, with questions for the next appointment.",
       },
       {
+        href: "/visit-brief",
+        label: "Visit Brief",
+        blurb: "One printable page for the appointment: snapshot, medicines, protocol position, the last two weeks, and your checked-off questions — assembled from your own on-device records.",
+      },
+      {
         href: "/centers",
         label: "Centers & Specialists",
         blurb: "26 US brain tumor programs by region, with verified specialists. Not a ranking.",
@@ -133,6 +138,11 @@ export const DOORS: Door[] = [
         blurb: "Side effects in plain words — radiation, TMZ, steroids, surgery, seizure medicines, TTFields: what it feels like, when it peaks, what helps, when to call.",
       },
       {
+        href: "/between-scans",
+        label: "Between Scans",
+        blurb: "Life on watch after treatment: how often scans usually come, why 'stable' is the good word, scanxiety, and the family's job in the intervals.",
+      },
+      {
         href: "/life-at-home",
         label: "Life at Home",
         blurb: "Home-care checklists, plus behavior and memory changes — by cause, in plain words.",
@@ -140,7 +150,7 @@ export const DOORS: Door[] = [
       {
         href: "/tracker",
         label: "Tracker",
-        blurb: "Seizure log, medicines and steroid taper, symptom diary — stored only on your device.",
+        blurb: "Where you are in the protocol (day, cycle, fraction), seizure log, medicines and steroid taper, symptom diary — stored only on your device.",
       },
       {
         href: "/evidence",
@@ -249,6 +259,7 @@ export const SITUATIONS: Situation[] = [
     line: "Radiation, medicines, scans, waiting. Track it, question it, check what else exists.",
     links: [
       { href: "/tracker", label: "Meds, tapers & symptoms", blurb: "" },
+      { href: "/between-scans", label: "Between scans — life on watch", blurb: "" },
       { href: "/trials", label: "Search live trials", blurb: "" },
       { href: "/evidence", label: "What the research says", blurb: "" },
       { href: "/second-opinion", label: "Get a second opinion", blurb: "" },

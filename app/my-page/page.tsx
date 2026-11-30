@@ -3,14 +3,18 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { guides, questionBank, termSlug } from "@/lib/data";
-import { usePrefs } from "@/lib/local";
+import { usePrefs, useStoredState } from "@/lib/local";
 import { StarButton } from "@/components/StarButton";
 
 export default function MyPage() {
   const { prefs } = usePrefs();
   const [selected, setSelected] = useState<string>("");
   const [topic, setTopic] = useState<string>(questionBank[0].topic);
-  const [checked, setChecked] = useState<Record<string, boolean>>({});
+  // Persisted (and synced on sign-in) so the Visit Brief can print the
+  // exact questions the family checked off here.
+  const { value: checked, save: setChecked } = useStoredState<
+    Record<string, boolean>
+  >("ct-my-questions", {});
 
   useEffect(() => {
     if (!selected && prefs.tumorType) setSelected(prefs.tumorType);

@@ -15,6 +15,7 @@ import { homeChecklists, behaviorCauses } from "./home-life";
 import { headlineStats, typeStats, contextStats } from "./stats";
 import { SIGNS, BOUNCE_POINTS, PUSH_SIGNALS, SCRIPTS } from "./early-signs";
 import { EXPECTATIONS } from "./what-to-expect";
+import { SCAN_SECTIONS, SCAN_QUESTIONS } from "./between-scans";
 
 export interface AskChunk {
   page: string;
@@ -163,6 +164,17 @@ function buildChunks(): AskChunk[] {
         (e) =>
           `${e.name} (${e.sub}): ${e.feel.join(" ")} When: ${e.when} What helps: ${e.helps.join(" ")} Call instead: ${e.call}`,
       ).join(" "),
+  });
+
+  chunks.push({
+    page: "Between Scans",
+    href: "/between-scans",
+    title: "Between scans — surveillance, 'stable', and scanxiety",
+    text:
+      "After active treatment the plan becomes watching: scheduled MRIs and review visits. " +
+      SCAN_SECTIONS.map((s) => `${s.title}: ${(s.intro ? s.intro + " " : "") + s.points.join(" ")}`).join(" ") +
+      " Ask at every scan review: " +
+      SCAN_QUESTIONS.join(" "),
   });
 
   return chunks;
