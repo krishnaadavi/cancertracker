@@ -35,7 +35,7 @@ export default function AnatomyPage() {
         what a family sees.
       </p>
       <p>
-        <ShareButton title="The Brain, in Plain Words — CancerTracker" />
+        <ShareButton title="The Brain, in Plain Words — Brain Cancer Navigator" />
       </p>
       <p className="notice">
         The diagram is an original schematic drawn for this site —

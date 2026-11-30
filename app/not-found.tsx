@@ -5,7 +5,7 @@ import { DOORS } from "@/lib/site";
 export const metadata: Metadata = {
   title: "That page isn't here",
   description:
-    "That page isn't on CancerTracker — but everything else is one tap away: the Pathway Atlas, Plain Words, and the four doors.",
+    "That page isn't on Brain Cancer Navigator — but everything else is one tap away: the Pathway Atlas, Plain Words, and the four doors.",
 };
 
 export default function NotFound() {

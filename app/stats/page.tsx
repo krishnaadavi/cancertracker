@@ -38,7 +38,7 @@ export default function StatsPage() {
         US figures, what each one actually means, and where it came from.
       </p>
       <p>
-        <ShareButton title="Brain Tumor Statistics — CancerTracker" />
+        <ShareButton title="Brain Tumor Statistics — Brain Cancer Navigator" />
       </p>
       <p className="notice">
         Statistics describe populations, not people. No number on this page

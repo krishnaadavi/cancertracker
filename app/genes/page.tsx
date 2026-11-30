@@ -103,7 +103,7 @@ export default function GenesPage() {
         Related: <Link href="/research">The Research Frontier</Link> (the
         state of research for each tumor type) ·{" "}
         <Link href="/trials">Clinical Trials</Link> ·{" "}
-        <Link href="/ask">Ask CancerTracker</Link>
+        <Link href="/ask">Ask the Navigator</Link>
       </p>
       <p className="small">Current as of November 2026. Sources:</p>
       <ul className="small">

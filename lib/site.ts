@@ -4,10 +4,10 @@
 // link (plus a small "Your pages" utility group).
 
 export const SITE_URL = "https://cancertracker.vercel.app";
-export const SITE_NAME = "CancerTracker";
-export const SITE_TAGLINE = "Brain cancer, explained plainly, on one page.";
+export const SITE_NAME = "Brain Cancer Navigator";
+export const SITE_TAGLINE = "Brain cancer, explained plainly — the whole road, on one page.";
 export const SITE_DESCRIPTION =
-  "A brain tumor diagnosis brings medical language, hard decisions, and a changed life at home. CancerTracker explains all of it plainly, in one place — the words, the brain, the pathways, the centers, the trials, and daily life — with no account and nothing to sell.";
+  "A brain tumor diagnosis brings medical language, hard decisions, and a changed life at home. Brain Cancer Navigator explains all of it plainly, in one place — the words, the brain, the pathways, the centers, the trials, and daily life — with no account and nothing to sell.";
 
 export interface DoorLink {
   href: string;
@@ -30,7 +30,7 @@ export const DOORS: Door[] = [
     links: [
       {
         href: "/ask",
-        label: "Ask CancerTracker",
+        label: "Ask the Navigator",
         blurb: "Ask a question in your own words — Muse Ember answers only from this site's own pages, and names the page. If the site doesn't cover it, Ask says so.",
       },
       {

@@ -110,7 +110,7 @@ function PlainWordsInner() {
         the library does not reach, and says so.
       </p>
       <p>
-        <ShareButton title="Plain Words — CancerTracker" />
+        <ShareButton title="Plain Words — Brain Cancer Navigator" />
       </p>
       <p className="small">
         Looking at the scan picture itself, not the words?{" "}

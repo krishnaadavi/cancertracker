@@ -137,7 +137,7 @@ export default function ConnectPage() {
         <p className="notice">
           Connect is not configured on this site yet (no database connected),
           so profiles cannot be listed or created here yet. Everything else
-          on CancerTracker works without it.
+          on Brain Cancer Navigator works without it.
         </p>
       )}
 

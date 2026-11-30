@@ -178,7 +178,7 @@ export default function PlainPictures() {
         slice cannot tell you.
       </p>
       <p>
-        <ShareButton title="Plain Pictures — CancerTracker" />
+        <ShareButton title="Plain Pictures — Brain Cancer Navigator" />
       </p>
 
       <p className="notice">
@@ -192,7 +192,7 @@ export default function PlainPictures() {
       <p className="notice">
         <strong>Your picture, and privacy:</strong> the image is sent to
         Muse Ember (Meta&apos;s model) to generate the explanation.
-        CancerTracker does not store the image — not in a database, not on
+        Brain Cancer Navigator does not store the image — not in a database, not on
         a server — and only the explanation&apos;s word counts (tokens and
         cost) are logged. Before you upload,{" "}
         <strong>

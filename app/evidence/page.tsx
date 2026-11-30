@@ -28,7 +28,7 @@ export default function EvidencePage() {
         so you can see exactly what the grade rests on.
       </p>
       <p>
-        <ShareButton title="Evidence & Research, Graded — CancerTracker" />
+        <ShareButton title="Evidence & Research, Graded — Brain Cancer Navigator" />
       </p>
       <p className="notice">
         This page is a research summary, not medical advice, and not a

@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { callEmber, emberConfigured } from "@/lib/ember";
 import { retrieveForAsk, ASK_SYSTEM } from "@/lib/ask";
 
-// Ask CancerTracker: Muse Ember answers ONLY from excerpts of this
+// Ask Brain Cancer Navigator: Muse Ember answers ONLY from excerpts of this
 // site's own curated pages, retrieved locally per question. When no
 // page covers the question, retrieval returns nothing and the API says
 // so without calling the model — the model never improvises an answer

@@ -10,20 +10,20 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "CancerTracker — brain cancer, explained plainly",
-    template: "%s — CancerTracker",
+    default: "Brain Cancer Navigator — the whole road, explained plainly",
+    template: "%s — Brain Cancer Navigator",
   },
   description: SITE_DESCRIPTION,
   openGraph: {
     type: "website",
     siteName: SITE_NAME,
     url: SITE_URL,
-    title: "CancerTracker — brain cancer, explained plainly",
+    title: "Brain Cancer Navigator — the whole road, explained plainly",
     description: SITE_DESCRIPTION,
   },
   twitter: {
     card: "summary_large_image",
-    title: "CancerTracker — brain cancer, explained plainly",
+    title: "Brain Cancer Navigator — the whole road, explained plainly",
     description: SITE_DESCRIPTION,
   },
 };
@@ -40,7 +40,7 @@ export default function RootLayout({
         <header className="site-header">
           <div className="header-inner">
             <Link href="/" className="brand">
-              CancerTracker
+              Brain Cancer Navigator
             </Link>
             <p className="brand-sub">{SITE_TAGLINE}</p>
             <nav className="main-nav" aria-label="Main">

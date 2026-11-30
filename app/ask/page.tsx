@@ -58,7 +58,7 @@ export default function AskPage() {
 
   return (
     <div>
-      <h1>Ask CancerTracker</h1>
+      <h1>Ask the Navigator</h1>
       <p className="lede">
         Ask a brain-tumor question in your own words. The answer is written
         by Muse Ember using <strong>only this site&apos;s own pages</strong>{" "}

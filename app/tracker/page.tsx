@@ -151,7 +151,7 @@ export default function TrackerPage() {
   // ---- summaries for the care team ----
   const seizureSummary = useMemo(() => {
     const lines = [
-      `Seizure log — CancerTracker (exported ${new Date().toLocaleDateString("en-US")})`,
+      `Seizure log — Brain Cancer Navigator (exported ${new Date().toLocaleDateString("en-US")})`,
       "",
     ];
     if (sortedSeizures.length === 0) lines.push("No seizures logged yet.");
@@ -167,7 +167,7 @@ export default function TrackerPage() {
 
   const medSummary = useMemo(() => {
     const lines = [
-      `Medication list — CancerTracker (exported ${new Date().toLocaleDateString("en-US")})`,
+      `Medication list — Brain Cancer Navigator (exported ${new Date().toLocaleDateString("en-US")})`,
       "",
     ];
     if (meds.value.length === 0) lines.push("No medicines listed yet.");
@@ -188,7 +188,7 @@ export default function TrackerPage() {
 
   const symptomSummary = useMemo(() => {
     const lines = [
-      `Symptom diary — CancerTracker (exported ${new Date().toLocaleDateString("en-US")})`,
+      `Symptom diary — Brain Cancer Navigator (exported ${new Date().toLocaleDateString("en-US")})`,
       "Scales: headache 1=none…5=worst · sleep/appetite/mood/energy 1=lowest…5=best/normal",
       "",
     ];

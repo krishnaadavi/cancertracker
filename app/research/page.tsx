@@ -74,7 +74,7 @@ export default function ResearchPage() {
         every item and a source for every claim.
       </p>
       <p>
-        <ShareButton title="The Research Frontier — CancerTracker" />
+        <ShareButton title="The Research Frontier — Brain Cancer Navigator" />
       </p>
       <p className="small">
         Research by <em>gene</em> rather than by tumor type — what deeper
