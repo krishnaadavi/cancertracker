@@ -40,10 +40,18 @@ export default function RootLayout({
         <Providers>
         <header className="site-header">
           <div className="header-inner">
-            <Link href="/" className="brand">
-              Brain Cancer Navigator
-            </Link>
-            <p className="brand-sub">{SITE_TAGLINE}</p>
+            <div className="brand-row">
+              <Link href="/" className="brand-mark" aria-label="Brain Cancer Navigator — home">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/logo-road.png" alt="" width={54} height={54} />
+              </Link>
+              <div>
+                <Link href="/" className="brand">
+                  Brain Cancer Navigator
+                </Link>
+                <p className="brand-sub">{SITE_TAGLINE}</p>
+              </div>
+            </div>
             <nav className="main-nav" aria-label="Main">
               <NavCloser />
               <Link href="/plain-words" className="nav-cta">
