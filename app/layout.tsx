@@ -5,6 +5,7 @@ import { DOORS, SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL, YOUR_PAGES 
 import { NavCloser } from "@/components/NavCloser";
 import { Providers } from "@/components/Providers";
 import { AuthButton } from "@/components/AuthButton";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -114,6 +115,7 @@ export default function RootLayout({
           </p>
         </footer>
         </Providers>
+        <Analytics />
       </body>
     </html>
   );

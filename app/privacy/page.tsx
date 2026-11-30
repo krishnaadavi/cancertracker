@@ -12,7 +12,10 @@ export default function PrivacyPage() {
       <p>
         You can read every page, search the glossary, look at trials, and use
         the Atlas without an account. We do not run ads, sell data, or use
-        third-party advertising trackers.
+        third-party advertising trackers. We do count visits with Vercel
+        Analytics — page views and rough location at the country level, with
+        no cookies and nothing that identifies you — because knowing whether
+        anyone is being helped is how this site gets better.
       </p>
 
       <h2>What stays in your browser</h2>
