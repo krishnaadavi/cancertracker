@@ -1,4 +1,6 @@
 import { ImageResponse } from "next/og";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 
 export const alt =
   "Brain Cancer Navigator — A brain tumor diagnosis is a long road. This is the navigator for all of it.";
@@ -9,10 +11,11 @@ export const contentType = "image/png";
 // to a gold sun — the whole road, as a mark) beside the site's promise,
 // in the site's own palette (deep green + cream).
 export default async function OgImage() {
-  const logoData = await fetch(
-    new URL("../public/logo-road.png", import.meta.url),
-  ).then((r) => r.arrayBuffer());
-  const logoSrc = `data:image/png;base64,${Buffer.from(logoData).toString("base64")}`;
+  // This route is prerendered at build time, so reading the master art
+  // from public/ off disk is safe (a fetch of the bundled asset URL is
+  // not — it fails URL parsing during prerender).
+  const logoData = await readFile(join(process.cwd(), "public/logo-road.png"));
+  const logoSrc = `data:image/png;base64,${logoData.toString("base64")}`;
 
   return new ImageResponse(
     (
