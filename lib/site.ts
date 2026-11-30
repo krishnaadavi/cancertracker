@@ -81,6 +81,11 @@ export const DOORS: Door[] = [
         blurb: "The first two weeks in order: name it, learn the words, gather records, walk in with questions, know the red flags.",
       },
       {
+        href: "/journey",
+        label: "The Journey — Visual Roadmap",
+        blurb: "The whole road as boxes that unlock as you choose — surgery or LITT, each with its own next boxes — plus your family's checkpoint timeline and rounds notes.",
+      },
+      {
         href: "/#atlas",
         label: "Pathway Atlas (Explore)",
         blurb: "Every brain tumor has a path — walk it one branch at a time.",
@@ -183,6 +188,16 @@ export interface Situation {
 }
 
 export const SITUATIONS: Situation[] = [
+  {
+    title: "The scan found something — no name yet",
+    line: "A mass on an MRI, a neurologist's careful words, and no diagnosis yet. This is the road's first mile — start here.",
+    links: [
+      { href: "/journey", label: "See the road ahead", blurb: "" },
+      { href: "/plain-words#report-decoder", label: "Decode the MRI report", blurb: "" },
+      { href: "/plain-pictures", label: "See a scan, plainly", blurb: "" },
+      { href: "/ask", label: "Ask a question", blurb: "" },
+    ],
+  },
   {
     title: "Just diagnosed",
     line: "The first days are language and shock. Start with what it is and what the words mean.",

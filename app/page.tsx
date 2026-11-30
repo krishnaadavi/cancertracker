@@ -144,6 +144,47 @@ export default function Home() {
         </div>
       )}
 
+      {/* ---------- The journey rail ---------- */}
+      <section>
+        <h2>The road, in order</h2>
+        <p className="lede">
+          It starts the moment a scan finds something — and it is a long
+          road. Here it is as one line of boxes; the full map, with the
+          branches, is on <Link href="/journey">The Journey</Link>.
+        </p>
+        <div className="jrail">
+          <Link href="/journey">
+            <span className="jr-n">1</span>
+            <span className="jr-t">Scan found something</span>
+            <span className="jr-x">Decode the report, see the scan plainly</span>
+          </Link>
+          <span className="jr-arrow" aria-hidden="true">→</span>
+          <Link href="/start">
+            <span className="jr-n">2</span>
+            <span className="jr-t">Name it</span>
+            <span className="jr-x">Tissue, type, grade — the first two weeks</span>
+          </Link>
+          <span className="jr-arrow" aria-hidden="true">→</span>
+          <Link href="/journey">
+            <span className="jr-n">3</span>
+            <span className="jr-t">Choose the first move</span>
+            <span className="jr-x">Surgery, LITT, radiation — each unlocks its own next boxes</span>
+          </Link>
+          <span className="jr-arrow" aria-hidden="true">→</span>
+          <Link href="/life-at-home">
+            <span className="jr-n">4</span>
+            <span className="jr-t">Live the treatment</span>
+            <span className="jr-x">Home care, medicines, the daily tracker</span>
+          </Link>
+          <span className="jr-arrow" aria-hidden="true">→</span>
+          <Link href="/journey">
+            <span className="jr-n">5</span>
+            <span className="jr-t">Between scans</span>
+            <span className="jr-x">Follow-up MRIs, checkpoints, the long stretches</span>
+          </Link>
+        </div>
+      </section>
+
       {/* ---------- Start where you are ---------- */}
       <section>
         <h2>Start where you are</h2>

@@ -347,3 +347,61 @@ ul.door-links li:first-child { border-top: none; }
 @media print {
   .nav-group, .hero-search, .share-btn { display: none; }
 }
+
+/* ---------- The Journey: roadmap bubbles + family timeline ---------- */
+.j-stage {
+  font-weight: bold;
+  color: var(--green-800);
+  margin: 1.4rem 0 0.4rem;
+  letter-spacing: 0.01em;
+}
+.jrow { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.jbubble {
+  flex: 1 1 200px;
+  max-width: 320px;
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.7rem 0.85rem;
+  font: inherit;
+  text-align: left;
+  color: var(--ink);
+}
+.jbubble p { margin: 0.3rem 0 0.45rem; font-size: 0.92rem; color: var(--ink-soft); }
+.jbubble a { font-size: 0.92rem; font-weight: bold; }
+.j-done { background: var(--green-100); border-color: var(--green-700); }
+.j-done strong::before { content: "✓ "; color: var(--green-700); }
+.j-locked, .j-lockedbtn { opacity: 0.45; background: var(--cream-2); }
+.j-lock { display: inline-block; font-size: 0.8rem; color: var(--ink-soft); font-style: italic; }
+button.j-choice { cursor: pointer; }
+button.j-choice:hover { border-color: var(--green-700); background: var(--green-100); }
+button.j-choice.on { background: var(--green-800); border-color: var(--green-800); color: var(--cream); }
+button.j-choice.on p { color: var(--cream); }
+button.j-choice:disabled { cursor: not-allowed; }
+
+.tl { border-left: 3px solid var(--green-700); margin: 1.2rem 0 1rem 0.5rem; padding-left: 0; }
+.tl-item { position: relative; padding: 0 0 1.1rem 1.3rem; }
+.tl-dot {
+  position: absolute; left: -0.52rem; top: 0.25rem;
+  width: 0.85rem; height: 0.85rem; border-radius: 50%;
+  background: var(--accent); border: 2px solid var(--cream);
+}
+.tl-date { margin: 0; font-size: 0.85rem; color: var(--accent); font-weight: bold; }
+.tl-body p { margin: 0.2rem 0; }
+.tl-del {
+  background: none; border: none; padding: 0; cursor: pointer;
+  color: var(--ink-soft); font-size: 0.8rem; text-decoration: underline; font: inherit;
+}
+
+/* ---------- Homepage journey rail ---------- */
+.jrail { display: flex; flex-wrap: wrap; align-items: stretch; gap: 0.4rem; margin: 0.8rem 0; }
+.jrail a {
+  flex: 1 1 130px; text-decoration: none;
+  background: var(--card); border: 1.5px solid var(--line); border-radius: var(--radius);
+  padding: 0.6rem 0.7rem; color: var(--ink);
+}
+.jrail a:hover { border-color: var(--green-700); background: var(--green-100); }
+.jrail .jr-n { display: block; font-size: 0.78rem; color: var(--accent); font-weight: bold; }
+.jrail .jr-t { display: block; font-weight: bold; margin: 0.15rem 0; }
+.jrail .jr-x { display: block; font-size: 0.85rem; color: var(--ink-soft); }
+.jrail .jr-arrow { align-self: center; color: var(--ink-soft); font-weight: bold; }

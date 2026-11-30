@@ -171,7 +171,7 @@ function PlainWordsInner() {
         </p>
       )}
 
-      <h2>Report Decoder</h2>
+      <h2 id="report-decoder">Report Decoder</h2>
       <p>
         Paste a whole MRI or pathology report and Ember will walk through it
         phrase by phrase, in the report's own order. Pasting is your choice —
