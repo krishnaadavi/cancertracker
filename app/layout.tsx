@@ -109,7 +109,8 @@ export default function RootLayout({
             device you use.
           </p>
           <p>
-            Built for the Muse Ember Hackathon, Nov 23 – Dec 2, 2026.
+            Built for the Muse Ember Hackathon, Nov 23 – Dec 2, 2026.{" "}
+            <Link href="/privacy">Privacy</Link>
           </p>
         </footer>
         </Providers>
