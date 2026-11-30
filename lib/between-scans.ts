@@ -35,6 +35,7 @@ export const SCAN_SECTIONS: ScanSection[] = [
       "\"No new enhancement\" and \"no interval change\" are the same news in radiology words: nothing new lit up, nothing grew.",
       "In the first few months after radiation, a scan can look worse while actually showing treatment effect — swelling and enhancement from the radiation itself, called pseudoprogression. Teams usually watch and re-scan on a shorter leash rather than changing treatment on one ambiguous picture.",
       "Every surveillance report can go through the Report Decoder on this site — paste it and get it back section by section, in plain words, including what \"stable\" is being compared against.",
+      "And this site can do the side-by-side for you: Scan Changes keeps your reports in a library on your device and compares any two, sorting the differences into new, changed, gone, and same — the question every family actually asks, answered from the reports' own words.",
     ],
   },
   {

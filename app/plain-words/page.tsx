@@ -7,6 +7,8 @@ import { DISCLAIMER, type GlossaryTerm } from "@/lib/data";
 import { termSlug } from "@/lib/data";
 import { StarButton } from "@/components/StarButton";
 import { ShareButton } from "@/components/ShareButton";
+import { useStoredState } from "@/lib/local";
+import { SCAN_LIBRARY_KEY, type ScanReport } from "@/lib/scan-library";
 
 function TermCard({ term }: { term: GlossaryTerm }) {
   return (
@@ -50,6 +52,8 @@ function PlainWordsInner() {
   const [report, setReport] = useState("");
   const [decoding, setDecoding] = useState(false);
   const [decoded, setDecoded] = useState<any>(null);
+  const scanLibrary = useStoredState<ScanReport[]>(SCAN_LIBRARY_KEY, []);
+  const [savedToLibrary, setSavedToLibrary] = useState(false);
 
   // The homepage hero ("Type what the doctor said") lands here with ?q= —
   // prefill the box and run the explanation once, exactly as if typed here.
@@ -95,6 +99,7 @@ function PlainWordsInner() {
         body: JSON.stringify({ report }),
       });
       setDecoded(await res.json());
+      setSavedToLibrary(false);
     } catch {
       setDecoded({ source: "error" });
     }
@@ -214,6 +219,31 @@ function PlainWordsInner() {
           <p className="small">
             Ember explains wording only — never a diagnosis, a prognosis, or
             advice. The care team interprets what it means for you.
+          </p>
+          <p>
+            <button
+              className="btn secondary"
+              disabled={savedToLibrary}
+              onClick={() => {
+                scanLibrary.save((prev) => [
+                  ...prev,
+                  {
+                    id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+                    date: new Date().toISOString().slice(0, 10),
+                    label: "Report decoded here",
+                    text: report.trim(),
+                  },
+                ]);
+                setSavedToLibrary(true);
+              }}
+            >
+              {savedToLibrary ? "Saved to my scan library ✓" : "Save this report to my scan library"}
+            </button>{" "}
+            <span className="small">
+              Stored only on this device. When the next scan comes,{" "}
+              <Link href="/scan-changes">Scan Changes</Link> reads the two
+              against each other — new, changed, gone, same.
+            </span>
           </p>
         </div>
       )}

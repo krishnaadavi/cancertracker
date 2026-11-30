@@ -53,6 +53,17 @@ export default function PrivacyPage() {
         cost are logged, so the project can prove what it spent.
       </p>
 
+      <h2>Your scan library (Scan Changes)</h2>
+      <p>
+        Reports you save to the Scan Changes library stay in your browser
+        only — they are <strong>not</strong> part of the sign-in copy above,
+        even if you sign in, because report text is more private than a
+        checklist. When you compare two reports, the two texts are sent to
+        the Muse Ember model once to sort the differences; as with Plain
+        Pictures, only the call&apos;s token count and cost are logged.
+        Removing a report from the library deletes it from your browser.
+      </p>
+
       <h2>Deleting your saved copy</h2>
       <p>
         To have the copy saved under your email deleted, send a note through
@@ -61,7 +72,7 @@ export default function PrivacyPage() {
         there is nothing else stored about you.
       </p>
 
-      <p className="note">Last updated November 29, 2026.</p>
+      <p className="note">Last updated November 30, 2026.</p>
     </>
   );
 }

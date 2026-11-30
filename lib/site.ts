@@ -49,6 +49,11 @@ export const DOORS: Door[] = [
         blurb: "Paste a full MRI report — get it back section by section, in plain words.",
       },
       {
+        href: "/scan-changes",
+        label: "Scan Changes",
+        blurb: "What changed since the last scan? Keep reports in an on-device library and compare any two — differences sorted into new, changed, gone, and same, measurements quoted exactly.",
+      },
+      {
         href: "/anatomy",
         label: "Brain Anatomy",
         blurb: "Lobes, ventricles, and fluid — what each part does, and what changes when a tumor is there.",

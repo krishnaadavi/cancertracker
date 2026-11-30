@@ -177,6 +177,13 @@ function buildChunks(): AskChunk[] {
       SCAN_QUESTIONS.join(" "),
   });
 
+  chunks.push({
+    page: "Scan Changes",
+    href: "/scan-changes",
+    title: "What changed since the last scan — comparing two reports",
+    text: "Scan Changes answers the question every family asks when a new scan report arrives: compared to last time, what changed? You keep pasted scan reports in a library that stays only on your device (it does not sync, even with sign-in, because report text is private). Pick any two reports and Muse Ember sorts the differences into four plain buckets: New (in the newer report, not the older one), Changed (in both, described differently — measurements quoted exactly, and wording-only differences flagged as possibly not real changes), Gone (resolved or no longer mentioned), and Same (the important things that did not change — the evidence behind the word 'stable'). The comparison reads the words of the reports only; only the care team, seeing the actual images in sequence, can say what a change means. Two fictional sample reports on the page show exactly what a comparison looks like before you paste anything real. The Report Decoder can save a decoded report to the library in one tap.",
+  });
+
   return chunks;
 }
 
