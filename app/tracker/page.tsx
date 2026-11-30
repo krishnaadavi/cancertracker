@@ -238,7 +238,7 @@ export default function TrackerPage() {
         steroid taper checklist, and a 30-second daily symptom diary.
       </p>
       <p className="notice">
-        <strong>Stored only on this device, never sent anywhere.</strong>{" "}
+        <strong>Stored on this device. If you sign in, it is also saved to your account so it follows you across devices.</strong>{" "}
         Everything on this page lives in this browser on this phone or
         computer — no account, no server, nothing uploaded. That also means
         clearing your browser data erases it, so copy a summary to your care

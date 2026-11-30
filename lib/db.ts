@@ -66,6 +66,12 @@ export async function ensureTables(): Promise<boolean> {
       status TEXT NOT NULL DEFAULT 'pending_review',
       created_at TIMESTAMPTZ NOT NULL DEFAULT now()
     )`;
+  await db`
+    CREATE TABLE IF NOT EXISTS user_state (
+      user_email TEXT PRIMARY KEY,
+      state JSONB NOT NULL DEFAULT '{}'::jsonb,
+      updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    )`;
   initialized = true;
   return true;
 }

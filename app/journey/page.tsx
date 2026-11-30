@@ -127,8 +127,10 @@ export default function JourneyPage() {
         because three weeks in, nobody remembers which day the biopsy was.
       </p>
       <p className="small">
-        Everything on this page is stored only on this device — no account,
-        nothing sent anywhere.
+        Everything on this page works without an account, stored in this
+        browser. Sign in (top right) and the same road is saved to your
+        account — there on any device you use, which matters on a road
+        this long.
       </p>
 
       <h2>The roadmap</h2>

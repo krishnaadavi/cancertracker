@@ -3,6 +3,8 @@ import Link from "next/link";
 import { DISCLAIMER } from "@/lib/data";
 import { DOORS, SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL, YOUR_PAGES } from "@/lib/site";
 import { NavCloser } from "@/components/NavCloser";
+import { Providers } from "@/components/Providers";
+import { AuthButton } from "@/components/AuthButton";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -34,6 +36,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
+        <Providers>
         <header className="site-header">
           <div className="header-inner">
             <Link href="/" className="brand">
@@ -62,6 +65,7 @@ export default function RootLayout({
               <Link href="/tracker" className="nav-cta">
                 Tracker
               </Link>
+              <AuthButton />
             </nav>
           </div>
         </header>
@@ -99,13 +103,16 @@ export default function RootLayout({
             Statistics are cited to their sources on each page (American
             Cancer Society, CBTRUS, NCI). Explanations are curated, and
             Muse Ember answers are labeled where they appear. No account is
-            needed anywhere on this site, and Tracker data never leaves your
-            device.
+            needed anywhere on this site. Your journey, tracker, and saved
+            pages live in your browser; if you choose to sign in, they are
+            also saved to your account so the same road is there on any
+            device you use.
           </p>
           <p>
             Built for the Muse Ember Hackathon, Nov 23 – Dec 2, 2026.
           </p>
         </footer>
+        </Providers>
       </body>
     </html>
   );
