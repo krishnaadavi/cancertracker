@@ -135,8 +135,17 @@ export default function JourneyPage() {
 
       <h2>The roadmap</h2>
 
-      <p className="j-stage">1 · Found</p>
+      <p className="j-stage">1 · Discovery</p>
       <div className="jrow">
+        <Bubble
+          state="done"
+          b={{
+            title: "Before the scan — symptoms that won't quit",
+            text: "Weeks of headaches or dizziness, bounced from ears to allergies. The signs in plain words, and the exact sentence that gets the MRI ordered.",
+            href: "/early-signs",
+            linkLabel: "Early signs — when to push",
+          }}
+        />
         <Bubble
           state="done"
           b={{

@@ -13,6 +13,7 @@ import { soSteps, recordsNeeded } from "./second-opinion";
 import { logisticsSections } from "./logistics";
 import { homeChecklists, behaviorCauses } from "./home-life";
 import { headlineStats, typeStats, contextStats } from "./stats";
+import { SIGNS, BOUNCE_POINTS, PUSH_SIGNALS, SCRIPTS } from "./early-signs";
 
 export interface AskChunk {
   page: string;
@@ -134,6 +135,21 @@ function buildChunks(): AskChunk[] {
     href: "/stats",
     title: "Brain tumor numbers, in context",
     text: statText,
+  });
+
+  chunks.push({
+    page: "Early Signs",
+    href: "/early-signs",
+    title: "Early signs — when to push for a brain scan",
+    text:
+      "Before a diagnosis: most headaches and dizziness are not a tumor, but a persistent, worsening pattern deserves a scan. Signs: " +
+      SIGNS.map((s) => `${s.name}: ${s.plain} ${s.watch}`).join(" ") +
+      " Why it takes weeks: " +
+      BOUNCE_POINTS.join(" ") +
+      " Push when any of these is true: " +
+      PUSH_SIGNALS.join("; ") +
+      ". Words that help: " +
+      SCRIPTS.map((s) => `${s.when} — "${s.say}"`).join(" "),
   });
 
   return chunks;

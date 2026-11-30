@@ -29,6 +29,11 @@ export const DOORS: Door[] = [
     promise: "The words and the brain, in plain language.",
     links: [
       {
+        href: "/early-signs",
+        label: "Early Signs",
+        blurb: "Before any scan: the signs in plain words, why weeks get lost between ENT and allergies, and the exact sentence to ask for an MRI or a neurology referral.",
+      },
+      {
         href: "/ask",
         label: "Ask the Navigator",
         blurb: "Ask a question in your own words — Muse Ember answers only from this site's own pages, and names the page. If the site doesn't cover it, Ask says so.",
@@ -188,6 +193,16 @@ export interface Situation {
 }
 
 export const SITUATIONS: Situation[] = [
+  {
+    title: "Symptoms that won't go away — no scan yet",
+    line: "Weeks of headaches or dizziness, sent from ears to allergies and back. Before there is a scan to decode, there is this: the signs, and how to get heard.",
+    links: [
+      { href: "/early-signs", label: "Early signs — when to push for a scan", blurb: "" },
+      { href: "/tracker", label: "Start a symptom diary", blurb: "" },
+      { href: "/red-flags", label: "Red flags — when to call now", blurb: "" },
+      { href: "/ask", label: "Ask a question", blurb: "" },
+    ],
+  },
   {
     title: "The scan found something — no name yet",
     line: "A mass on an MRI, a neurologist's careful words, and no diagnosis yet. This is the road's first mile — start here.",

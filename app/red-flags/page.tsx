@@ -69,6 +69,13 @@ export default function RedFlagsPage() {
         </p>
       </div>
 
+      <p>
+        Not an emergency, but a symptom that has been hanging around for
+        weeks and keeps getting sent from one guess to another? That is the
+        other lane:{" "}
+        <Link href="/early-signs">Early signs — when to push for a scan</Link>.
+      </p>
+
       <p style={{ marginTop: "1rem" }}>
         If someone is hard to wake, having a long seizure, or struggling to
         breathe, call emergency services first and the care team second.
