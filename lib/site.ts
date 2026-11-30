@@ -123,6 +123,11 @@ export const DOORS: Door[] = [
     promise: "Daily life at home, tracked and explained.",
     links: [
       {
+        href: "/what-to-expect",
+        label: "What to Expect",
+        blurb: "Side effects in plain words — radiation, TMZ, steroids, surgery, seizure medicines, TTFields: what it feels like, when it peaks, what helps, when to call.",
+      },
+      {
         href: "/life-at-home",
         label: "Life at Home",
         blurb: "Home-care checklists, plus behavior and memory changes — by cause, in plain words.",

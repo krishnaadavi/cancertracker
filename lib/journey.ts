@@ -145,6 +145,12 @@ export const MOVE_FOLLOWUPS: Record<MoveChoice, JBubble[]> = {
 
 export const LONG_ROAD: JBubble[] = [
   {
+    title: "What treatment feels like",
+    text: "Radiation fatigue, TMZ weeks, steroids and behavior — side effects in plain words, and when each one peaks.",
+    href: "/what-to-expect",
+    linkLabel: "What to expect, per treatment",
+  },
+  {
     title: "Follow-up MRI",
     text: "The scan that judges how treatment is doing — usually weeks after a treatment block.",
     href: "/node/tx-radiation",

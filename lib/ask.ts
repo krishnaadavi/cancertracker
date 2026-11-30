@@ -14,6 +14,7 @@ import { logisticsSections } from "./logistics";
 import { homeChecklists, behaviorCauses } from "./home-life";
 import { headlineStats, typeStats, contextStats } from "./stats";
 import { SIGNS, BOUNCE_POINTS, PUSH_SIGNALS, SCRIPTS } from "./early-signs";
+import { EXPECTATIONS } from "./what-to-expect";
 
 export interface AskChunk {
   page: string;
@@ -150,6 +151,18 @@ function buildChunks(): AskChunk[] {
       PUSH_SIGNALS.join("; ") +
       ". Words that help: " +
       SCRIPTS.map((s) => `${s.when} — "${s.say}"`).join(" "),
+  });
+
+  chunks.push({
+    page: "What to Expect",
+    href: "/what-to-expect",
+    title: "Side effects, per treatment — what it feels like and when it peaks",
+    text:
+      "Side effects vary and are not a sign treatment is or isn't working. Much of what families experience as personality change during treatment comes from steroids and swelling, not the tumor, and eases as doses come down. " +
+      EXPECTATIONS.map(
+        (e) =>
+          `${e.name} (${e.sub}): ${e.feel.join(" ")} When: ${e.when} What helps: ${e.helps.join(" ")} Call instead: ${e.call}`,
+      ).join(" "),
   });
 
   return chunks;
