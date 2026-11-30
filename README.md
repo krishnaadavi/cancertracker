@@ -1,78 +1,34 @@
-# CancerTracker
+# Brain Cancer Navigator
 
-Brain cancer, explained plainly, on one page.
+**A brain tumor diagnosis is a long road. This is the navigator for all of it.**
 
-**The problem:** a brain cancer diagnosis arrives as jargon — tumor types, grades, drug names, scan language — at the exact moment a family is least able to absorb it. The information exists, but it is scattered across portals, pamphlets, and search results, and none of it is written for the family sitting in the waiting room.
+**The problem:** a brain tumor arrives in stages nobody prepares a family for — symptoms that get bounced between doctors for weeks, a scan in medical code, a name and a grade, gene results, treatment weeks with side effects nobody described, and a changed life at home. The information exists, scattered across portals, pamphlets, and forums — none of it in one place, in plain words, in the order a family actually lives it.
 
-**What this does:** pick the tumor type and grade, and CancerTracker assembles one plain-language page — what this diagnosis means, the words you will hear (each linked to a plain explanation), the treatments usually discussed, the questions worth asking, and matching clinical trials. It also connects people going through the same tumor type, by type, grade, and role — a patient or caregiver can find someone a few steps ahead of them on the same road.
+**What this is:** one free website that walks the whole road with a family — from the first symptom that won't go away, through the scan, the name, the genes, the trials, and daily life at home. 28 surfaces, built in nine days (Nov 23 – Dec 2, 2026) for the Muse Ember Hackathon. Live at **https://braintumorhelp.ai** (also cancertracker.vercel.app).
 
-## How Muse Ember is used
+## The road, as the site is organized
 
-The core content is a curated library, written and reviewed by hand: 4 brain-tumor guides, a 52-term glossary, and a 35-question appointment bank. Curated content always answers first.
+- **Understand** — Early Signs (when to push for the scan, with exact words to say), Plain Words + a Report Decoder, Brain Anatomy, Plain Pictures (scan orientation), a 57-term Glossary, the Research Frontier (every treatment claim graded Established / Phase 3 / Phase 2 / Early / Didn't work), Genes & Targeted Options (which gene results open which options), and **Ask the Navigator**.
+- **Navigate** — The Journey (a branching visual map: pick biopsy or surgery, then resection or LITT, and the next boxes un-gray — including the checkpoints families forget, like which day the biopsy was), a 32-node Pathway Atlas, Start Here (the first two weeks, in order), My Page (a personal one-page brief), Trials (live from ClinicalTrials.gov, preset by tumor type), Centers (26 US brain-tumor programs), Second Opinion, and Logistics (insurance appeals, FMLA, disability, travel).
+- **Live With It** — What to Expect (side effects per treatment in plain words, including the behavior changes families are warned about), Life at Home checklists, a Tracker (seizures, medicines, steroid taper, symptoms), Evidence (keto, fasting, supplements — graded honestly), and Red Flags.
+- **Connect** — a Family Update composer, a moderated community board (nothing publishes unreviewed), and people-matching by tumor type and role.
 
-Muse Ember (via the Meta Model API) covers only what the library does not reach:
+State is stored on the visitor's own device by default. Optional Google sign-in syncs it across devices; it is never a gate. A privacy page explains all of it in plain words.
 
-- **Plain Words:** paste a term or a line from a report; if the glossary has no match, Ember explains it in plain language. Ember answers are labeled "Explained by Muse Ember"; library answers are labeled as the curated library.
-- **Trials:** plain-language translation of a trial's eligibility criteria.
+## How Muse Ember is used — and leashed
 
-Every Ember call is logged server-side — timestamp, feature, model, prompt and completion tokens, estimated cost — with running totals against the hackathon's $10 API cap, exportable as JSON/CSV as the submission's prompt/token trace. Prompt text itself is kept in the server-side log only: prompts contain words visitors pasted from their own medical reports, so prompts never appear in the in-app trace view or the exports.
+The core is a **curated library**, written and reviewed by hand. Muse Ember (via the Meta Model API, through a relay) is used only inside guardrails:
 
-CancerTracker provides information only. It is not medical advice.
+- **Ask the Navigator:** retrieves from this site's own pages first. If nothing on the site covers the question, **no model call is made at all**. When Ember does answer, it may use only the retrieved pages, must cite them, and must refuse personal medical advice with a care-team line. Both refusal paths were tested live before submission.
+- **Plain Pictures:** Ember vision gives *orientation* on an uploaded scan slice — what you're looking at — never a diagnosis. The prompt was validated on 18 public teaching images before shipping (18/18 plane recognition, 18/18 diagnosis discipline). One systematic failure was found — overcalling midline shift on a known-glioblastoma image — and it is **published on the page itself** as a caution, not hidden.
+- **Plain Words fallback:** terms the glossary doesn't cover, always labeled "Explained by Muse Ember."
 
-## Repository contents
+Every Ember call is logged server-side (timestamp, feature, model, tokens, estimated cost) with a running total against the hackathon's $10 API cap, viewable and exportable (JSON/CSV) in an admin trace view. Prompt text is never stored in the trace: prompts can contain words visitors pasted from their own medical reports. Images uploaded to Plain Pictures are never stored — only token counts are logged.
 
-- `SPEC.md` — the product spec
-- `content/glossary.json` — the curated 52-term glossary (the app adds 5 atlas terms defined in the pathway spec, serving 57)
-- `content/guides.json` — the curated brain-tumor guides and the 35-question appointment bank
-- `docs/` — the demo script and the submission checklist
-- `app/`, `lib/`, `components/` — the CancerTracker website (Next.js, below)
+**Honesty rails, by design:** no invented patient stories, no unsourced statistics (figures carry sources and dates on the page), accelerated approvals are labeled accelerated, and the Research page states plainly that no AI tool has improved survival in a randomized brain-tumor trial as of November 2026.
 
-## The website
+## Tech
 
-This repo is now the full, deployable CancerTracker website (Next.js App
-Router + TypeScript): the Pathway Atlas (32 curated nodes), My Page with the
-guides and appointment question builder, Plain Words + Report Decoder,
-Glossary, live ClinicalTrials.gov trials, device-local Saved favorites and
-preferences, Connect peer profiles (Neon Postgres), the Family Update
-composer, the Red Flags page, and a password-gated `/admin` Ember trace.
+Next.js 15 / React 19 on Vercel · Neon Postgres (connect requests, reviewed community submissions, the Ember trace, optional synced state) · Auth.js (Google) for optional sign-in · ClinicalTrials.gov API for live trials · Vercel Analytics (cookieless).
 
-Curated content always answers first. Muse Ember (via the Meta Model API,
-reached through the project relay at
-`https://cancertracker-relay.vercel.app/api/ember`) covers only what the
-library does not reach: unmatched Plain Words terms, full report decoding,
-and plain-language trial eligibility. Every Ember call is logged to the
-database trace with token counts and estimated cost against the $10 cap;
-prompts are stored in the database only and never appear in the admin view
-or exports.
-
-### Run locally
-
-```bash
-npm install
-cp .env.example .env.local   # fill in the values you have; all are optional
-npm run dev
-```
-
-Without any environment variables the site still runs: curated content,
-atlas, trials, saved, family update, and red flags all work; Connect and
-the trace show "not configured" states, and Ember features fall back to
-the library.
-
-### Environment variables
-
-| Variable | What it is | Where it comes from |
-| --- | --- | --- |
-| `DATABASE_URL` | Neon Postgres connection string (peer profiles, connection requests, Ember trace) | Vercel: Storage → Create Database → Neon, connected to this project |
-| `RELAY_SECRET` | Shared secret the site presents to the Ember relay | Must match `RELAY_SECRET` on the `cancertracker-relay` Vercel project |
-| `ADMIN_PASSWORD` | Password for the `/admin` trace page | Chosen by the site owner |
-
-### Deploy on Vercel
-
-1. Import this repo as a new Vercel project (framework: Next.js, defaults are fine).
-2. In the project: Storage → Create Database → Neon → connect it to the project (sets `DATABASE_URL`).
-3. In Settings → Environment Variables, set `RELAY_SECRET` (same value as the relay project) and `ADMIN_PASSWORD`.
-4. Deploy. Tables are created automatically on first use.
-
-## Status
-
-Built for the **Muse Ember Hackathon** (Cerebral Valley), build window November 23 – December 2, 2026. Solo build by Krish Adavi.
+Brain Cancer Navigator provides information only. It is not medical advice, and it never replaces the care team.

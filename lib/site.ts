@@ -44,6 +44,11 @@ export const DOORS: Door[] = [
         blurb: "Type what the doctor said — get it back in plain language.",
       },
       {
+        href: "/plain-words#report-decoder",
+        label: "Report Decoder",
+        blurb: "Paste a full MRI report — get it back section by section, in plain words.",
+      },
+      {
         href: "/anatomy",
         label: "Brain Anatomy",
         blurb: "Lobes, ventricles, and fluid — what each part does, and what changes when a tumor is there.",
