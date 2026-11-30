@@ -4,7 +4,7 @@
 
 **The problem:** a brain tumor arrives in stages nobody prepares a family for — symptoms that get bounced between doctors for weeks, a scan in medical code, a name and a grade, gene results, treatment weeks with side effects nobody described, and a changed life at home. The information exists, scattered across portals, pamphlets, and forums — none of it in one place, in plain words, in the order a family actually lives it.
 
-**What this is:** one free website that walks the whole road with a family — from the first symptom that won't go away, through the scan, the name, the genes, the trials, and daily life at home. 31 surfaces, built in nine days (Nov 23 – Dec 2, 2026) for the Muse Ember Hackathon. Live at **https://braintumorhelp.ai** (also cancertracker.vercel.app).
+**What this is:** one free website that walks the whole road with a family — from the first symptom that won't go away, through the scan, the name, the genes, the trials, and daily life at home. 32 surfaces, built in nine days (Nov 23 – Dec 2, 2026) for the Muse Ember Hackathon. Live at **https://braintumorhelp.ai** (also cancertracker.vercel.app).
 
 ## The road, as the site is organized
 
@@ -13,6 +13,7 @@
 - **Live With It** — What to Expect (side effects per treatment in plain words, including the behavior changes families are warned about), Between Scans (the surveillance stage: scan rhythm, why "stable" is the good word, scanxiety), Life at Home checklists, a Tracker (a protocol calendar that counts day/cycle/fraction, seizures, medicines, steroid taper, symptoms), Evidence (keto, fasting, supplements — graded honestly), and Red Flags.
 - **The Visit Brief** — one printable page for the appointment, assembled on-device from the family's own records: snapshot, medicines, protocol position, the last two weeks of symptoms and seizures, recent milestones, and the questions they checked off on My Page.
 - **Scan Changes** — an on-device library of pasted scan reports (never synced, by design) with Ember-powered report-to-report comparison: what changed since the last scan, sorted into New / Changed / Gone / Same, measurements quoted exactly, wording-only differences flagged, and a standing caution that only the care team can say what a change means.
+- **What to Say — and How to Help** — the page for the family's circle: say-this/not-that pairs with the reasons, help that actually helps (food, rides, time, money), the week-1/week-6/month-6 support cliff, visiting rules, and copy-paste texts. The page a family sends instead of answering "how can I help?" twenty times.
 - **Connect** — a Family Update composer, a moderated community board (nothing publishes unreviewed), and people-matching by tumor type and role.
 
 State is stored on the visitor's own device by default. Optional Google sign-in syncs it across devices; it is never a gate. A privacy page explains all of it in plain words.

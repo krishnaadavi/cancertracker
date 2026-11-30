@@ -180,6 +180,11 @@ export const DOORS: Door[] = [
     promise: "People on the same road, and words for everyone else.",
     links: [
       {
+        href: "/what-to-say",
+        label: "What to Say — and How to Help",
+        blurb: "For friends, family, and coworkers: the words that help, the help that matters, and when it matters most. The page a family sends instead of answering 'how can I help?' twenty times.",
+      },
+      {
         href: "/community",
         label: "Community",
         blurb: "Questions families actually ask — post-op care, LITT, caregiving — with curated answers.",
