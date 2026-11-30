@@ -10,7 +10,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Brain Cancer Navigator — the whole road, explained plainly",
+    default: "Brain Cancer Navigator — the whole road, navigated in plain words",
     template: "%s — Brain Cancer Navigator",
   },
   description: SITE_DESCRIPTION,
@@ -18,12 +18,12 @@ export const metadata: Metadata = {
     type: "website",
     siteName: SITE_NAME,
     url: SITE_URL,
-    title: "Brain Cancer Navigator — the whole road, explained plainly",
+    title: "Brain Cancer Navigator — the whole road, navigated in plain words",
     description: SITE_DESCRIPTION,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Brain Cancer Navigator — the whole road, explained plainly",
+    title: "Brain Cancer Navigator — the whole road, navigated in plain words",
     description: SITE_DESCRIPTION,
   },
 };

@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const alt =
-  "Brain Cancer Navigator — Brain cancer, explained plainly — the whole road, on one page.";
+  "Brain Cancer Navigator — A brain tumor diagnosis is a long road. This is the navigator for all of it.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -35,11 +35,12 @@ export default function OgImage() {
           Brain Cancer Navigator
         </div>
         <div style={{ fontSize: 64, lineHeight: 1.15, fontWeight: "bold" }}>
-          Brain cancer, explained plainly — the whole road, on one page.
+          A brain tumor diagnosis is a long road. This is the navigator for
+          all of it.
         </div>
         <div style={{ fontSize: 32, lineHeight: 1.4, color: "#dcebe2", marginTop: 28 }}>
-          The words, the brain, the pathways, the centers, the trials — and
-          daily life at home. No account needed.
+          The whole road — first signs, the scan, the name, the treatment
+          weeks, and life at home. In plain words, free.
         </div>
         <div
           style={{

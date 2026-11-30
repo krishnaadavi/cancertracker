@@ -5,9 +5,9 @@
 
 export const SITE_URL = "https://cancertracker.vercel.app";
 export const SITE_NAME = "Brain Cancer Navigator";
-export const SITE_TAGLINE = "Brain cancer, explained plainly — the whole road, on one page.";
+export const SITE_TAGLINE = "Brain cancer, navigated in plain words — the whole road, in one place.";
 export const SITE_DESCRIPTION =
-  "A brain tumor diagnosis brings medical language, hard decisions, and a changed life at home. Brain Cancer Navigator explains all of it plainly, in one place — the words, the brain, the pathways, the centers, the trials, and daily life — with no account and nothing to sell.";
+  "A brain tumor diagnosis brings medical language, hard decisions, and a changed life at home. Brain Cancer Navigator walks all of it with you, in plain words, in one place — the signs, the words, the pathways, the decisions, the treatment weeks, and daily life — no account needed, and nothing to sell.";
 
 export interface DoorLink {
   href: string;

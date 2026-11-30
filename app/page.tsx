@@ -69,15 +69,16 @@ export default function Home() {
       <section className="hero">
         <span className="kind-tag">For patients, caregivers &amp; family</span>
         <h1>
-          A brain tumor diagnosis, explained plainly — all of it, in one
-          place.
+          A brain tumor diagnosis is a long road. This is the navigator for
+          all of it.
         </h1>
         <p className="lede">
           The diagnosis arrives in medical language, with decisions you have
           never faced and a life at home that changes overnight. This is the
-          one place that explains <strong>all of it</strong> — the words, the
-          brain, the path of treatment, the centers and trials, the research,
-          and daily life — in plain language, free, with no account.
+          one place that walks <strong>all of it</strong> with you — the
+          words, the brain, the decisions, the treatment weeks, the centers
+          and trials, the research, and daily life — in plain language, free,
+          no account needed.
         </p>
 
         <form onSubmit={explainSaid} className="hero-search">
@@ -148,15 +149,15 @@ export default function Home() {
       <section>
         <h2>The road, in order</h2>
         <p className="lede">
-          It starts the moment a scan finds something — and it is a long
+          It starts the moment symptoms won&apos;t quit — and it is a long
           road. Here it is as one line of boxes; the full map, with the
           branches, is on <Link href="/journey">The Journey</Link>.
         </p>
         <div className="jrail">
           <Link href="/journey">
             <span className="jr-n">1</span>
-            <span className="jr-t">Scan found something</span>
-            <span className="jr-x">Decode the report, see the scan plainly</span>
+            <span className="jr-t">First signs, first scan</span>
+            <span className="jr-x">Push for the scan, decode the report, see it plainly</span>
           </Link>
           <span className="jr-arrow" aria-hidden="true">→</span>
           <Link href="/start">
