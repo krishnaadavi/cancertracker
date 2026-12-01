@@ -65,7 +65,8 @@ export default function AskPage() {
         — the glossary, the research, the guides — and it names the page
         each part came from. Nothing is pulled from the open web, and
         nothing is invented: if the site doesn&apos;t cover your question,
-        Ask says so.
+        Ask says so. We grade that discipline in public — see{" "}
+        <Link href="/report-card">The AI Report Card</Link>.
       </p>
 
       <form

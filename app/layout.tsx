@@ -119,7 +119,8 @@ export default function RootLayout({
           </p>
           <p>
             Built for the Muse Ember Hackathon, Nov 23 – Dec 2, 2026.{" "}
-            <Link href="/privacy">Privacy</Link>
+            <Link href="/privacy">Privacy</Link> ·{" "}
+            <Link href="/report-card">The AI Report Card</Link>
           </p>
         </footer>
         </Providers>
