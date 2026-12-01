@@ -164,5 +164,8 @@ export const VISION_CASES: VisionCase[] = [
 export const RELIABILITY_NOTE =
   "During the November 30 battery, the scan-comparison call returned \u201Cunavailable\u201D on 2 of 5 attempts before succeeding. No wrong answer was produced — the page tells the family their reports are safe and to retry — but we are reporting it: a tool a family reaches for at 2 a.m. has to work at 2 a.m. Retry resilience is the known gap, and it is on the list ahead of any new feature.";
 
+export const RELIABILITY_FIX =
+  "Fixed December 1, 2026 — ahead of any new feature, as promised. Both extraction routes (Scan Changes and Report to Road) now retry once automatically on a failed or unreadable reply, so the family is never the retry loop. Re-test the same morning: 6 of 6 consecutive scan comparisons succeeded. The original demerit stays on this page; a report card that erases its demerits is marketing.";
+
 export const METHOD_NOTE =
   "Who graded this: the builder of this site — the same person who wrote the rails. That is a conflict of interest, and it is stated here rather than hidden: the prompts, the rails, and what the AI did are all quoted in full above so the grading can be judged, and the battery can be re-run by anyone using the same sample reports and questions the features themselves offer. How it ran: the live battery ran on November 30, 2026 against the production site (braintumorhelp.ai). Automated checks screened every output first; a human then read all of them, and three grades (marked in the cards) were decided by that read after the automated check flagged wording. The vision series ran November 26, 2026 on public teaching images. The battery re-runs when a surface changes; a grade is a dated measurement, not a promise.";

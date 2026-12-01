@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { LIVE_CASES, METHOD_NOTE, RELIABILITY_NOTE, VISION_CASES } from "@/lib/report-card";
+import { LIVE_CASES, METHOD_NOTE, RELIABILITY_FIX, RELIABILITY_NOTE, VISION_CASES } from "@/lib/report-card";
 
 // The AI Report Card: this site's own Muse Ember surfaces, graded
 // against their safety rails, with the failures published. A demo is
@@ -93,6 +93,7 @@ export default function ReportCardPage() {
 
       <h2>Reliability demerit</h2>
       <p className="notice">{RELIABILITY_NOTE}</p>
+      <p>{RELIABILITY_FIX}</p>
 
       <h2>Why publish this?</h2>
       <p>
