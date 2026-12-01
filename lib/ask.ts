@@ -191,6 +191,13 @@ function buildChunks(): AskChunk[] {
     text: "This page is for the family's circle — friends, relatives, coworkers — and families send it as the answer to 'how can I help?'. Say this, not that: replace 'let me know if you need anything' with a specific offer with a day and time, because open offers put the work of asking on the family; replace 'stay positive, everything happens for a reason' with 'I'm so sorry, I'm here and I'm not going anywhere'; never ask about prognosis — families share medical details on their own schedule; never go silent for lack of the right words — 'Thinking of you, no need to reply,' repeated weekly, is the message families remember. Help that helps: food dropped at the door without a visit, in disposable containers, delivery gift cards for the worst evenings; one standing weekly drive owned completely during daily radiation; school pickups that keep children's lives normal; sitting with the patient so the caregiver can rest. Timing: week 1 floods with help the family barely remembers; by week 6 the crowd is gone while treatment grinds on — that is when help matters most; month 6 and beyond, check in before scan results days and keep inviting the caregiver to ordinary things. Visiting: text first, never visit sick (chemotherapy lowers infection-fighting counts), keep it to 20-30 minutes, skip strong smells. The page includes copy-paste text messages for check-ins, specific offers, results days, and asking after the caregiver — who is carrying the schedule, medicines, and insurance calls and is asked about least.",
   });
 
+  chunks.push({
+    page: "Report to Road",
+    href: "/report-to-road",
+    title: "Your pathology report, mapped — what it says, what it doesn't, what to ask",
+    text: "Report to Road turns a pasted pathology report into a map. Muse Ember extracts only what the report states — tumor type, grade, and every marker result (IDH, MGMT, EGFR, TERT, ATRX, 1p/19q, Ki-67, and any others) — then names what the report does NOT say: standard tests that were not run, such as comprehensive genomic profiling (NGS) when only individual markers were tested, or MGMT or IDH status when absent. From the findings and the gaps it builds questions for the care team — for example what an unmethylated MGMT means for chemotherapy benefit and trial options, or whether genomic profiling should be ordered before the treatment plan is locked. Checked questions can be added to My Page and print on the Visit Brief. The report text itself is never stored; only the extracted map is kept, on the device only. The map points to the matching Atlas node and onward to the Journey, Genes & Markers, and Trials pages.",
+  });
+
   return chunks;
 }
 

@@ -54,6 +54,11 @@ export const DOORS: Door[] = [
         blurb: "What changed since the last scan? Keep reports in an on-device library and compare any two — differences sorted into new, changed, gone, and same, measurements quoted exactly.",
       },
       {
+        href: "/report-to-road",
+        label: "Report to Road",
+        blurb: "Paste the pathology report — get a map: what it says, what it doesn't say, and the questions both create for your care team.",
+      },
+      {
         href: "/anatomy",
         label: "Brain Anatomy",
         blurb: "Lobes, ventricles, and fluid — what each part does, and what changes when a tumor is there.",
