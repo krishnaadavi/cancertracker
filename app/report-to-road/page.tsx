@@ -69,9 +69,10 @@ export default function ReportToRoadPage() {
         <strong>How your report is handled:</strong> the text is sent to
         Muse Ember once to build the map, and is <strong>never stored</strong>{" "}
         — only the extracted map is kept, only on this device, and it does
-        not sync. The map extracts and organizes; it does not interpret
-        what the findings mean for any one person. That is the care team's
-        work, and the questions below are built for that conversation.
+        not sync. The map extracts and organizes; it does not diagnose,
+        estimate a prognosis, or advise on treatment. That is the care
+        team's work, and the questions below are built for that
+        conversation.
       </p>
 
       <div className="card">

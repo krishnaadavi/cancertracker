@@ -18,7 +18,7 @@ export const COMMUNITY_CATEGORIES = [
   "Post-op care",
   "LITT",
   "Family counseling",
-  "Success stories",
+  "Family stories",
 ] as const;
 
 export const communityThreads: CommunityThread[] = [
@@ -112,7 +112,7 @@ export const communityThreads: CommunityThread[] = [
   },
   {
     id: "stories-what-helps",
-    category: "Success stories",
+    category: "Family stories",
     question: "What makes a shared story actually helpful to the next family?",
     promptNote: "A prompt for storytellers — this category collects stories by review, below.",
     answer: [

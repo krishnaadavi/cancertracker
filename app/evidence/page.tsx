@@ -19,7 +19,7 @@ export default function EvidencePage() {
     <div>
       <h1>Evidence &amp; research, graded</h1>
       <p className="lede">
-        Problem: families research keto, fasting, devices, and supplements
+        Families research keto, fasting, devices, and supplements
         at midnight, and the internet grades everything “promising.” This
         page grades each topic the same way —{" "}
         <strong>Established</strong> (human evidence supports clinical use),{" "}

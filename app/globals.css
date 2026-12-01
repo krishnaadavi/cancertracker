@@ -416,3 +416,23 @@ button.j-choice:disabled { cursor: not-allowed; }
   padding: 0.4rem 0.7rem; font-size: 0.92rem; font-family: inherit; cursor: pointer;
 }
 .main-nav > button.nav-cta:hover { background: var(--green-100); color: var(--green-950); }
+
+/* Phone header: one compact band. The hero input should be the first
+   thing a tired thumb can reach — not the site's chrome. The tagline
+   hides on phones; the wordmark and doors stay. (Design-review fix,
+   Nov 30 2026: the header measured 363px of a 812px first screen.) */
+@media (max-width: 640px) {
+  .site-header { padding: 0.6rem 0.8rem 0.55rem; }
+  .brand-sub { display: none; }
+  .brand { font-size: 1.22rem; }
+  .brand-mark img { width: 38px; height: 38px; border-radius: 10px; }
+  .brand-row { align-items: center; }
+  .main-nav { gap: 0.25rem; margin-top: 0.45rem; }
+  .main-nav a, .nav-group summary { padding: 0.5rem 0.55rem; }
+  .footer-sitemap a { display: inline-block; padding: 0.3rem 0; }
+}
+@media (max-width: 640px) {
+  .hero { padding-top: 0.8rem; }
+  .hero h1 { font-size: 1.65rem; line-height: 1.2; }
+  .hero .lede { font-size: 1rem; }
+}

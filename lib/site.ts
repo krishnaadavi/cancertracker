@@ -3,7 +3,7 @@
 // footer sitemap. Every existing URL is listed exactly once as a door
 // link (plus a small "Your pages" utility group).
 
-export const SITE_URL = "https://cancertracker.vercel.app";
+export const SITE_URL = "https://braintumorhelp.ai";
 export const SITE_NAME = "Brain Cancer Navigator";
 export const SITE_TAGLINE = "Brain cancer, navigated in plain words — the whole road, in one place.";
 export const SITE_DESCRIPTION =

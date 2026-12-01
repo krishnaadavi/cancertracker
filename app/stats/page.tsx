@@ -32,7 +32,7 @@ export default function StatsPage() {
     <div>
       <h1>The numbers, in plain words</h1>
       <p className="lede">
-        Problem: the first number a family Googles — “about 24,000 brain
+        The first number a family Googles — “about 24,000 brain
         tumors a year” — quietly counts only the malignant ones, and makes
         this community look four times smaller than it is. Here are the real
         US figures, what each one actually means, and where it came from.

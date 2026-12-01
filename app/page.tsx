@@ -3,10 +3,9 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { atlasNodes, atlasSections } from "@/lib/atlas";
+import { atlasNodes } from "@/lib/atlas";
 import { guides } from "@/lib/data";
 import { usePrefs } from "@/lib/local";
-import { StarButton } from "@/components/StarButton";
 import { DOORS, SITUATIONS } from "@/lib/site";
 import { headlineStats } from "@/lib/stats";
 
@@ -34,8 +33,8 @@ const TRUST = [
     line: "Statistics come from the American Cancer Society, CBTRUS, and NCI; centers link to official program pages; research is graded with its studies named.",
   },
   {
-    title: "No account, ever",
-    line: "Nothing here needs a sign-up. What you save and track stays in this browser, on this device — it is never sent anywhere.",
+    title: "Your records stay yours",
+    line: "What you save and track stays in this browser, on this device. Signing in is optional — it saves a copy to your account so your road follows you between devices, and nothing requires it. Text you paste into an AI tool is sent to the model once, to answer; it is not kept.",
   },
   {
     title: "AI is labeled",
@@ -102,7 +101,7 @@ export default function Home() {
         </form>
 
         <p className="hero-ctas">
-          <Link className="btn secondary" href="#atlas">
+          <Link className="btn secondary" href="/atlas">
             Walk the pathway atlas →
           </Link>{" "}
           <Link className="btn secondary" href="#doors">
@@ -145,6 +144,42 @@ export default function Home() {
         </div>
       )}
 
+      {/* ---------- Start where you are (moved up: it is the router) ---------- */}
+      <section>
+        <h2>Start where you are</h2>
+        <p className="lede">
+          Not by feature — by situation. Pick the one that sounds like today.
+        </p>
+        <div className="grid two">
+          {SITUATIONS.map((s) => (
+            <div key={s.title} className="card situation-card">
+              <h3>{s.title}</h3>
+              <p>{s.line}</p>
+              <ul className="door-links">
+                {s.links.map((l) => (
+                  <li key={l.href + l.label}>
+                    <Link href={l.href}>{l.label} →</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ---------- Red flags (moved up: safety before directory) ---------- */}
+      <div className="card redflags-call">
+        <h2 style={{ fontSize: "1.15rem" }}>Red flags — when to call now</h2>
+        <p>
+          A seizure, a fever after surgery, a headache that keeps getting
+          worse, new confusion — some things should never wait for the next
+          visit.{" "}
+          <Link href="/red-flags">
+            <strong>See the red flags page →</strong>
+          </Link>
+        </p>
+      </div>
+
       {/* ---------- The journey rail ---------- */}
       <section>
         <h2>The road, in order</h2>
@@ -183,29 +218,6 @@ export default function Home() {
             <span className="jr-t">Between scans</span>
             <span className="jr-x">Follow-up MRIs, checkpoints, the long stretches</span>
           </Link>
-        </div>
-      </section>
-
-      {/* ---------- Start where you are ---------- */}
-      <section>
-        <h2>Start where you are</h2>
-        <p className="lede">
-          Not by feature — by situation. Pick the one that sounds like today.
-        </p>
-        <div className="grid two">
-          {SITUATIONS.map((s) => (
-            <div key={s.title} className="card situation-card">
-              <h3>{s.title}</h3>
-              <p>{s.line}</p>
-              <ul className="door-links">
-                {s.links.map((l) => (
-                  <li key={l.href + l.label}>
-                    <Link href={l.href}>{l.label} →</Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
         </div>
       </section>
 
@@ -271,19 +283,6 @@ export default function Home() {
         </p>
       </section>
 
-      {/* ---------- Red flags ---------- */}
-      <div className="card redflags-call">
-        <h2 style={{ fontSize: "1.15rem" }}>Red flags — when to call now</h2>
-        <p>
-          A seizure, a fever after surgery, a headache that keeps getting
-          worse, new confusion — some things should never wait for the next
-          visit.{" "}
-          <Link href="/red-flags">
-            <strong>See the red flags page →</strong>
-          </Link>
-        </p>
-      </div>
-
       {/* ---------- Trust ---------- */}
       <section>
         <h2>Why you can trust this page</h2>
@@ -297,48 +296,25 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---------- The Atlas (Explore), below the fold ---------- */}
-      <section id="atlas">
-        <h2>The pathway atlas</h2>
-        <p className="lede">
-          Every brain tumor has a path. Start from a question, a tumor type,
-          or a grade — then follow the branches: decisions, treatments, their
-          phases, and the turns that can come off each one. Every page is
-          plain language and ends with questions worth asking the care team.
-        </p>
+      {/* ---------- The Atlas: a card, not an embed (the map has its own page) ---------- */}
+      <section>
+        <div className="card">
+          <span className="kind-tag">The deep map</span>
+          <h2 style={{ marginTop: "0.4rem" }}>The pathway atlas</h2>
+          <p>
+            Every brain tumor has a path. The Atlas draws the whole road —
+            questions, tumor types, grades, decisions, treatments, and the
+            turns that come off each one — as one branching map in plain
+            language, every node ending with questions worth asking the
+            care team.
+          </p>
+          <p>
+            <Link className="btn" href="/atlas">
+              Open the Atlas →
+            </Link>
+          </p>
+        </div>
       </section>
-
-      {atlasSections.map((section) => {
-        const nodes = atlasNodes.filter((n) => n.section === section);
-        if (nodes.length === 0) return null;
-        return (
-          <section key={section}>
-            <h2>{section}</h2>
-            <div className="grid two">
-              {nodes.map((n) => (
-                <div key={n.id} className="card">
-                  <StarButton
-                    fav={{
-                      kind: "node",
-                      id: n.id,
-                      label: n.title,
-                      href: `/node/${n.id}`,
-                    }}
-                  />
-                  <span className="kind-tag">{n.kind.replace("-", " ")}</span>
-                  <h3>
-                    <Link href={`/node/${n.id}`}>{n.title}</Link>
-                  </h3>
-                  <p>{n.intro}</p>
-                  <Link href={`/node/${n.id}`} className="go">
-                    Open the {n.title} pathway →
-                  </Link>
-                </div>
-              ))}
-            </div>
-          </section>
-        );
-      })}
     </div>
   );
 }

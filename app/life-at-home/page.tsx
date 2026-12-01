@@ -12,7 +12,7 @@ export default function LifeAtHomePage() {
     <div>
       <h1>Life at home</h1>
       <p className="lede">
-        Problem: hospitals hand a family discharge papers; nobody hands
+        Hospitals hand a family discharge papers; nobody hands
         them the next six weeks. What does the first week look like, how do
         we run the medicines, why is he suddenly a different person on
         steroids? This page collects the practical answers — checklists for

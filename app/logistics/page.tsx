@@ -12,7 +12,7 @@ export default function LogisticsPage() {
     <div>
       <h1>Logistics &amp; support — the other half of this</h1>
       <p className="lede">
-        Problem: a brain tumor generates a second, invisible workload —
+        A brain tumor generates a second, invisible workload —
         insurance denials, leave paperwork, disability forms, hotel rooms
         near the hospital, impossible conversations. Nobody hands a family
         a guide to that half. This page is that guide: each topic in plain

@@ -65,7 +65,7 @@ export default function ResearchPage() {
     <div>
       <h1>The research frontier</h1>
       <p className="lede">
-        Problem: research news is scattered across journals, registries, and
+        Research news is scattered across journals, registries, and
         press releases no family can track — and headlines routinely
         oversell early results, so a phase 1 experiment reads like a cure.
         This page is the state of research for each brain tumor type, in

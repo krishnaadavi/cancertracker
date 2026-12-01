@@ -50,7 +50,8 @@ export default function PrivacyPage() {
         matching page never reaches the AI model at all. Plain Pictures sends
         the image you choose to the Muse Ember model for orientation only;
         the image itself is not stored — only the call&apos;s token count and
-        cost are logged, so the project can prove what it spent.
+        cost are logged, so the site&apos;s AI use stays auditable; the
+        running record is published on the AI Report Card page.
       </p>
 
       <h2>Your scan library (Scan Changes)</h2>

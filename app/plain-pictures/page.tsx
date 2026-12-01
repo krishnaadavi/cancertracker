@@ -170,9 +170,9 @@ export default function PlainPictures() {
     <div>
       <h1>Plain Pictures</h1>
       <p className="lede">
-        Problem: the hospital hands you the scan pictures themselves — a
+        The hospital hands you the scan pictures themselves — a
         disc, a portal full of images — and nobody explains what you are
-        even looking at. Value: upload one slice and get a plain
+        even looking at. Upload one slice and get a plain
         orientation — what kind of picture it is, which parts of the brain
         are visible in it, where an unusual area sits, and what a single
         slice cannot tell you.

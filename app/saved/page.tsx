@@ -28,11 +28,12 @@ export default function SavedPage() {
 
   return (
     <div>
-      <h1>Saved — on this device only</h1>
+      <h1>Saved — on this device</h1>
       <p className="lede">
-        Saved on this device only — no account, and nothing leaves your
-        phone. Star anything you want to find again: a pathway, a word, a
-        trial, a guide.
+        Saved in this browser, on this device. If you sign in, a copy is
+        saved to your account too, so your saved pages follow you — your
+        choice, never required. Star anything you want to find again: a
+        pathway, a word, a trial, a guide.
       </p>
 
       {favorites.length === 0 && (

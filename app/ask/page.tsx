@@ -108,6 +108,12 @@ export default function AskPage() {
           ))}
         </div>
       </form>
+      <p className="small">
+        The line Ask will not cross: it explains and points — it does not
+        diagnose, estimate a prognosis, give doses, or advise on treatment.
+        Those belong to your care team, and Ask will say so when a question
+        needs them.
+      </p>
 
       {error && <p className="notice error">{error}</p>}
 

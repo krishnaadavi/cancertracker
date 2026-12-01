@@ -21,9 +21,9 @@ export default function WhatToSayPage() {
       <p className="lede">
         Someone you love has a brain tumor. You want to help, you don't
         want to say the wrong thing, and the family is too overwhelmed to
-        tell you what they need. This page is the answer — most families
-        here arrived because someone who loves them sent them the link,
-        and families send it onward for the same reason.
+        tell you what they need. This page is written to be sent: if
+        someone who loves this family isn't sure how to help, this is the
+        link to send them.
       </p>
       <p>
         <ShareButton title="What to Say — and How to Help — Brain Cancer Navigator" />

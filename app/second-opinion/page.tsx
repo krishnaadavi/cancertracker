@@ -12,7 +12,7 @@ export default function SecondOpinionPage() {
     <div>
       <h1>Second opinion — how it actually works</h1>
       <p className="lede">
-        Problem: almost every family wonders whether someone else would
+        Almost every family wonders whether someone else would
         read the scan, the tissue, or the plan differently — and almost
         none know the mechanics. Which records? In what format? Will it
         offend our doctor? This page is the step-by-step: what to ask for,

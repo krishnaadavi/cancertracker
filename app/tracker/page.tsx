@@ -232,19 +232,21 @@ export default function TrackerPage() {
     <div>
       <h1>Tracker — the daily record, kept by you</h1>
       <p className="lede">
-        Problem: the care team asks “how often are the seizures, how is the
+        The care team asks “how often are the seizures, how is the
         taper going, how has he actually been this week?” — and the family
         answers from memory, in a hallway, weeks later. These three simple
         logs turn that into a record: seizure log, medication list with a
         steroid taper checklist, and a 30-second daily symptom diary.
       </p>
       <p className="notice">
-        <strong>Stored on this device. If you sign in, it is also saved to your account so it follows you across devices.</strong>{" "}
-        Everything on this page lives in this browser on this phone or
-        computer — no account, no server, nothing uploaded. That also means
-        clearing your browser data erases it, so copy a summary to your care
-        team (buttons below) or print this page to keep a paper copy. These
-        tools <em>record</em> — they do not give medical advice.
+        <strong>Stored on this device.</strong> Everything on this page
+        lives in this browser, on this phone or computer — nothing is
+        uploaded unless you choose to sign in, which saves a copy to your
+        account so it follows you across devices. Signing in is never
+        required. Because the record lives here, clearing your browser
+        data erases it — so copy a summary to your care team (buttons
+        below) or print this page to keep a paper copy. These tools{" "}
+        <em>record</em> — they do not give medical advice.
       </p>
 
       {/* ============ PROTOCOL CALENDAR ============ */}

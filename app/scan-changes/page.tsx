@@ -137,9 +137,10 @@ export default function ScanChangesPage() {
         sign in, because raw report text is more private than a checklist.
         Comparing sends the two reports to Muse Ember once, the same way
         the Report Decoder does; nothing is kept on a server but the
-        call's token count. And the honest limit: this compares the{" "}
-        <em>words</em> of two reports. Only your care team, looking at the
-        actual images in sequence, can say what a change means.
+        call's token count. And the honest limits: this compares the{" "}
+        <em>words</em> of two reports — it does not diagnose, estimate a
+        prognosis, or advise on treatment. Only your care team, looking at
+        the actual images in sequence, can say what a change means.
       </p>
 
       <h2>Try it first — two sample reports</h2>

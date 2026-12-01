@@ -118,7 +118,8 @@ export default function RootLayout({
             device you use.
           </p>
           <p>
-            Built for the Muse Ember Hackathon, Nov 23 – Dec 2, 2026.{" "}
+            Brain Cancer Navigator — built by a family on this road, for
+            families on this road. <Link href="/about">About</Link> ·{" "}
             <Link href="/privacy">Privacy</Link> ·{" "}
             <Link href="/report-card">The AI Report Card</Link>
           </p>

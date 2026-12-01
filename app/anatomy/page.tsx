@@ -27,7 +27,7 @@ export default function AnatomyPage() {
     <div>
       <h1>The brain, in plain words</h1>
       <p className="lede">
-        Problem: reports name places — frontal lobe, ventricles, corpus
+        Reports name places — frontal lobe, ventricles, corpus
         callosum — as if everyone can picture them, and nobody hands the
         family a map. This page is the map: tap a part of the brain and get
         what it does, and what you may notice at home when a tumor or its

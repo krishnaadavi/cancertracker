@@ -16,7 +16,7 @@ export default function CommunityPage() {
   const [form, setForm] = useState({
     name: "",
     contact: "",
-    category: "Success stories",
+    category: "Family stories",
     title: "",
     story: "",
     consent: false,
@@ -44,7 +44,7 @@ export default function CommunityPage() {
       setForm({
         name: "",
         contact: "",
-        category: "Success stories",
+        category: "Family stories",
         title: "",
         story: "",
         consent: false,
@@ -106,7 +106,7 @@ export default function CommunityPage() {
         </div>
       ))}
 
-      <h2>Success stories — shared by review, never auto-posted</h2>
+      <h2>Family stories — shared by review, never auto-posted</h2>
       <p>
         This section is ready and honestly empty: we will not invent stories
         or put words in a real family&apos;s mouth. When a family chooses to
