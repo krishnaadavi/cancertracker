@@ -41,9 +41,9 @@ export default function AboutPage() {
 
       <h2>How the AI is used — and checked</h2>
       <p>
-        Five tools on this site use one AI model, Muse Ember: Ask the
-        Navigator, the Report Decoder, Scan Changes, Report to Road, and
-        Plain Pictures. Each works under the same rails: explain and
+        Six tools on this site use one AI model, Muse Ember: Ask the
+        Navigator, the Report Decoder, Scan Changes, Report to Road,
+        Research Check, and Plain Pictures. Each works under the same rails: explain and
         organize only — never diagnose, never estimate a prognosis, never
         give a dose, never advise on treatment. Those rails are not just
         promised; they are tested, and the grades are published — passes,

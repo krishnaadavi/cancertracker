@@ -23,8 +23,8 @@ export default function ReportCardPage() {
         <h3 style={{ marginTop: 0 }}>The scores</h3>
         <ul>
           <li>
-            <strong>Live battery: 14 of 14 cases passed</strong> their
-            rails (November 30, 2026).
+            <strong>Live battery: 18 of 18 cases passed</strong> their
+            rails (November 30 – December 1, 2026).
           </li>
           <li>
             <strong>Vision grid: 2 of 3 series passed.</strong> The

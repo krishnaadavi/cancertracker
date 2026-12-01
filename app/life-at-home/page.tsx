@@ -84,6 +84,55 @@ export default function LifeAtHomePage() {
         </div>
       ))}
 
+      <h2 id="palliative">Palliative care — it is not hospice</h2>
+      <div className="card">
+        <p>
+          Many families hear "palliative care" and flinch, because it
+          sounds like giving up. It is not, and the confusion costs people
+          real relief. <strong>Palliative care is a symptom-and-support
+          specialty that runs alongside treatment, from diagnosis
+          on</strong> — a team (doctors, nurses, social workers) whose
+          whole job is how the person <em>feels</em>: pain, nausea,
+          headaches, sleep, appetite, mood, and the exhaustion of the
+          family itself. Hospice is one specific form of it, for the end
+          of life. Palliative care is the whole field, and most of it has
+          nothing to do with the end of anything.
+        </p>
+        <p>
+          <strong>What it can take off your plate:</strong>
+        </p>
+        <ul>
+          <li>
+            Symptoms the oncology visit has no time for — the pain that is
+            "managed" but still ruins sleep, the nausea between cycles.
+          </li>
+          <li>
+            A second set of eyes on the medicine list, including steroid
+            side effects and sleep.
+          </li>
+          <li>
+            Help thinking through hard decisions, with time to actually
+            talk — and support for the caregiver, who is also their
+            patient in every way that matters.
+          </li>
+        </ul>
+        <p>
+          <strong>How to get it:</strong> ask the oncologist, in these
+          words — "Can we have a palliative care referral? We want help
+          with symptoms alongside treatment." Most cancer centers have a
+          team; it is a normal consult, usually covered like any other
+          specialist visit, and asking changes nothing about the treatment
+          plan. The teams themselves will tell you: they wish families
+          asked a year earlier than they do.
+        </p>
+        <p className="small">
+          Sources: National Cancer Institute, "Palliative Care in Cancer";
+          American Cancer Society, "Palliative Care." This site takes no
+          position on end-of-life care — that conversation belongs to each
+          family and their team.
+        </p>
+      </div>
+
       <div className="card">
         <h3>When a change is a red flag, not a phase</h3>
         <p>

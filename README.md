@@ -37,3 +37,4 @@ Every Ember call is logged server-side (timestamp, feature, model, tokens, estim
 Next.js 15 / React 19 on Vercel · Neon Postgres (connect requests, reviewed community submissions, the Ember trace, optional synced state) · Auth.js (Google) for optional sign-in · ClinicalTrials.gov API for live trials · Vercel Analytics (cookieless).
 
 Brain Cancer Navigator provides information only. It is not medical advice, and it never replaces the care team.
+- **Research Check** — paste a "breakthrough" headline and grade what its own text shows: stage, size, comparison, who it was for, what it actually establishes, and one question for the oncologist. Graded in the Report Card battery the day it shipped (4/4, including a personal-decision bait case it correctly refused to answer).

@@ -200,6 +200,57 @@ export default function StartPage() {
         <Link href="/second-opinion">Second Opinion →</Link>
       </p>
 
+      <div className="card">
+        <h3>Doors that close — ask these before the moment passes</h3>
+        <p>
+          Most of this road can be revisited later. A few doors only open
+          once, and each is worth one question, asked early:
+        </p>
+        <p>
+          <strong>Before surgery:</strong>
+        </p>
+        <ul>
+          <li>
+            <strong>Can tumor tissue be saved (banked)?</strong> Some
+            trials and personalized treatments — including vaccine
+            approaches made from the patient&apos;s own tumor — can only
+            use tissue saved from the operation. Tissue that is not saved
+            cannot be recovered later.
+          </li>
+          <li>
+            <strong>Will genomic profiling (NGS) be run on the tissue?</strong>{" "}
+            Ask while the specimen is fresh in the lab&apos;s queue — see{" "}
+            <Link href="/genes">Genes &amp; Markers</Link> for why it can
+            change the plan.
+          </li>
+        </ul>
+        <p>
+          <strong>Before radiation or the first chemo:</strong>
+        </p>
+        <ul>
+          <li>
+            <strong>Are there trials we would qualify for only now?</strong>{" "}
+            Some studies enroll only before radiation, or within a set
+            number of weeks after surgery. If trials interest you, raise
+            it at the first oncology meeting — not the third.
+          </li>
+          <li>
+            <strong>What must happen before treatment starts?</strong>{" "}
+            A baseline scan or labs that get missed can close a trial
+            window or delay a start. Ask for the list in writing.
+          </li>
+          <li>
+            <strong>Start the second opinion now, in parallel.</strong>{" "}
+            Records take days to transfer; a second opinion runs alongside
+            treatment planning, not instead of it.
+          </li>
+        </ul>
+        <p className="small">
+          None of these questions commits you to anything. They keep
+          options alive until you and the care team decide.
+        </p>
+      </div>
+
       <h2>Step 4 — Walk in with questions</h2>
       <p>
         The first big appointment goes fast and covers a lot. Check the

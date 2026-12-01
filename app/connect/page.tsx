@@ -133,6 +133,36 @@ export default function ConnectPage() {
         starts empty by design.
       </p>
 
+      <div className="card">
+        <h3 style={{ marginTop: 0 }}>Established mentor programs — real networks, today</h3>
+        <p>
+          This room is new and small. These programs are neither — they
+          have matched thousands of families one-to-one, and today they
+          can almost certainly find your person faster than we can. Use
+          them; that is what they are for.
+        </p>
+        <ul>
+          <li>
+            <a href="https://imermanangels.org" target="_blank" rel="noreferrer">
+              <strong>Imerman Angels</strong>
+            </a>{" "}
+            — free one-to-one matching with a "Mentor Angel" who has lived
+            the same cancer, as a patient or a caregiver.
+          </li>
+          <li>
+            <a href="https://www.abta.org" target="_blank" rel="noreferrer">
+              <strong>American Brain Tumor Association</strong>
+            </a>{" "}
+            — brain-tumor-specific support, including patient and caregiver
+            connection programs and a care line staffed by real people.
+          </li>
+        </ul>
+        <p className="small">
+          And when you are a few steps ahead, come back — the person
+          searching tonight needs exactly who you are becoming.
+        </p>
+      </div>
+
       {configured === false && (
         <p className="notice">
           Connect is not configured on this site yet (no database connected),
