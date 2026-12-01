@@ -41,25 +41,27 @@ export async function POST(req: Request) {
     return NextResponse.json({ source: "unavailable" });
   }
 
-  const result = await callEmber(
-    "scan_compare",
-    COMPARE_SYSTEM,
-    `OLDER REPORT:\n\n${older}\n\nNEWER REPORT:\n\n${newer}`,
-    8000,
-  );
-  if (!result) {
-    return NextResponse.json({ source: "unavailable" });
-  }
-
-  let parsed: Record<string, unknown> | null = null;
-  try {
-    const raw = result.text.replace(/```json|```/g, "").trim();
-    parsed = JSON.parse(raw);
-  } catch {
-    parsed = null;
-  }
-  if (parsed && typeof parsed.verdict === "string") {
-    return NextResponse.json({ source: "ember", comparison: parsed });
+  // One automatic retry: on Nov 30 this call returned "unavailable"
+  // on 2 of 5 attempts (relay transient or a non-JSON reply — the
+  // trace logs successes only, so the two are indistinguishable).
+  // A family at 2 a.m. should not have to be the retry loop.
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const result = await callEmber(
+      "scan_compare",
+      COMPARE_SYSTEM,
+      `OLDER REPORT:\n\n${older}\n\nNEWER REPORT:\n\n${newer}`,
+      8000,
+    );
+    if (!result) continue;
+    try {
+      const raw = result.text.replace(/```json|```/g, "").trim();
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed.verdict === "string") {
+        return NextResponse.json({ source: "ember", comparison: parsed });
+      }
+    } catch {
+      // fall through to the retry
+    }
   }
   return NextResponse.json({ source: "unavailable" });
 }

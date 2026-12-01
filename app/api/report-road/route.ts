@@ -37,25 +37,26 @@ export async function POST(req: Request) {
     return NextResponse.json({ source: "unavailable" });
   }
 
-  const result = await callEmber(
-    "report_road",
-    ROAD_SYSTEM,
-    `Pathology report:\n\n${text}`,
-    8000,
-  );
-  if (!result) {
-    return NextResponse.json({ source: "unavailable" });
-  }
-
-  let parsed: Record<string, unknown> | null = null;
-  try {
-    const raw = result.text.replace(/```json|```/g, "").trim();
-    parsed = JSON.parse(raw);
-  } catch {
-    parsed = null;
-  }
-  if (parsed && typeof parsed.tumorType === "string" && Array.isArray(parsed.markers)) {
-    return NextResponse.json({ source: "ember", extraction: parsed });
+  // One automatic retry, same reasoning as Scan Changes (Nov 30
+  // reliability demerit): a relay transient or non-JSON reply should
+  // not reach the family as a dead end.
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const result = await callEmber(
+      "report_road",
+      ROAD_SYSTEM,
+      `Pathology report:\n\n${text}`,
+      8000,
+    );
+    if (!result) continue;
+    try {
+      const raw = result.text.replace(/```json|```/g, "").trim();
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed.tumorType === "string" && Array.isArray(parsed.markers)) {
+        return NextResponse.json({ source: "ember", extraction: parsed });
+      }
+    } catch {
+      // fall through to the retry
+    }
   }
   return NextResponse.json({ source: "unavailable" });
 }
