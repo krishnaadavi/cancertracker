@@ -198,6 +198,13 @@ function buildChunks(): AskChunk[] {
     text: "Report to Road turns a pasted pathology report into a map. Muse Ember extracts only what the report states — tumor type, grade, and every marker result (IDH, MGMT, EGFR, TERT, ATRX, 1p/19q, Ki-67, and any others) — then names what the report does NOT say: standard tests that were not run, such as comprehensive genomic profiling (NGS) when only individual markers were tested, or MGMT or IDH status when absent. From the findings and the gaps it builds questions for the care team — for example what an unmethylated MGMT means for chemotherapy benefit and trial options, or whether genomic profiling should be ordered before the treatment plan is locked. Checked questions can be added to My Page and print on the Visit Brief. The report text itself is never stored; only the extracted map is kept, on the device only. The map points to the matching Atlas node and onward to the Journey, Genes & Markers, and Trials pages.",
   });
 
+  chunks.push({
+    page: "Research Check",
+    href: "/research-check",
+    title: "Grade a breakthrough headline — stage, size, comparison, who it was for",
+    text: "Research Check grades a pasted brain-tumor headline, article, or press release against what its own text shows. Muse Ember names the claim, then the stage (lab only — cells or animals; first-in-human; early trial with no comparison group; randomized trial; or an approved treatment), why that stage, the size and comparison (how many PEOPLE and against what — or 'not stated in this text,' because headlines omit exactly what matters), and who the research was actually in (newly diagnosed or recurrent, tumor type, markers such as IDH or MGMT). It closes with what the result actually establishes — naming the classic gaps: no control group, tiny numbers, a missed primary endpoint, subgroup-only benefit — and one question to bring to the oncologist. It grades the claim, never the person: it will not say whether a treatment would help anyone, and it never recommends joining or avoiding a trial. Three samples on the page show the three realities: a real randomized win (vorasidenib), a real randomized miss (SurVaxM), and a labeled fictional lab-hype release.",
+  });
+
   return chunks;
 }
 

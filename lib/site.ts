@@ -84,6 +84,11 @@ export const DOORS: Door[] = [
         blurb: "The state of research for each brain tumor type — what changed, what is being tested, graded honestly.",
       },
       {
+        href: "/research-check",
+        label: "Research Check",
+        blurb: "Someone sent you a 'breakthrough' link? Paste it and grade what its own text actually shows — stage, size, comparison, who it was for — before it grades your hopes.",
+      },
+      {
         href: "/genes",
         label: "Genes & Targeted Options",
         blurb: "What deeper tumor testing (NGS) can unlock — alteration by alteration, with honest status — and the one question to ask before the treatment plan locks.",
