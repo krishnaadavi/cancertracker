@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ShareButton } from "@/components/ShareButton";
+import { ReadyTextActions } from "@/components/ReadyTextActions";
 import {
   HELP_GROUPS,
   PHASES,
@@ -90,6 +91,7 @@ export default function WhatToSayPage() {
           <p>
             <em>"{t.text}"</em>
           </p>
+          <ReadyTextActions text={t.text} />
         </div>
       ))}
 

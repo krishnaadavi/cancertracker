@@ -69,6 +69,13 @@ export default function RootLayout({
             </div>
             <nav className="main-nav" aria-label="Main">
               <NavCloser />
+              <Link
+                href="/red-flags"
+                className="nav-alert"
+                title="The symptoms that mean call the care team right now"
+              >
+                Red Flags
+              </Link>
               <Link href="/plain-words" className="nav-cta">
                 Plain Words
               </Link>

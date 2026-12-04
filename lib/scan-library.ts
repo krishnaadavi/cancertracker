@@ -23,6 +23,17 @@ export interface ScanChange {
   to: string;
 }
 
+// The most recent completed comparison, kept on-device (same privacy
+// rule as the library: never synced) so the Visit Brief can carry it.
+export const LAST_COMPARISON_KEY = "ct-scan-last-comparison";
+
+export interface SavedComparison {
+  olderLabel: string;
+  newerLabel: string;
+  comparison: ScanComparison;
+  savedAt: string; // ISO timestamp of when the comparison ran
+}
+
 export interface ScanComparison {
   verdict: string;
   newFindings: string[];

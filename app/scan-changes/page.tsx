@@ -8,7 +8,9 @@ import { useStoredState } from "@/lib/local";
 import {
   SAMPLE_NEWER,
   SAMPLE_OLDER,
+  LAST_COMPARISON_KEY,
   SCAN_LIBRARY_KEY,
+  type SavedComparison,
   type ScanComparison,
   type ScanReport,
 } from "@/lib/scan-library";
@@ -34,6 +36,10 @@ function fmtDate(v: string) {
 
 export default function ScanChangesPage() {
   const library = useStoredState<ScanReport[]>(SCAN_LIBRARY_KEY, []);
+  const lastComparison = useStoredState<SavedComparison | null>(
+    LAST_COMPARISON_KEY,
+    null,
+  );
   const [form, setForm] = useState({ date: todayStr(), label: "", text: "" });
   const [olderId, setOlderId] = useState("");
   const [newerId, setNewerId] = useState("");
@@ -69,11 +75,13 @@ export default function ScanChangesPage() {
       });
       const data = await res.json();
       if (data?.source === "ember" && data.comparison) {
-        setResult({
-          comparison: data.comparison,
+        const done = {
+          comparison: data.comparison as ScanComparison,
           olderLabel: `${older.label} (${fmtDate(older.date)})`,
           newerLabel: `${newer.label} (${fmtDate(newer.date)})`,
-        });
+        };
+        setResult(done);
+        lastComparison.save({ ...done, savedAt: new Date().toISOString() });
       } else if (data?.error) {
         setError(data.error);
       } else {

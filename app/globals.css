@@ -466,3 +466,14 @@ html[data-glare="warm"] {
   background: var(--green-800); color: var(--cream);
   border-color: var(--green-800); font-weight: bold;
 }
+
+/* Red Flags pill: the one link in the header that should be findable
+   in a panic. Solid red, always in the same place. */
+.main-nav > a.nav-alert {
+  background: var(--red); border-color: var(--red); color: #fff; font-weight: bold;
+}
+.main-nav > a.nav-alert:hover { background: #7d2115; border-color: #7d2115; }
+
+/* What to Say ready-text actions */
+.ready-actions { margin: 0.6rem 0 0; }
+.ready-actions .btn { text-decoration: none; }

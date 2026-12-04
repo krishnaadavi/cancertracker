@@ -4,6 +4,10 @@ import Link from "next/link";
 import { useMemo } from "react";
 import { guides } from "@/lib/data";
 import { usePrefs, useStoredState } from "@/lib/local";
+import {
+  LAST_COMPARISON_KEY,
+  type SavedComparison,
+} from "@/lib/scan-library";
 import { protocolStatus, PROTOCOL_LABELS, type ProtocolConfig } from "@/lib/protocol";
 import type { Checkpoint } from "@/lib/journey";
 
@@ -71,6 +75,10 @@ export default function VisitBriefPage() {
   const checkpoints = useStoredState<Checkpoint[]>("ct-journey-checkpoints", []);
   const protocol = useStoredState<ProtocolConfig | null>("ct-tracker-protocol", null);
   const questions = useStoredState<Record<string, boolean>>("ct-my-questions", {});
+  const lastComparison = useStoredState<SavedComparison | null>(
+    LAST_COMPARISON_KEY,
+    null,
+  );
 
   const guide = useMemo(
     () => guides.find((g) => g.id === prefs.tumorType) ?? null,
@@ -220,6 +228,53 @@ export default function VisitBriefPage() {
             }`}
           .
         </p>
+
+        <h3>Latest scan comparison</h3>
+        {lastComparison.value ? (
+          <>
+            <p>
+              <strong>
+                {lastComparison.value.olderLabel} →{" "}
+                {lastComparison.value.newerLabel}
+              </strong>
+              : {lastComparison.value.comparison.verdict}
+            </p>
+            <p>
+              {lastComparison.value.comparison.newFindings.length} new ·{" "}
+              {lastComparison.value.comparison.changed.length} changed ·{" "}
+              {lastComparison.value.comparison.gone.length} gone ·{" "}
+              {lastComparison.value.comparison.same.length} the same
+            </p>
+            {lastComparison.value.comparison.changed.length > 0 && (
+              <ul>
+                {lastComparison.value.comparison.changed.map((c) => (
+                  <li key={c.finding}>
+                    {c.finding}: {c.from} → {c.to}
+                  </li>
+                ))}
+              </ul>
+            )}
+            {lastComparison.value.comparison.newFindings.length > 0 && (
+              <ul>
+                {lastComparison.value.comparison.newFindings.map((f) => (
+                  <li key={f}>New: {f}</li>
+                ))}
+              </ul>
+            )}
+            <p className="small">
+              Compared {fmtDate(lastComparison.value.savedAt.slice(0, 10))}{" "}
+              with <Link href="/scan-changes">Scan Changes</Link> — the full
+              comparison, including what stayed the same, lives there.
+            </p>
+          </>
+        ) : (
+          <p>
+            No scan comparison saved yet.{" "}
+            <Link href="/scan-changes">Scan Changes</Link> sorts two reports
+            into new, changed, gone, and same — the latest comparison
+            prints here.
+          </p>
+        )}
 
         <h3>Recent milestones</h3>
         {brief.recentCheckpoints.length > 0 ? (
