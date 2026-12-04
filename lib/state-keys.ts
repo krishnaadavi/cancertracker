@@ -5,6 +5,7 @@
 // road appears on their other devices. Nothing else is collected.
 export const SYNC_KEYS = [
   "ct-prefs",
+  "ct-comfort",
   "ct-my-profile",
   "ct-my-questions",
   "ct-favorites",

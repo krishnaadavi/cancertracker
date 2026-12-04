@@ -436,3 +436,33 @@ button.j-choice:disabled { cursor: not-allowed; }
   .hero h1 { font-size: 1.65rem; line-height: 1.2; }
   .hero .lede { font-size: 1rem; }
 }
+
+/* ---- Reading comfort (set from the header Comfort menu) ---- */
+html[data-text="large"] { font-size: 19.5px; }
+html[data-text="larger"] { font-size: 22px; }
+html[data-text="large"] body,
+html[data-text="larger"] body { line-height: 1.65; }
+
+html[data-glare="warm"] {
+  --cream: #f2e7cb;
+  --cream-2: #ead9b4;
+  --card: #faf3dd;
+  --ink: #262019;
+  --ink-soft: #554a38;
+  --line: #cdbb92;
+  --green-100: #d9e4cf;
+  --accent-soft: #f3ddc8;
+  --red-soft: #f6ddd2;
+}
+
+.comfort-label { font-weight: bold; margin: 0.7rem 0 0.3rem; font-size: 0.95rem; }
+.comfort-opts { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.comfort-opts button {
+  font: inherit; font-size: 0.92rem; cursor: pointer;
+  background: var(--cream); color: var(--ink);
+  border: 1px solid var(--line); border-radius: 999px; padding: 0.3rem 0.75rem;
+}
+.comfort-opts button[aria-pressed="true"] {
+  background: var(--green-800); color: var(--cream);
+  border-color: var(--green-800); font-weight: bold;
+}

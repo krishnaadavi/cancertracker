@@ -5,6 +5,9 @@ import { DOORS, SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL, YOUR_PAGES 
 import { NavCloser } from "@/components/NavCloser";
 import { Providers } from "@/components/Providers";
 import { AuthButton } from "@/components/AuthButton";
+import { ComfortToggle } from "@/components/ComfortToggle";
+import { COMFORT_BOOT_SCRIPT } from "@/lib/comfort";
+import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import { JsonLd } from "@/components/JsonLd";
 import "./globals.css";
@@ -39,6 +42,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
+        <Script id="comfort-boot" strategy="beforeInteractive" dangerouslySetInnerHTML={{ __html: COMFORT_BOOT_SCRIPT }} />
         <JsonLd
           data={{
             "@context": "https://schema.org",
@@ -86,6 +90,7 @@ export default function RootLayout({
                 Tracker
               </Link>
               <AuthButton />
+              <ComfortToggle />
             </nav>
           </div>
         </header>
