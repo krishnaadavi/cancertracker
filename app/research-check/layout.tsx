@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/research-check" },
   title: "Research Check — Grade the Breakthrough Headline",
   description:
-    "Paste a brain-tumor headline, article, or press release and Muse Ember grades what its own text actually shows: the stage, the size, the comparison, who it was for — and the one question to bring to your oncologist.",
+    "Paste a brain tumor headline or article and get it graded from its own text: the stage, the size, the comparison — and the question for your oncologist.",
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
@@ -15,7 +15,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         data={medicalPageJsonLd({
           path: "/research-check",
           name: "Research Check \u2014 Grade the Breakthrough Headline \u2014 Brain Cancer Navigator",
-          description: "Paste a brain-tumor headline, article, or press release and Muse Ember grades what its own text actually shows: the stage, the size, the comparison, who it was for \u2014 and the one question to bring to your oncologist.",
+          description: "Paste a brain tumor headline or article and get it graded from its own text: the stage, the size, the comparison — and the question for your oncologist.",
         })}
       />
       {children}

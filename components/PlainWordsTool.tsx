@@ -7,6 +7,7 @@ import { DISCLAIMER, type GlossaryTerm } from "@/lib/data";
 import { termSlug } from "@/lib/data";
 import { StarButton } from "@/components/StarButton";
 import { useStoredState } from "@/lib/local";
+import { PiiCheck } from "@/components/PiiCheck";
 import { SCAN_LIBRARY_KEY, type ScanReport } from "@/lib/scan-library";
 
 function TermCard({ term }: { term: GlossaryTerm }) {
@@ -177,6 +178,7 @@ function PlainWordsInner() {
           onChange={(e) => setReport(e.target.value)}
           placeholder="Paste the MRI or pathology report here…"
         />
+        <PiiCheck text={report} onScrub={setReport} />
         <button
           className="btn"
           type="submit"

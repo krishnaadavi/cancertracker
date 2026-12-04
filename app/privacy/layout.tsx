@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/privacy" },
   title: "Privacy — What This Site Keeps, And What It Never Sees",
   description:
-    "Brain Cancer Navigator works with no account and no tracking. If you choose to sign in, your journey and tracker are saved under your email so they follow you across devices. This page says exactly what is stored, where, and how to have it deleted.",
+    "Exactly what Brain Cancer Navigator stores, where, and how to delete it: no account needed, no tracking — signing in only adds a copy that follows you.",
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
@@ -15,7 +15,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         data={medicalPageJsonLd({
           path: "/privacy",
           name: "Privacy \u2014 What This Site Keeps, And What It Never Sees \u2014 Brain Cancer Navigator",
-          description: "Brain Cancer Navigator works with no account and no tracking. If you choose to sign in, your journey and tracker are saved under your email so they follow you across devices. This page says exactly what is stored, where, and how to have it deleted.",
+          description: "Exactly what Brain Cancer Navigator stores, where, and how to delete it: no account needed, no tracking — signing in only adds a copy that follows you.",
         })}
       />
       {children}

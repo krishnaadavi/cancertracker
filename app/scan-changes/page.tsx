@@ -1,5 +1,7 @@
 "use client";
 
+import { PiiCheck } from "@/components/PiiCheck";
+
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useStoredState } from "@/lib/local";
@@ -185,6 +187,10 @@ export default function ScanChangesPage() {
           placeholder="Paste the MRI or CT report here — findings and impression…"
           value={form.text}
           onChange={(e) => setForm({ ...form, text: e.target.value })}
+        />
+        <PiiCheck
+          text={form.text}
+          onScrub={(t) => setForm({ ...form, text: t })}
         />
         <p>
           <button

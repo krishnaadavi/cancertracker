@@ -12,7 +12,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         data={medicalPageJsonLd({
           path: "/research",
           name: "The Research Frontier \u2014 Brain Tumor Research by Type \u2014 Brain Cancer Navigator",
-          description: "The state of research for each brain tumor type, in plain words: what standard care is, what changed in 2023\u20132026, and what is being tested \u2014 with an honest status and a source for every claim. Current as of November 2026.",
+          description: "Brain tumor research by type, in plain words: standard care, what changed in 2023–2026, and what's being tested — every claim sourced and status-graded.",
         })}
       />
       {children}

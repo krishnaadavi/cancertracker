@@ -7,7 +7,7 @@ export const SITE_URL = "https://braintumorhelp.ai";
 export const SITE_NAME = "Brain Cancer Navigator";
 export const SITE_TAGLINE = "Brain cancer, navigated in plain words — the whole road, in one place.";
 export const SITE_DESCRIPTION =
-  "A brain tumor diagnosis brings medical language, hard decisions, and a changed life at home. Brain Cancer Navigator walks all of it with you, in plain words, in one place — the signs, the words, the pathways, the decisions, the treatment weeks, and daily life — no account needed, and nothing to sell.";
+  "Brain Cancer Navigator walks the whole brain tumor road in plain words: the signs, the scan, the name, the decisions, treatment weeks, and life at home.";
 
 export interface DoorLink {
   href: string;

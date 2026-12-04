@@ -4,7 +4,7 @@ import { JsonLd, medicalPageJsonLd } from "@/components/JsonLd";
 export const metadata: Metadata = {
   alternates: { canonical: "/family-update" },
   title: 'Family Update — One Message That Updates Everyone',
-  description: 'Compose one clear family update — what happened, what it means, what happens next — and copy it to any group chat, so you stop repeating the hardest news.',
+  description: 'Compose one clear family update — what happened, what it means, what happens next — and copy it anywhere, so you stop repeating the hardest news.',
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {

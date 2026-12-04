@@ -13,7 +13,7 @@ import { ShareButton } from "@/components/ShareButton";
 export const metadata = {
   title: "The Research Frontier — Brain Tumor Research by Type",
   description:
-    "The state of research for each brain tumor type, in plain words: what standard care is, what changed in 2023–2026, and what is being tested — with an honest status and a source for every claim. Current as of November 2026.",
+    "Brain tumor research by type, in plain words: standard care, what changed in 2023–2026, and what's being tested — every claim sourced and status-graded.",
 };
 
 const STATUS_CLASS: Record<ResearchStatus, string> = {

@@ -4,7 +4,7 @@ import { logisticsSections } from "@/lib/logistics";
 export const metadata = {
   title: "Logistics & Support — Insurance Appeals, FMLA, Disability, Travel",
   description:
-    "The non-medical work of a brain tumor, in plain steps: insurance appeals, FMLA, disability, travel and lodging, telling the kids, telling an employer — and who to call first.",
+    "The non-medical work of a brain tumor, in plain steps: insurance appeals, FMLA, disability, travel and lodging, telling the kids and an employer.",
 };
 
 export default function LogisticsPage() {

@@ -1,5 +1,7 @@
 "use client";
 
+import { PiiCheck } from "@/components/PiiCheck";
+
 import Link from "next/link";
 import { useState } from "react";
 import { useStoredState } from "@/lib/local";
@@ -88,6 +90,7 @@ export default function ReportToRoadPage() {
           Remove your name and date of birth before pasting — the map needs
           the medicine, not the identifiers.
         </p>
+        <PiiCheck text={text} onScrub={setText} />
         <p>
           <button className="btn" disabled={busy || text.trim().length < 50} onClick={() => run(text)}>
             {busy ? "Building your map…" : "Build my map"}

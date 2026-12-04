@@ -4,7 +4,7 @@ import { JsonLd, medicalPageJsonLd } from "@/components/JsonLd";
 export const metadata: Metadata = {
   alternates: { canonical: "/plain-words" },
   title: 'Plain Words — Type What the Doctor Said, Get It Explained',
-  description: 'Paste a word or a line from an MRI or pathology report and get it back in plain language. Curated library first, Muse Ember for the rest — always labeled.',
+  description: 'Paste a word or line from a report and get it back in plain language. A curated library answers first; Muse Ember covers the rest, always labeled.',
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {

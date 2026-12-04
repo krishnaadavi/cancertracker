@@ -4,7 +4,7 @@ import { soSteps, recordsNeeded, soChecklist, soSources } from "@/lib/second-opi
 export const metadata = {
   title: "Second Opinion — How It Actually Works",
   description:
-    "How to get a second opinion for a brain tumor, step by step: what centers need (DICOM imaging, pathology slides), how to request records, remote options, and a script for telling your team.",
+    "How to get a brain tumor second opinion, step by step: the DICOM and pathology records centers need, how to request them, and a script for your team.",
 };
 
 export default function SecondOpinionPage() {

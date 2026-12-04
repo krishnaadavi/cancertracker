@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { GRADES, ROLES, TUMOR_TYPES } from "@/lib/data";
 import { useFavorites, usePrefs } from "@/lib/local";
+import { DataBackup } from "@/components/DataBackup";
 import { useState } from "react";
 
 export default function SavedPage() {
@@ -171,6 +172,8 @@ export default function SavedPage() {
       >
         Clear everything saved on this device
       </button>
+
+      <DataBackup />
     </div>
   );
 }

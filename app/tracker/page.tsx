@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useStoredState } from "@/lib/local";
 import ProtocolCalendar from "@/components/ProtocolCalendar";
+import { DataBackup } from "@/components/DataBackup";
 
 // Tracker tools — device-local only. Entries live in this browser's
 // localStorage (keys below); nothing is sent to a server, ever.
@@ -777,6 +778,8 @@ export default function TrackerPage() {
           </p>
         </div>
       )}
+
+      <DataBackup />
 
       <p className="small">
         Sudden changes are not diary items — new weakness, a first seizure,

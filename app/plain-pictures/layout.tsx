@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title:
     "Plain Pictures — What Am I Looking At in This Brain Scan Image?",
   description:
-    "Upload one brain scan slice and get a plain orientation: what kind of picture it is, which structures are visible, where an unusual area sits, and what a single slice cannot tell. Orientation, not a reading — the radiologist's report governs.",
+    "Upload one brain scan slice for a plain orientation: what the picture shows, which structures are visible, and what a single slice cannot tell.",
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
@@ -16,7 +16,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         data={medicalPageJsonLd({
           path: "/plain-pictures",
           name: "Plain Pictures \u2014 What Am I Looking At in This Brain Scan Image? \u2014 Brain Cancer Navigator",
-          description: "Upload one brain scan slice and get a plain orientation: what kind of picture it is, which structures are visible, where an unusual area sits, and what a single slice cannot tell. Orientation, not a reading \u2014 the radiologist's report governs.",
+          description: "Upload one brain scan slice for a plain orientation: what the picture shows, which structures are visible, and what a single slice cannot tell.",
         })}
       />
       {children}
