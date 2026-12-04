@@ -1,11 +1,28 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import type { Metadata } from "next";
 import { atlasById, atlasNodes } from "@/lib/atlas";
 import { guides, termBySlug, termSlug } from "@/lib/data";
 import { StarButton } from "@/components/StarButton";
+import { JsonLd, medicalPageJsonLd } from "@/components/JsonLd";
 
 export function generateStaticParams() {
   return atlasNodes.map((n) => ({ id: n.id }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+  const { id } = await params;
+  const node = atlasById.get(id);
+  if (!node) return {};
+  return {
+    title: node.title,
+    description: node.intro,
+    alternates: { canonical: `/node/${node.id}` },
+  };
 }
 
 export default async function NodePage({
@@ -22,6 +39,13 @@ export default async function NodePage({
 
   return (
     <article>
+      <JsonLd
+        data={medicalPageJsonLd({
+          path: `/node/${node.id}`,
+          name: `${node.title} — Brain Cancer Navigator`,
+          description: node.intro,
+        })}
+      />
       <nav className="breadcrumb" aria-label="Breadcrumb">
         <Link href="/">Explore</Link> {" › "} {node.section} {" › "} {node.title}
       </nav>

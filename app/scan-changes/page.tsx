@@ -277,6 +277,10 @@ export default function ScanChangesPage() {
                 <span className="small"> Pick two different reports.</span>
               )}
             </p>
+            <p className="small">
+              Both reports are sent once to compare, never stored. Remove
+              names and dates of birth before saving a report here.
+            </p>
           </div>
         </>
       )}

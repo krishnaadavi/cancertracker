@@ -6,10 +6,12 @@ import { NavCloser } from "@/components/NavCloser";
 import { Providers } from "@/components/Providers";
 import { AuthButton } from "@/components/AuthButton";
 import { Analytics } from "@vercel/analytics/next";
+import { JsonLd } from "@/components/JsonLd";
 import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  alternates: { canonical: "/" },
   title: {
     default: "Brain Cancer Navigator — the whole road, navigated in plain words",
     template: "%s — Brain Cancer Navigator",
@@ -37,6 +39,15 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            name: SITE_NAME,
+            url: SITE_URL,
+            description: SITE_DESCRIPTION,
+          }}
+        />
         <Providers>
         <header className="site-header">
           <div className="header-inner">

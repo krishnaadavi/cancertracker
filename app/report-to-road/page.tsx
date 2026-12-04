@@ -84,6 +84,10 @@ export default function ReportToRoadPage() {
           value={text}
           onChange={(e) => setText(e.target.value)}
         />
+        <p className="small">
+          Remove your name and date of birth before pasting — the map needs
+          the medicine, not the identifiers.
+        </p>
         <p>
           <button className="btn" disabled={busy || text.trim().length < 50} onClick={() => run(text)}>
             {busy ? "Building your map…" : "Build my map"}

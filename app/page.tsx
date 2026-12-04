@@ -86,6 +86,7 @@ export default function Home() {
             <input
               id="hero-said"
               type="text"
+              aria-label="A word or line from a report to explain in plain words"
               value={said}
               onChange={(e) => setSaid(e.target.value)}
               placeholder="e.g. “ring-enhancing lesion with peritumoral edema”"
@@ -96,7 +97,9 @@ export default function Home() {
           </div>
           <p className="small">
             A word, a phrase, a line from a report — answered from a curated
-            library first, Muse Ember second, always labeled.
+            library first, Muse Ember (our AI model) second, always labeled.
+            How the AI is graded:{" "}
+            <Link href="/report-card">the AI Report Card</Link>.
           </p>
         </form>
 
