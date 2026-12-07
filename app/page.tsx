@@ -46,15 +46,31 @@ const TRUST = [
   },
 ];
 
+const DOOR_PREVIEW_COUNT = 4;
+
 export default function Home() {
   const router = useRouter();
   const [said, setSaid] = useState("");
+  const [expandedDoors, setExpandedDoors] = useState<Record<string, boolean>>({});
   const { prefs } = usePrefs();
   const myGuide = guides.find((g) => g.id === prefs.tumorType);
   const myTypeNode = atlasNodes.find((n) => n.guideId === prefs.tumorType);
   const myGradeNode = prefs.grade
     ? atlasNodes.find((n) => n.id === `grade-${prefs.grade}`)
     : undefined;
+
+  const expandableDoors = DOORS.filter((d) => d.links.length > DOOR_PREVIEW_COUNT);
+  const allDoorsExpanded = expandableDoors.every((d) => expandedDoors[d.id]);
+
+  function toggleAllDoors() {
+    if (allDoorsExpanded) {
+      setExpandedDoors({});
+    } else {
+      const next: Record<string, boolean> = {};
+      for (const d of expandableDoors) next[d.id] = true;
+      setExpandedDoors(next);
+    }
+  }
 
   function explainSaid(e: React.FormEvent) {
     e.preventDefault();
@@ -226,24 +242,64 @@ export default function Home() {
 
       {/* ---------- The four doors ---------- */}
       <section id="doors">
-        <h2>Everything here, through four doors</h2>
+        <div className="doors-header">
+          <h2>Everything here, through four doors</h2>
+          <button
+            type="button"
+            className="doors-expand-all"
+            aria-expanded={allDoorsExpanded}
+            onClick={toggleAllDoors}
+          >
+            {allDoorsExpanded ? "Show fewer" : "View all"}
+          </button>
+        </div>
         <div className="grid two">
-          {DOORS.map((door) => (
-            <div key={door.id} className="card door-card">
-              <span className="kind-tag">{door.title}</span>
-              <p className="door-promise">{door.promise}</p>
-              <ul className="door-links">
-                {door.links.map((l) => (
-                  <li key={l.href + l.label}>
-                    <Link href={l.href}>
-                      <strong>{l.label}</strong>
-                    </Link>
-                    <span className="small"> — {l.blurb}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+          {DOORS.map((door) => {
+            const hasMore = door.links.length > DOOR_PREVIEW_COUNT;
+            const isExpanded = !!expandedDoors[door.id];
+            const visibleLinks = isExpanded
+              ? door.links
+              : door.links.slice(0, DOOR_PREVIEW_COUNT);
+            const hiddenCount = door.links.length - DOOR_PREVIEW_COUNT;
+            return (
+              <div key={door.id} className="card door-card">
+                <div className="door-card-head">
+                  <span className="kind-tag">{door.title}</span>
+                  <span className="small door-count">
+                    {door.links.length} pages
+                  </span>
+                </div>
+                <p className="door-promise">{door.promise}</p>
+                <ul className="door-links">
+                  {visibleLinks.map((l) => (
+                    <li key={l.href + l.label}>
+                      <Link href={l.href}>
+                        <strong>{l.label}</strong>
+                      </Link>
+                      <span className="small"> — {l.blurb}</span>
+                    </li>
+                  ))}
+                </ul>
+                {hasMore && (
+                  <button
+                    type="button"
+                    className="door-toggle"
+                    aria-expanded={isExpanded}
+                    onClick={() =>
+                      setExpandedDoors((prev) => ({
+                        ...prev,
+                        [door.id]: !prev[door.id],
+                      }))
+                    }
+                  >
+                    {isExpanded
+                      ? `Show fewer in ${door.title}`
+                      : `View all ${door.links.length} in ${door.title} (+${hiddenCount} more)`}
+                  </button>
+                )}
+              </div>
+            );
+          })}
         </div>
       </section>
 

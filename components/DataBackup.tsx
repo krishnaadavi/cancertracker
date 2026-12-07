@@ -11,7 +11,7 @@ export function DataBackup() {
   const fileRef = useRef<HTMLInputElement>(null);
 
   return (
-    <div className="card">
+    <div id="backup" className="card">
       <h2 style={{ marginTop: 0 }}>Back up your data</h2>
       <p>
         Everything you track and save here lives in this browser, on this

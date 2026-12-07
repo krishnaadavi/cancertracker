@@ -149,6 +149,11 @@ export default function TrackerPage() {
     [symptoms.value]
   );
   const taperDone = taper.value.filter((d) => d.taken).length;
+  const hasEntries =
+    sortedSeizures.length > 0 ||
+    meds.value.length > 0 ||
+    taper.value.length > 0 ||
+    sortedSymptoms.length > 0;
 
   // ---- summaries for the care team ----
   const seizureSummary = useMemo(() => {
@@ -245,9 +250,22 @@ export default function TrackerPage() {
         uploaded unless you choose to sign in, which saves a copy to your
         account so it follows you across devices. Signing in is never
         required. Because the record lives here, clearing your browser
-        data erases it — so copy a summary to your care team (buttons
-        below) or print this page to keep a paper copy. These tools{" "}
-        <em>record</em> — they do not give medical advice.
+        data erases it —{" "}
+        {hasEntries ? (
+          <>
+            use the copy-summary buttons under your logs below, print this
+            page, or <a href="#backup">download a backup file</a> to keep a
+            copy.
+          </>
+        ) : (
+          <>
+            once you add entries, each log gives you a button to copy a
+            summary for your care team — and you can print this page or{" "}
+            <a href="#backup">download a backup file</a> at the bottom any
+            time.
+          </>
+        )}{" "}
+        These tools <em>record</em> — they do not give medical advice.
       </p>
 
       {/* ============ PROTOCOL CALENDAR ============ */}
@@ -676,16 +694,27 @@ export default function TrackerPage() {
                 </div>
               ))}
             </div>
-            <button
-              className="btn secondary small"
-              onClick={() => {
-                if (window.confirm("Clear the whole taper checklist?")) {
-                  taper.save([]);
-                }
-              }}
-            >
-              Clear taper
-            </button>
+            <p style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
+              {meds.value.length === 0 && (
+                <CopyButton
+                  text={medSummary}
+                  label="Copy taper plan for your care team"
+                  copiedKey={copied}
+                  myKey="meds"
+                  onCopy={setCopied}
+                />
+              )}
+              <button
+                className="btn secondary small"
+                onClick={() => {
+                  if (window.confirm("Clear the whole taper checklist?")) {
+                    taper.save([]);
+                  }
+                }}
+              >
+                Clear taper
+              </button>
+            </p>
           </>
         )}
       </div>
@@ -738,7 +767,7 @@ export default function TrackerPage() {
         </p>
       </div>
 
-      {sortedSymptoms.length > 0 && (
+      {sortedSymptoms.length > 0 ? (
         <div className="card">
           <h3>Diary history ({sortedSymptoms.length} days)</h3>
           {sortedSymptoms.map((s) => (
@@ -777,6 +806,11 @@ export default function TrackerPage() {
             />
           </p>
         </div>
+      ) : (
+        <p className="small">
+          No symptom entries yet. Once you save your first day, your history
+          and a button to copy it for the care team will appear here.
+        </p>
       )}
 
       <DataBackup />
