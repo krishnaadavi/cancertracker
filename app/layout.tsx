@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { DISCLAIMER } from "@/lib/data";
-import { DOORS, SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL, YOUR_PAGES } from "@/lib/site";
-import { NavCloser } from "@/components/NavCloser";
+import { DOORS, SITE_DESCRIPTION, SITE_NAME, SITE_URL, YOUR_PAGES } from "@/lib/site";
 import { Providers } from "@/components/Providers";
-import { AuthButton } from "@/components/AuthButton";
-import { ComfortToggle } from "@/components/ComfortToggle";
+import { SiteHeader } from "@/components/SiteHeader";
 import { COMFORT_BOOT_SCRIPT } from "@/lib/comfort";
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
@@ -16,20 +14,20 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   alternates: { canonical: "/" },
   title: {
-    default: "Brain Cancer Navigator — the whole road, navigated in plain words",
-    template: "%s — Brain Cancer Navigator",
+    default: `${SITE_NAME} — the whole road, navigated in plain words`,
+    template: `%s — ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,
   openGraph: {
     type: "website",
     siteName: SITE_NAME,
     url: SITE_URL,
-    title: "Brain Cancer Navigator — the whole road, navigated in plain words",
+    title: `${SITE_NAME} — the whole road, navigated in plain words`,
     description: SITE_DESCRIPTION,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Brain Cancer Navigator — the whole road, navigated in plain words",
+    title: `${SITE_NAME} — the whole road, navigated in plain words`,
     description: SITE_DESCRIPTION,
   },
 };
@@ -53,54 +51,7 @@ export default function RootLayout({
           }}
         />
         <Providers>
-        <header className="site-header">
-          <div className="header-inner">
-            <div className="brand-row">
-              <Link href="/" className="brand-mark" aria-label="Brain Cancer Navigator — home">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/logo-road.png" alt="" width={54} height={54} />
-              </Link>
-              <div>
-                <Link href="/" className="brand">
-                  Brain Cancer Navigator
-                </Link>
-                <p className="brand-sub">{SITE_TAGLINE}</p>
-              </div>
-            </div>
-            <nav className="main-nav" aria-label="Main">
-              <NavCloser />
-              <Link
-                href="/red-flags"
-                className="nav-alert"
-                title="The symptoms that mean call the care team right now"
-              >
-                Red Flags
-              </Link>
-              <Link href="/plain-words" className="nav-cta">
-                Plain Words
-              </Link>
-              {DOORS.map((door) => (
-                <details key={door.id} className="nav-group">
-                  <summary>{door.title}</summary>
-                  <div className="nav-panel">
-                    <p className="nav-promise">{door.promise}</p>
-                    {door.links.map((l) => (
-                      <Link key={l.href + l.label} href={l.href} className="nav-panel-link">
-                        <strong>{l.label}</strong>
-                        <span>{l.blurb}</span>
-                      </Link>
-                    ))}
-                  </div>
-                </details>
-              ))}
-              <Link href="/tracker" className="nav-cta">
-                Tracker
-              </Link>
-              <AuthButton />
-              <ComfortToggle />
-            </nav>
-          </div>
-        </header>
+        <SiteHeader />
         <main className="page">{children}</main>
         <footer className="site-footer">
           <nav className="footer-sitemap" aria-label="All pages">
@@ -141,7 +92,7 @@ export default function RootLayout({
             device you use.
           </p>
           <p>
-            Brain Cancer Navigator — built by a family on this road, for
+            {SITE_NAME} — built by a family on this road, for
             families on this road. <Link href="/about">About</Link> ·{" "}
             <Link href="/privacy">Privacy</Link> ·{" "}
             <Link href="/report-card">The AI Report Card</Link>
